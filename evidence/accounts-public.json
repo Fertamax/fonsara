@@ -1,0 +1,60 @@
+{
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-21T14:54:16.940Z",
+  "officialUsdcIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+  "accounts": {
+    "payer": {
+      "publicKey": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+      "balances": [
+        {
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "balance": "1.0000000"
+        },
+        {
+          "asset": "USDC:GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+          "balance": "100.0000000"
+        },
+        {
+          "asset": "XLM",
+          "balance": "9999.5404481"
+        }
+      ]
+    },
+    "merchant": {
+      "publicKey": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+      "balances": [
+        {
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "balance": "0.0000000"
+        },
+        {
+          "asset": "USDC:GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+          "balance": "10.0000000"
+        },
+        {
+          "asset": "XLM",
+          "balance": "9999.9999800"
+        }
+      ]
+    },
+    "fakeIssuer": {
+      "publicKey": "GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+      "balances": [
+        {
+          "asset": "XLM",
+          "balance": "9999.9999800"
+        }
+      ]
+    }
+  },
+  "fakeUsdcIssuer": "GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+  "hashes": {
+    "payer-trustlines": "2963da680e7ceacb9ffbddbd4fffce37cdf42d432942e0667a65cca72dea0753",
+    "merchant-trustlines": "c19d0a1ec4fc3fa2746029a92e17f50ab8ba03afbb9adeba07ac089e582b764a",
+    "fake-issue-to-payer": "26b24280bea03c9dfe82f884bb9a90919049d248155bad734d36810b3dc5c82a",
+    "fake-issue-to-merchant": "8f65ba83f5c2fbee376332cc87bf9ad49eff6b8cccddba5bcad3f4bc0d9508e8",
+    "payer-official-usdc-path-payment": "5636e642bfacd39af87f09e3e4a295460f8cb1ba0f633df0892da56da4a0ed26"
+  },
+  "fakeSac": "CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI",
+  "fakeSacDeployHash": "aca1abc10b53d0b285ff588c60186afd8db4f5e10f181b9387b420de3e32d066"
+}

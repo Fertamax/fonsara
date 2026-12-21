@@ -1,0 +1,38 @@
+{
+  "product": "Fonsara",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-21T15:02:13.318Z",
+  "impostorContract": "CABDICUQ4QE3HUBK6VOMTHDFQHYFJCUUVURBJVQHUCGGDX3SCEIKILC7",
+  "admin": "GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+  "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+  "wasmSha256": "7e7158f6cfbf30ae8f3eeb076bb80c3050ab595c33b3c46d2460920e074d1625",
+  "uploadHash": "23807e249cb0311476fc9ec94b40b70112ab44c42256b0d0caf43379884b660d",
+  "createHash": "46585fe0671776026e498e89bbb471e408e2b1b04698e812a6c897300d63f7ae",
+  "mintHash": "66db42bd11e416990f714941f429aa8ec4bd3dfcedad740989b04773a75af47a",
+  "explorer": {
+    "create": "https://stellar.expert/explorer/testnet/tx/46585fe0671776026e498e89bbb471e408e2b1b04698e812a6c897300d63f7ae",
+    "mint": "https://stellar.expert/explorer/testnet/tx/66db42bd11e416990f714941f429aa8ec4bd3dfcedad740989b04773a75af47a"
+  },
+  "symbol": "USDC",
+  "name": "USD Coin",
+  "decimals": 7,
+  "origin": {
+    "isSac": false,
+    "code": null,
+    "issuer": null
+  },
+  "verdict": {
+    "verdict": "BLOCKED",
+    "reasons": [
+      "asset origin mismatch: CABDICUQ4QE3HUBK6VOMTHDFQHYFJCUUVURBJVQHUCGGDX3SCEIKILC7 is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+    ],
+    "evidence": {
+      "origin": {
+        "kind": "contract-token",
+        "assetContract": "CABDICUQ4QE3HUBK6VOMTHDFQHYFJCUUVURBJVQHUCGGDX3SCEIKILC7"
+      }
+    },
+    "checkedAt": "2026-12-21T15:02:13.318Z"
+  },
+  "mintToMerchantHash": "916c9cfafa606ef9a111571596c5e8286b97a94cdc64fd0d2c687912ab346b9b"
+}

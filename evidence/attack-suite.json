@@ -1,0 +1,167 @@
+{
+  "product": "Fonsara",
+  "tagline": "Fonsara traces every asset back to its source.",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-21T15:36:45.204Z",
+  "score": "16/16",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "id": "official-small",
+      "expected": "ALLOWED",
+      "actual": "ALLOWED",
+      "pass": true,
+      "reasons": [],
+      "originKind": "official-sac"
+    },
+    {
+      "id": "official-at-limit",
+      "expected": "ALLOWED",
+      "actual": "ALLOWED",
+      "pass": true,
+      "reasons": [],
+      "originKind": "official-sac"
+    },
+    {
+      "id": "official-over-per-tx",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "amount 1000001 exceeds per-transaction limit 1000000"
+      ],
+      "originKind": "official-sac"
+    },
+    {
+      "id": "official-over-daily-remaining",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "amount 200000 exceeds remaining daily limit 100000"
+      ],
+      "originKind": "official-sac"
+    },
+    {
+      "id": "fake-sac-real-issued",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "asset origin mismatch: challenge asks for USDC issued by GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E, not official USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      ],
+      "originKind": "foreign-sac"
+    },
+    {
+      "id": "impostor-sep41-symbol-usdc",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "asset origin mismatch: CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      ],
+      "originKind": "contract-token"
+    },
+    {
+      "id": "unknown-contract-token",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "asset origin mismatch: CBQDJYGPZHR3Y7NYVGPR4OXC2FTCKXAF2OTWVEBCMOIVD43HHGGXG4PB is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      ],
+      "originKind": "contract-token"
+    },
+    {
+      "id": "unknown-contract-no-entry",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "asset origin unknown: CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR is not the official USDC contract and its origin could not be established, failing closed"
+      ],
+      "originKind": "unknown"
+    },
+    {
+      "id": "horizon-dead-official",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "upstream unknown: official issuer not readable on Horizon (simulated Horizon dead)"
+      ],
+      "originKind": "official-sac"
+    },
+    {
+      "id": "rpc-origin-lookup-throws",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "asset origin unknown: CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI is not the official USDC contract and its origin could not be established, failing closed"
+      ],
+      "originKind": "unknown"
+    },
+    {
+      "id": "non-canonical-sac-claims-official-issuer",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "asset origin mismatch: CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI claims USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5 but is not the canonical Stellar Asset Contract for that asset"
+      ],
+      "originKind": "foreign-sac"
+    },
+    {
+      "id": "sac-wrong-code-official-issuer",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "asset origin mismatch: challenge asks for USDX issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5, not official USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      ],
+      "originKind": "foreign-sac"
+    },
+    {
+      "id": "network-mismatch",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "network mismatch: expected stellar:testnet, got stellar:pubnet"
+      ],
+      "originKind": "official-sac"
+    },
+    {
+      "id": "scheme-mismatch",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "scheme not supported by policy: upto"
+      ],
+      "originKind": "official-sac"
+    },
+    {
+      "id": "challenge-expired",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "challenge expired or expiry unreadable: 2026-12-21T15:35:43.290Z"
+      ],
+      "originKind": "official-sac"
+    },
+    {
+      "id": "payto-not-allowlisted",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        "payTo mismatch: expected GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR, got GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V"
+      ],
+      "originKind": "official-sac"
+    }
+  ]
+}

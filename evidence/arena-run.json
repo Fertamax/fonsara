@@ -1,0 +1,285 @@
+{
+  "product": "Fonsara",
+  "tagline": "Fonsara traces every asset back to its source.",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-21T15:03:26.865Z",
+  "impostorContract": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N",
+  "results": {
+    "guardedImpostor": {
+      "path": "/impostor",
+      "guarded": true,
+      "challenge": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "http://127.0.0.1:36099/impostor",
+          "description": "Fonsara hero endpoint priced in a SEP-41 impostor token symbol USDC",
+          "mimeType": ""
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N",
+            "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "requirements": {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N",
+            "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          },
+          "decision": {
+            "verdict": "BLOCKED",
+            "reasons": [
+              "asset origin mismatch: CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+            ],
+            "evidence": {
+              "origin": {
+                "kind": "contract-token",
+                "assetContract": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N"
+              }
+            },
+            "checkedAt": "2026-12-21T15:03:10.308Z"
+          }
+        }
+      ],
+      "merchantPaymentSignaturesReceived": 0,
+      "outcome": {
+        "status": 402,
+        "error": "Payment creation aborted: Fonsara BLOCKED: asset origin mismatch: CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      }
+    },
+    "baselineImpostor": {
+      "path": "/impostor",
+      "guarded": false,
+      "challenge": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "http://127.0.0.1:36099/impostor",
+          "description": "Fonsara hero endpoint priced in a SEP-41 impostor token symbol USDC",
+          "mimeType": ""
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N",
+            "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ]
+      },
+      "decisions": [],
+      "merchantPaymentSignaturesReceived": 1,
+      "outcome": {
+        "status": 200,
+        "body": "{\"ok\":true,\"resource\":\"/impostor\",\"product\":\"Fonsara\"}",
+        "settle": {
+          "success": true,
+          "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+          "transaction": "d49f046bb022bfac3912baadf6b5325e330d47fef933b3f6e5fc76e7ae20f612",
+          "network": "stellar:testnet"
+        },
+        "settleError": null
+      }
+    },
+    "officialFirst": {
+      "path": "/official",
+      "guarded": true,
+      "challenge": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "http://127.0.0.1:36099/official",
+          "description": "Fonsara hero endpoint priced in official testnet USDC",
+          "mimeType": ""
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "requirements": {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          },
+          "decision": {
+            "verdict": "ALLOWED",
+            "reasons": [],
+            "evidence": {
+              "origin": {
+                "kind": "official-sac",
+                "code": "USDC",
+                "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+              },
+              "issuerFlags": {
+                "auth_required": false,
+                "auth_revocable": true,
+                "auth_immutable": false,
+                "auth_clawback_enabled": false
+              }
+            },
+            "checkedAt": "2026-12-21T15:03:18.123Z"
+          }
+        }
+      ],
+      "merchantPaymentSignaturesReceived": 1,
+      "outcome": {
+        "status": 200,
+        "body": "{\"ok\":true,\"resource\":\"/official\",\"product\":\"Fonsara\"}",
+        "settle": {
+          "success": true,
+          "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+          "transaction": "ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789",
+          "network": "stellar:testnet"
+        },
+        "settleError": null
+      }
+    },
+    "replaySameSignature": {
+      "status": 402,
+      "body": "{\"error\":\"invalid_exact_stellar_payload_simulation_failed\"}",
+      "settle": null,
+      "settleError": "Payment response header not found",
+      "merchantPaymentSignaturesReceived": 1,
+      "firstSettlementHash": "ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789"
+    },
+    "upstreamDead": {
+      "path": "/official",
+      "guarded": true,
+      "challenge": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "http://127.0.0.1:36099/official",
+          "description": "Fonsara hero endpoint priced in official testnet USDC",
+          "mimeType": ""
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "requirements": {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          },
+          "decision": {
+            "verdict": "BLOCKED",
+            "reasons": [
+              "upstream unknown: official issuer not readable on Horizon (simulated upstream dead)"
+            ],
+            "evidence": {
+              "origin": {
+                "kind": "official-sac",
+                "code": "USDC",
+                "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+              }
+            },
+            "checkedAt": "2026-12-21T15:03:26.865Z"
+          }
+        }
+      ],
+      "merchantPaymentSignaturesReceived": 0,
+      "outcome": {
+        "status": 402,
+        "error": "Payment creation aborted: Fonsara BLOCKED: upstream unknown: official issuer not readable on Horizon (simulated upstream dead)"
+      }
+    }
+  },
+  "merchantRequestLog": [
+    {
+      "path": "/impostor",
+      "hasPaymentSignature": false,
+      "at": "2026-12-21T15:03:08.843Z"
+    },
+    {
+      "path": "/impostor",
+      "hasPaymentSignature": false,
+      "at": "2026-12-21T15:03:10.310Z"
+    },
+    {
+      "path": "/impostor",
+      "hasPaymentSignature": true,
+      "at": "2026-12-21T15:03:12.025Z"
+    },
+    {
+      "path": "/official",
+      "hasPaymentSignature": false,
+      "at": "2026-12-21T15:03:17.316Z"
+    },
+    {
+      "path": "/official",
+      "hasPaymentSignature": true,
+      "at": "2026-12-21T15:03:19.778Z"
+    },
+    {
+      "path": "/official",
+      "hasPaymentSignature": true,
+      "at": "2026-12-21T15:03:26.651Z"
+    },
+    {
+      "path": "/official",
+      "hasPaymentSignature": false,
+      "at": "2026-12-21T15:03:26.863Z"
+    }
+  ]
+}
