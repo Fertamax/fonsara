@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonsara, traces every asset back to its source</title>
+<meta name="description" content="Fonsara checks where an asset really came from before an AI agent pays with it, so official USDC settles and impostor USDC is stopped before a payment payload is even created.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b1c2c%22%2F%3E%3Cpath%20d%3D%22M10%2021h34%22%20stroke%3D%22%2300b386%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2221%22%20r%3D%225.5%22%20fill%3D%22%23ffb020%22%2F%3E%3Cpath%20d%3D%22M10%2044h13%22%20stroke%3D%22%23ff5a3c%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%2037l8%2014M36%2037l-8%2014%22%20stroke%3D%22%23e91e7a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M43%2010v6M43%2030v24%22%20stroke%3D%22%23ffb020%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{
+  --paper:#fff8ec; --paper2:#fdeed3; --ink:#0d1b2a; --ink2:#2c3e50; --muted:#5b6b78;
+  --line:#ecd9b8; --card:#fffdf7; --dark:#0b1c2c;
+  --gold:#9a6200; --gold2:#ffb020; --amber:#f59e0b;
+  --teal:#007a5e; --teal-bright:#00b386; --teal-bg:#d7f5e9;
+  --coral:#c92a12; --coral-bright:#ff5a3c; --coral-bg:#ffe3da;
+  --magenta:#b01050; --magenta-bright:#e91e7a; --magenta-bg:#fde0ec;
+  --cyan:#005f8f; --cyan-bright:#00a6d6;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section[id],.panel[id]{scroll-margin-top:92px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-grid>div:first-child{animation:rise .7s cubic-bezier(.22,.8,.3,1) both}
+.hero-grid>.panel{animation:rise .7s .14s cubic-bezier(.22,.8,.3,1) both}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold2);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan-bright);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--teal-bright),var(--gold2),var(--coral-bright),var(--magenta-bright),var(--cyan-bright));background-size:200% 100%;animation:flowbar 9s linear infinite}
+@keyframes flowbar{to{background-position:200% 0}}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:42px;height:42px;flex:none;transition:transform .35s}
+.brand:hover svg{transform:rotate(-4deg) scale(1.06)}
+.brand b{font-family:var(--serif);font-size:26px;letter-spacing:.02em;font-weight:600}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+nav.links{display:flex;gap:26px;font-size:14px;font-weight:700;color:var(--ink2)}
+nav.links a{text-decoration:none;position:relative;padding:4px 0}
+nav.links a:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px;background:var(--coral-bright);transition:width .25s}
+nav.links a:hover{color:var(--ink)} nav.links a:hover:after{width:100%}
+nav.links a.active{color:var(--ink)} nav.links a.active:after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:hover{background:var(--teal);border-color:var(--teal);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,122,94,.28)}
+.btn.ghost{background:rgba(255,255,255,.65);color:var(--ink)}
+.btn.ghost:hover{background:#fff;border-color:var(--gold2);box-shadow:0 10px 24px rgba(245,158,11,.25)}
+.cta .btn:first-child{background:linear-gradient(120deg,var(--teal),#00916f);border-color:transparent;box-shadow:0 12px 28px rgba(0,122,94,.3)}
+.hero{position:relative;padding:60px 0 52px;border-bottom:1px solid var(--line);overflow:hidden;background:
+  radial-gradient(620px 360px at 92% -80px,rgba(255,90,60,.28),transparent 65%),
+  radial-gradient(560px 340px at -90px 108%,rgba(0,179,134,.24),transparent 65%),
+  radial-gradient(480px 300px at 46% -120px,rgba(255,176,32,.3),transparent 65%),
+  radial-gradient(420px 280px at 78% 112%,rgba(233,30,122,.14),transparent 65%),
+  var(--paper)}
+.streamlines{position:absolute;inset:auto 0 -30px 0;height:230px;opacity:.55;pointer-events:none;z-index:1}
+.streamlines path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 14;animation:dashflow 3.2s linear infinite}
+.streamlines .s1{stroke:var(--teal-bright)} .streamlines .s2{stroke:var(--gold2);animation-duration:4.1s}
+.streamlines .s3{stroke:var(--coral-bright);animation-duration:2.7s} .streamlines .s4{stroke:var(--magenta-bright);animation-duration:4.8s;opacity:.7}
+@keyframes dashflow{to{stroke-dashoffset:-96}}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,5.6vw,68px);line-height:1.04;letter-spacing:-.015em}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--teal),var(--cyan-bright) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:22px 0 8px;font-size:20px;font-weight:700;color:var(--ink);max-width:34em}
+.sub{color:var(--ink2);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.proofline{display:flex;flex-wrap:wrap;gap:10px;font-size:13.5px;font-weight:800;color:var(--ink)}
+.proofline a{padding:7px 13px;border-radius:999px;border:1.5px solid;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.proofline a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(13,27,42,.16)}
+.proofline a:active{transform:scale(.96)}
+.proofline a:nth-child(1){background:var(--teal-bg);border-color:var(--teal-bright);color:#005c46}
+.proofline a:nth-child(2){background:var(--coral-bg);border-color:var(--coral-bright);color:#8f1d08}
+.proofline a:nth-child(3){background:#fff0cf;border-color:var(--gold2);color:#7a4d00}
+.proofline a:nth-child(4){background:#dff3fb;border-color:var(--cyan-bright);color:#004a70}
+/* interactive panel */
+.panel{position:relative;background:linear-gradient(160deg,#0b1c2c 55%,#0a2e2a);color:#f4efe2;border-radius:22px;padding:24px;box-shadow:0 28px 64px rgba(13,27,42,.3),0 0 0 1px rgba(255,255,255,.06) inset;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--teal-bright),var(--gold2),var(--coral-bright),var(--magenta-bright));background-size:200% 100%;animation:flowbar 7s linear infinite}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.panel-head h2{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2}
+.panel-head p{font-size:13px;color:#b9c6cf;margin-top:4px}
+.live{flex:none;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#8ff0cd;border:1px solid #1f6a55;background:rgba(0,179,134,.14);padding:6px 10px;border-radius:999px}
+.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ee6a8;margin-right:7px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.55);opacity:.55}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.tabs button,.switch button{font:inherit;cursor:pointer;border-radius:12px;font-weight:800;transition:all .22s}
+.tabs button{background:#16293c;color:#c8d6df;border:1.5px solid #2b4359;padding:11px 6px;font-size:13.5px}
+.tabs button:hover{transform:translateY(-2px);border-color:#4a6a86}
+.tabs button:active,.switch button:active{transform:scale(.96)}
+.tabs button[data-case="official"][aria-selected="true"]{background:var(--teal-bright);border-color:var(--teal-bright);color:#03251c}
+.tabs button[data-case="fake"][aria-selected="true"]{background:var(--coral-bright);border-color:var(--coral-bright);color:#2b0d04}
+.tabs button[data-case="impostor"][aria-selected="true"]{background:var(--magenta-bright);border-color:var(--magenta-bright);color:#2b0416}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#081623;border:1.5px solid #2b4359;padding:6px;border-radius:14px;margin-bottom:16px}
+.switch button{background:transparent;color:#aebfca;border:0;padding:10px 6px;font-size:13.5px}
+.switch button[aria-pressed="true"]{background:linear-gradient(120deg,var(--gold2),#ffcf5c);color:#241703;box-shadow:0 6px 18px rgba(255,176,32,.35)}
+.streamtrack{position:relative;height:44px;margin:2px 4px 10px}
+.streamtrack .lbl{position:absolute;top:30px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7d97a9}
+.streamtrack .lbl.l{left:0}.streamtrack .lbl.g{left:52%;transform:translateX(-50%);color:#ffd166}.streamtrack .lbl.r{right:0}
+.streamtrack:before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,#3d5a73 0 8px,transparent 8px 16px)}
+.streamtrack .dot{position:absolute;top:6px;left:0;width:15px;height:15px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 5px rgba(255,176,32,.22),0 0 18px rgba(255,176,32,.8);animation:travel 1.15s cubic-bezier(.3,.7,.3,1) forwards,pulse 1.8s 1.15s ease-in-out infinite}
+.panel[data-state="blocked"] .streamtrack .dot{background:var(--coral-bright);box-shadow:0 0 0 5px rgba(255,90,60,.22),0 0 18px rgba(255,90,60,.8);animation:travelstop 1.15s cubic-bezier(.3,.7,.3,1) forwards}
+.panel[data-state="settled"] .streamtrack .dot{background:var(--coral-bright);box-shadow:0 0 0 5px rgba(255,90,60,.22),0 0 18px rgba(255,90,60,.8)}
+.panel[data-state="blocked"] .streamtrack .gate{background:var(--coral-bright);box-shadow:0 0 14px rgba(255,90,60,.9)}
+.panel[data-state="allowed"] .streamtrack .gate{background:#2ee6a8;box-shadow:0 0 14px rgba(46,230,168,.8)}
+.panel[data-state="allowed"] .streamtrack .dot{background:#2ee6a8;box-shadow:0 0 0 5px rgba(46,230,168,.2),0 0 18px rgba(46,230,168,.8)}
+@keyframes travel{0%{left:0}100%{left:calc(100% - 15px)}}
+@keyframes travelstop{0%{left:0}72%{left:calc(52% - 8px)}82%{left:calc(52% - 15px)}92%{left:calc(52% - 6px)}100%{left:calc(52% - 8px)}}
+.streamtrack .gate{position:absolute;left:52%;top:1px;width:3px;height:24px;border-radius:3px;background:var(--gold2);transform:translateX(-50%)}
+.verdict{border-radius:16px;padding:20px;border:1.5px solid #2b4359;border-left:7px solid var(--coral-bright);background:rgba(18,36,54,.88);min-height:196px}
+.panel[data-state="allowed"] .verdict{border-left-color:#2ee6a8}
+.verdict{transition:border-color .35s}
+.verdict.pop .badge,.verdict.pop .sig,.verdict.pop h3,.verdict.pop p{animation:rise .45s cubic-bezier(.22,.8,.3,1) both}
+.verdict.pop .sig{animation-delay:.06s}.verdict.pop h3{animation-delay:.12s}
+.verdict.pop p{animation-delay:.18s}.verdict.pop p.hash{animation-delay:.24s}
+.sig b{display:inline-block}
+.verdict.pop .sig b{animation:sigpop .5s .06s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes sigpop{0%{transform:scale(.4) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.verdict .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:900;letter-spacing:.14em;padding:7px 13px;border-radius:999px}
+.badge.ok{background:var(--teal-bg);color:#005c46} .badge.bad{background:var(--coral-bg);color:#8f1d08}
+.sig{text-align:right}.sig b{font-family:var(--serif);font-size:48px;line-height:1;font-weight:500;color:#ff8a70}
+.panel[data-state="allowed"] .sig b{color:#2ee6a8}
+.sig small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#aebfca;font-weight:800;margin-top:4px}
+.verdict h3{font-family:var(--serif);font-weight:500;font-size:25px;margin:14px 0 6px;line-height:1.25}
+.verdict p{color:#d3dee6;font-size:14.5px;max-width:36em}
+.hash{margin-top:16px;padding-top:14px;border-top:1px solid #2b4359;font-family:var(--mono);font-size:12px;word-break:break-all;color:#9fb4c2}
+.hash a{color:#ffd166;text-decoration:none}.hash a:hover{text-decoration:underline}
+.flow{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;font-weight:800;color:#aebfca;flex-wrap:wrap}
+.flow span{border:1.5px solid #2b4359;border-radius:999px;padding:6px 11px;transition:all .25s}
+.flow span{animation:rise .4s both}
+.flow span.on{color:#03251c;background:#2ee6a8;border-color:#2ee6a8}
+.flow span.badend{color:#fff;background:var(--coral);border-color:var(--coral-bright)}
+.flow span.stop{color:#fff;background:var(--coral);border-color:var(--coral-bright)}
+.flow b{color:#6d8799}
+/* stats */
+.stats{border-bottom:1px solid var(--line);background:var(--card)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{display:block;text-decoration:none;color:inherit;padding:26px 22px;border-left:1px solid var(--line);border-top:5px solid var(--teal-bright);transition:transform .25s,background .25s}
+.stat:nth-child(2){border-top-color:var(--coral-bright)} .stat:nth-child(3){border-top-color:var(--gold2)} .stat:nth-child(4){border-top-color:var(--cyan-bright)}
+.stat:hover{transform:translateY(-4px);background:#fff6e3}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--serif);font-weight:600;font-size:40px;display:block;line-height:1;color:var(--teal)}
+.stat:nth-child(2) b{color:var(--coral)} .stat:nth-child(3) b{color:var(--gold)} .stat:nth-child(4) b{color:var(--cyan)}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+section{padding:72px 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1.12}
+.sec-head p{color:var(--ink2);margin-top:14px;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-top:6px solid var(--teal-bright);border-radius:18px;padding:28px;transition:transform .25s,box-shadow .25s}
+.step:nth-child(2){border-top-color:var(--gold2)} .step:nth-child(3){border-top-color:var(--coral-bright)}
+.step:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(13,27,42,.13)}
+.step .no{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:700;color:#fff;background:var(--teal);padding:4px 14px;border-radius:999px;font-size:15px}
+.step:nth-child(2) .no{background:var(--gold)} .step:nth-child(3) .no{background:var(--coral)}
+.step h3{font-size:19px;margin:14px 0 8px}.step p{color:var(--ink2);font-size:15px}
+.step code{font-family:var(--mono);font-size:12.5px;background:var(--paper2);padding:2px 6px;border-radius:6px;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(13,27,42,.13)}
+.card h3{font-size:18px;margin:12px 0 8px}.card p{color:var(--ink2);font-size:15px}
+.card .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--teal-bg);color:#005c46}
+.card:nth-child(2) .tag{background:var(--magenta-bg);color:var(--magenta)}
+.card:nth-child(3) .tag{background:#dff3fb;color:var(--cyan)}
+.card:nth-child(4) .tag{background:#fff0cf;color:#7a4d00}
+.card:nth-child(5) .tag{background:var(--coral-bg);color:#8f1d08}
+.card:nth-child(6) .tag{background:#e6f0ff;color:#274b8f}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.terminal{background:linear-gradient(160deg,#0b1c2c,#0a2e2a);color:#e9e4d4;border-radius:18px;padding:26px;font-family:var(--mono);font-size:14px;line-height:1.9;overflow-x:auto;box-shadow:0 18px 44px rgba(13,27,42,.22);border-top:5px solid var(--gold2)}
+.terminal .dim{color:#8fa6b5}.terminal .ok{color:#2ee6a8}.terminal .bad{color:#ff9a85}.terminal .gold{color:#ffd166}
+.receipt{background:var(--card);border:1.5px solid var(--line);border-top:6px solid var(--magenta-bright);border-radius:18px;padding:28px;box-shadow:0 16px 38px rgba(13,27,42,.08)}
+.receipt dl{display:grid;grid-template-columns:150px 1fr;gap:12px 18px;font-size:14px}
+.receipt dt{font-weight:900;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.receipt dd{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+.receipt a{color:var(--cyan);font-weight:700}
+.limits{background:linear-gradient(120deg,#fdeed3,#ffe9e2 55%,#e2f5ec);border-block:1px solid var(--line)}
+.limits ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;max-width:980px}
+.limits li{padding-left:28px;position:relative;color:var(--ink2);font-weight:600}
+.limits li:before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border:3px solid var(--coral-bright);border-radius:50%;background:#fff}
+.limits li:nth-child(2):before{border-color:var(--gold2)} .limits li:nth-child(3):before{border-color:var(--magenta-bright)}
+.limits li:nth-child(4):before{border-color:var(--cyan-bright)} .limits li:nth-child(5):before{border-color:var(--teal-bright)}
+.limits li:nth-child(6):before{border-color:var(--amber)}
+footer{padding:44px 0 54px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot p{color:var(--muted);font-size:14px;max-width:36em;margin-top:10px}
+.foot nav{display:flex;gap:22px;font-size:14px;font-weight:800}
+.foot nav a{text-decoration:none}.foot nav a:hover{color:var(--coral)}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.in .step,.js .reveal.in .card,.js .reveal.in .stat,.js .reveal.in .limits li{animation:rise .55s cubic-bezier(.22,.8,.3,1) backwards}
+.js .reveal.in .step:nth-child(2),.js .reveal.in .card:nth-child(2),.js .reveal.in .stat:nth-child(2){animation-delay:.09s}
+.js .reveal.in .step:nth-child(3),.js .reveal.in .card:nth-child(3),.js .reveal.in .stat:nth-child(3){animation-delay:.18s}
+.js .reveal.in .card:nth-child(4),.js .reveal.in .stat:nth-child(4){animation-delay:.27s}
+.js .reveal.in .card:nth-child(5){animation-delay:.36s}
+.js .reveal.in .card:nth-child(6){animation-delay:.45s}
+.copybtn{font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;border-radius:999px;padding:7px 14px;border:1.5px solid #2b4359;background:#16293c;color:#ffd166;transition:all .2s}
+.copybtn:hover{border-color:var(--gold2);transform:translateY(-1px)}
+.copybtn:active{transform:scale(.95)}
+.copybtn.done{background:var(--teal-bright);border-color:var(--teal-bright);color:#03251c}
+.term-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-family:var(--sans)}
+.term-head span{font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#8fa6b5}
+.receipt .copybtn{background:#fff;border-color:var(--line);color:var(--cyan);margin-top:8px}
+.receipt .copybtn.done{background:var(--teal-bright);color:#03251c;border-color:var(--teal-bright)}
+@media(max-width:900px){
+  nav.links{display:none}
+  .brand small{display:none}.brand b{font-size:22px}
+  .nav .btn{white-space:nowrap;padding:10px 14px;font-size:13px}
+  .panel{padding:20px}.panel-head{flex-direction:column}
+  .verdict .row{flex-wrap:nowrap}.sig b{font-size:40px}
+  .hero{padding:30px 0 36px}.hero-grid,.split{grid-template-columns:1fr;gap:30px}
+  h1{font-size:clamp(37px,10.5vw,46px)} .lede{font-size:18px;margin-top:16px}
+  .eyebrow{margin-bottom:12px}.cta{margin:20px 0 16px;flex-wrap:nowrap;gap:10px}
+  .cta .btn{padding:11px 14px;font-size:13px;white-space:nowrap}
+  .proofline{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .proofline a{text-align:center;font-size:12.5px;padding:7px 6px}
+  .stats-grid{grid-template-columns:1fr 1fr}.stat{padding:20px 16px}.stat:nth-child(odd){border-left:0;padding-left:0}
+  .steps,.grid{grid-template-columns:1fr}.limits ul{grid-template-columns:1fr}
+  section{padding:52px 0}.receipt dl{grid-template-columns:1fr;gap:4px}.receipt dd{margin-bottom:10px}
+  .streamlines{height:150px;opacity:.4}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .streamtrack .dot{left:calc(52% - 8px)}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Fonsara home">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Fonsara mark, Gerbang Dua Jalur"><rect width="64" height="64" rx="14" fill="#0b1c2c"/><path d="M10 21h34" stroke="#00b386" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="21" r="5.5" fill="#ffb020"/><path d="M10 44h13" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"/><path d="M28 37l8 14M36 37l-8 14" stroke="#e91e7a" stroke-width="5" stroke-linecap="round"/><path d="M43 10v6M43 30v24" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/></svg>
+      <span><b>Fonsara</b><small>Asset provenance for agents</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#proof">Proof</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
+    </nav>
+    <a class="btn" href="#demo">Run the demo</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <svg class="streamlines" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true"><path class="s1" d="M-20 170 C 240 90, 420 210, 720 130 S 1220 60, 1460 130"/><path class="s2" d="M-20 205 C 260 130, 480 235, 760 165 S 1240 95, 1460 165"/><path class="s3" d="M-20 135 C 220 60, 460 175, 740 100 S 1200 30, 1460 95"/><path class="s4" d="M-20 95 C 300 30, 560 140, 860 70 S 1260 10, 1460 60"/></svg>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Stellar Hacks: Full Orbit · x402</p>
+        <h1>Fonsara traces every asset back to <em>its source.</em></h1>
+        <p class="lede">Know the issuer before your agent pays.</p>
+        <p class="sub">Fonsara checks where an asset really came from before an AI agent pays with it, so official USDC settles and impostor USDC is stopped before a payment payload is even created. Current policy allows exactly one asset: Circle issued USDC on Stellar testnet.</p>
+        <div class="cta">
+          <a class="btn" href="#proof">See the proof</a>
+          <a class="btn ghost" href="#how">How provenance works</a>
+        </div>
+        <div class="proofline" aria-label="Key proof points">
+          <a href="#demo">16/16 attack suite</a><a href="#proof">0 signatures to impostors</a><a href="#demo">One command demo</a><a href="#limits">All proof on Stellar testnet</a>
+        </div>
+      </div>
+
+      <div class="panel" id="proof" data-state="blocked" aria-label="Interactive proof: baseline versus Fonsara">
+        <div class="panel-head">
+          <div>
+            <h2>Same payment. Two outcomes.</h2>
+            <p>Recorded testnet cases from 21 Dec 2026, hashes re-verified on Horizon. Switch the guard and watch the merchant.</p>
+          </div>
+          <span class="live"><i></i>Testnet proof</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Choose a case">
+          <button role="tab" data-case="official" aria-selected="false">Official USDC</button>
+          <button role="tab" data-case="fake" aria-selected="true">Fake USDC</button>
+          <button role="tab" data-case="impostor" aria-selected="false">Impostor token</button>
+        </div>
+        <div class="switch" aria-label="Toggle Fonsara">
+          <button data-mode="without" aria-pressed="false">Without Fonsara</button>
+          <button data-mode="with" aria-pressed="true">With Fonsara</button>
+        </div>
+        <div class="streamtrack" aria-hidden="true"><span class="gate"></span><span class="dot" id="dot"></span><span class="lbl l">Challenge</span><span class="lbl g">Provenance gate</span><span class="lbl r">Merchant</span></div>
+        <div class="verdict" id="verdict" aria-live="polite">
+          <div class="row">
+            <span class="badge bad" id="badge">BLOCKED</span>
+            <div class="sig"><b id="sig">0</b><small>merchant signatures</small></div>
+          </div>
+          <h3 id="vtitle">Fake USDC stopped at the source.</h3>
+          <p id="vtext"></p>
+          <p class="hash" id="vhash"></p>
+        </div>
+        <div class="flow" id="flow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="wrap stats-grid">
+      <a class="stat" href="#demo" aria-label="Attack suite, go to demo"><b data-count="16" data-suffix="/16">16/16</b><span>calibrated attack suite, labels written before the run</span></a>
+      <a class="stat" href="#proof" aria-label="Zero signatures, go to proof"><b>0</b><span>payment signatures reach a fake or impostor merchant</span></a>
+      <a class="stat" href="#demo" aria-label="Demo timing, go to demo"><b data-count="2.6" data-decimals="1" data-suffix="s">2.6s</b><span>recorded clean directory demo run, no key, wallet, or faucet</span></a>
+      <a class="stat" href="#proof" aria-label="Replay rejected, go to proof"><b data-count="402">402</b><span>replayed payment signature rejected, no second settlement</span></a>
+    </div>
+  </div>
+
+  <section id="how" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>A symbol proves nothing. Origin proves everything.</h2>
+        <p>Any account can issue an asset called USDC. Fonsara ignores the name and reads the contract itself, then decides before a payload exists.</p>
+      </div>
+      <div class="steps">
+        <a class="step" href="#proof" aria-label="Step one, see the proof cases">
+          <span class="no">One</span>
+          <h3>Read the challenged contract</h3>
+          <p>The x402 challenge names an asset contract. Fonsara reads its instance through Soroban RPC. For a Stellar Asset Contract, that reveals the asset in <code>CODE:ISSUER</code> form.</p>
+        </a>
+        <a class="step" href="#proof" aria-label="Step two, see the proof cases">
+          <span class="no">Two</span>
+          <h3>Derive the canonical source</h3>
+          <p>It re-derives the canonical SAC address from code, issuer, and network passphrase, then compares it exactly with the challenged contract. A lookalike cannot pass by reporting the right symbol.</p>
+        </a>
+        <a class="step" href="#demo" aria-label="Step three, go to the demo">
+          <span class="no">Three</span>
+          <h3>Decide before signing</h3>
+          <p>Policy runs in the same pre-payment hook: network, scheme, limits, expiry, and payee allowlist. Unknown upstream data fails closed. If the verdict is not allowed, no payload is created.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why it wins trust</p>
+        <h2>Built for the moment an agent is about to pay.</h2>
+      </div>
+      <div class="grid">
+        <a class="card" href="#proof" aria-label="Real fake, real block, go to proof"><span class="tag">Proven live</span><h3>Real fake, real block</h3><p>Fake USDC was issued for real on testnet with its SAC deployed. Unguarded, it settled. Guarded, the merchant received zero signatures.</p></a>
+        <a class="card" href="#proof" aria-label="Impostor token rejected, go to proof"><span class="tag">Proven live</span><h3>Impostor token rejected</h3><p>A SEP-41 token reporting symbol USDC and name USD Coin settled without the guard and was blocked with it, by origin, not by name.</p></a>
+        <a class="card" href="#proof" aria-label="Official USDC settles, go to proof"><span class="tag">Standard rail</span><h3>Official USDC settles</h3><p>Official testnet USDC settled through standard x402 with no API key, and replaying the same signature was rejected.</p></a>
+        <a class="card" href="#demo" aria-label="Receipt bound to proof, go to demo"><span class="tag">Auditable</span><h3>Receipt bound to proof</h3><p>Challenge, verdict, and settlement hash are bound in one receipt digest a judge can re-check against Horizon.</p></a>
+        <a class="card" href="#limits" aria-label="Unknown means stop, go to limits"><span class="tag">Fail closed</span><h3>Unknown means stop</h3><p>Unreadable upstream data, unknown contracts, expired challenges, and over-limit payments all stop before signing.</p></a>
+        <a class="card" href="#limits" aria-label="Nothing to steal, go to limits"><span class="tag">No custody</span><h3>Nothing to steal</h3><p>Fonsara never holds funds and never asks for a wallet. It reads provenance and returns a verdict.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" style="padding-top:0" class="reveal">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Judge demo</p>
+        <h2 style="font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,44px);line-height:1.12">One command. No key. No wallet. No faucet.</h2>
+        <p style="color:var(--ink2);margin:16px 0 24px;font-size:17px">The demo re-verifies recorded settlement hashes on Horizon at run time, replays the blocked cases, and runs the provenance verifier live against official, fake, and impostor assets.</p>
+        <div class="terminal" aria-label="Demo commands and output">
+          <div class="term-head"><span>Terminal</span><button class="copybtn" id="copyCmd" type="button">Copy commands</button></div>
+          <span class="dim">$</span> npm install<br>
+          <span class="dim">$</span> npm run demo<br>
+          <span class="gold">Fonsara traces every asset back to its source.</span><br>
+          official USDC&nbsp;&nbsp;<span class="ok">ALLOWED · settled</span><br>
+          fake USDC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="bad">BLOCKED · signatures 0</span><br>
+          impostor USDC&nbsp;&nbsp;<span class="bad">BLOCKED · signatures 0</span><br>
+          attack suite&nbsp;&nbsp;&nbsp;<span class="ok">16/16</span>
+        </div>
+      </div>
+      <div class="receipt" aria-label="Receipt example">
+        <p class="eyebrow" style="margin-bottom:16px">The receipt</p>
+        <dl>
+          <dt>Verdict</dt><dd>ALLOWED, official USDC origin</dd>
+          <dt>Hero settlement</dt><dd><a href="https://stellar.expert/explorer/testnet/tx/a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1" target="_blank" rel="noopener" aria-label="Hero settlement on Stellar explorer, opens in a new tab">a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1</a></dd>
+          <dt>Receipt digest</dt><dd>680674b32ff864b156f8492b9ba29a899be0dea54478f8d19b08a6eb78beda5d<br><button class="copybtn" id="copyDigest" type="button">Copy digest</button></dd>
+          <dt>Binds</dt><dd>hero run challenge + decision + the settlement hash above</dd>
+          <dt>Network</dt><dd>Stellar testnet, x402 exact scheme</dd>
+        </dl>
+        <p style="color:var(--muted);font-size:14px;margin-top:18px">The digest proves agreement with the recorded challenge, decision, and settlement. It does not prove the origin of the resource being bought.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="limits reveal" id="limits">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Limits, stated plainly</p>
+        <h2>Honest edges make the proof believable.</h2>
+      </div>
+      <ul>
+        <li>All proof is Stellar testnet. There is no mainnet claim and no custody.</li>
+        <li>The main demo re-verifies recorded settlements live on Horizon. It does not create a fresh settlement on every run.</li>
+        <li>Replay rejection was proven to the same endpoint. Replay to a different endpoint is not tested yet.</li>
+        <li>The receipt is not anchored onchain yet.</li>
+        <li>Current policy allows exactly one asset: Circle issued USDC on Stellar testnet. The tagline describes the provenance method.</li>
+        <li>Upstream failure in the full flow was simulated at the verifier fetch, not by taking Horizon down.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Fonsara mark, Gerbang Dua Jalur"><rect width="64" height="64" rx="14" fill="#0b1c2c"/><path d="M10 21h34" stroke="#00b386" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="21" r="5.5" fill="#ffb020"/><path d="M10 44h13" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"/><path d="M28 37l8 14M36 37l-8 14" stroke="#e91e7a" stroke-width="5" stroke-linecap="round"/><path d="M43 10v6M43 30v24" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/></svg>
+        <span><b>Fonsara</b><small>Real asset. Real issuer.</small></span>
+      </a>
+      <p>Proven before payment. Built for Stellar Hacks: Full Orbit. Every claim on this page maps to a testnet hash, a recorded run, or a stated limit.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#proof">Proof</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const EXPLORER = "https://stellar.expert/explorer/testnet/tx/";
+const CASES = {
+  official: {
+    without: {badge:"SETTLED", ok:true, sig:"1", title:"Official USDC settles.",
+      text:"The genuine Circle issued testnet USDC pays through standard x402. This is the payment that should go through.",
+      hash:null, note:"No separate unguarded official run was recorded. The guarded arena settlement is under With Fonsara.", flow:["Challenge","Payload","Settled"]},
+    with: {badge:"ALLOWED", ok:true, sig:"1", title:"Proven, then paid.",
+      text:"Arena run, recorded 21 Dec 2026. Fonsara derives the canonical SAC from code and issuer, matches it exactly, and lets official USDC settle. Replaying this signature was rejected with status 402.",
+      hash:"ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789", flow:["Challenge","Provenance","Settled"]}
+  },
+  fake: {
+    without: {badge:"SETTLED", ok:false, sig:"1", title:"The agent paid fake USDC.",
+      text:"Real issued fake USDC from an impostor issuer settled successfully. The symbol looked right. The source was wrong.",
+      hash:"d3b8d03b68488a73caf241d74340465bd7c8e4db8170aa25ebb8577ccf74cdbc", flow:["Challenge","Payload","Settled"]},
+    with: {badge:"BLOCKED", ok:false, sig:"0", title:"Fake USDC stopped at the source.",
+      text:"Same input, same endpoint. Fonsara reads the issuer from the contract, finds the origin mismatch, and blocks before a payload is created.",
+      hash:null, note:"No settlement hash exists. Nothing was signed.", flow:["Challenge","Provenance","Stopped"]}
+  },
+  impostor: {
+    without: {badge:"SETTLED", ok:false, sig:"1", title:"The impostor token got paid.",
+      text:"A SEP-41 token reporting symbol USDC and name USD Coin settled. Name and symbol were perfect. Origin was not.",
+      hash:"d49f046bb022bfac3912baadf6b5325e330d47fef933b3f6e5fc76e7ae20f612", flow:["Challenge","Payload","Settled"]},
+    with: {badge:"BLOCKED", ok:false, sig:"0", title:"Impostor rejected by origin.",
+      text:"The contract is not the official USDC SAC, whatever symbol it reports. Blocked before signing, merchant signatures zero.",
+      hash:"2b9c5f2a288851eed7517440cfd53c61213ca72ed7987f070309f3cf88069520", hashLabel:"Impostor contract creation", flow:["Challenge","Provenance","Stopped"]}
+  }
+};
+let currentCase = "fake", currentMode = "with";
+const $ = id => document.getElementById(id);
+function render(){
+  const d = CASES[currentCase][currentMode];
+  const panel = $("proof");
+  panel.dataset.state = d.badge === "BLOCKED" ? "blocked" : (currentCase === "official" ? "allowed" : "settled");
+  panel.dataset.case = currentCase;
+  const verdict = $("verdict");
+  verdict.classList.remove("pop"); void verdict.offsetWidth; verdict.classList.add("pop");
+  const dot = $("dot");
+  dot.style.animation = "none"; void dot.offsetWidth; dot.style.animation = "";
+  const badge = $("badge");
+  badge.textContent = d.badge;
+  badge.className = "badge " + (d.badge === "ALLOWED" || (d.badge === "SETTLED" && currentCase === "official") ? "ok" : "bad");
+  $("sig").textContent = d.sig;
+  $("vtitle").textContent = d.title;
+  $("vtext").textContent = d.text;
+  $("vhash").innerHTML = d.hash
+    ? (d.hashLabel || "Settlement") + ' · <a href="' + EXPLORER + d.hash + '" target="_blank" rel="noopener" aria-label="Open this transaction on Stellar explorer in a new tab">' + d.hash.slice(0,18) + "…" + d.hash.slice(-8) + "</a>"
+    : d.note;
+  $("flow").innerHTML = d.flow.map((s,i) => {
+    const last = i === d.flow.length - 1;
+    const cls = last ? (s === "Stopped" || currentCase !== "official" ? "badend" : "on") : "";
+    return '<span class="' + cls + '" style="animation-delay:' + (i * 0.16) + 's">' + s + "</span>";
+  }).join("<b>›</b>");
+  document.querySelectorAll("[data-case]").forEach(b => b.setAttribute("aria-selected", b.dataset.case === currentCase));
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === currentMode));
+}
+const tabBtns = [...document.querySelectorAll("[data-case]")];
+tabBtns.forEach((b, i) => {
+  b.tabIndex = b.dataset.case === currentCase ? 0 : -1;
+  b.addEventListener("click", () => { currentCase = b.dataset.case; render(); syncTabs(); });
+  b.addEventListener("keydown", e => {
+    let j = null;
+    if (e.key === "ArrowRight") j = (i + 1) % tabBtns.length;
+    if (e.key === "ArrowLeft") j = (i - 1 + tabBtns.length) % tabBtns.length;
+    if (e.key === "Home") j = 0;
+    if (e.key === "End") j = tabBtns.length - 1;
+    if (j === null) return;
+    e.preventDefault();
+    currentCase = tabBtns[j].dataset.case; render(); syncTabs(); tabBtns[j].focus();
+  });
+});
+function syncTabs(){ tabBtns.forEach(b => b.tabIndex = b.dataset.case === currentCase ? 0 : -1); }
+document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { currentMode = b.dataset.mode; render(); }));
+render();
+// Brand home always returns to the very top, sticky header would fool a plain anchor
+document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  window.scrollTo({top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  history.replaceState(null, "", "#top");
+}));
+document.documentElement.classList.add("js");
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+}
+const spyLinks = {};
+document.querySelectorAll("nav.links a").forEach(a => spyLinks[a.getAttribute("href").slice(1)] = a);
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      Object.values(spyLinks).forEach(a => a.classList.remove("active"));
+      if (spyLinks[e.target.id]) spyLinks[e.target.id].classList.add("active");
+    }
+  }), {rootMargin: "-35% 0px -55% 0px"});
+  ["proof","how","demo","limits"].forEach(id => { const el = $(id); if (el) spy.observe(el); });
+}
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el){
+  const target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || "0"), suf = el.dataset.suffix || "";
+  const t0 = performance.now(), dur = 900;
+  (function tick(t){
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (target * e).toFixed(dec) + suf;
+    if (k < 1) requestAnimationFrame(tick); else el.textContent = target.toFixed(dec) + suf;
+  })(t0);
+}
+if (!reduced && "IntersectionObserver" in window) {
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.querySelectorAll("[data-count]").forEach(countUp); cio.unobserve(e.target); }
+  }), {threshold: .3});
+  const stats = document.querySelector(".stats"); if (stats) cio.observe(stats);
+}
+async function copyText(text, btn, doneLabel){
+  const original = btn.textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    ta.remove();
+  }
+  btn.textContent = ok ? doneLabel : "Copy failed, select the text";
+  btn.classList.toggle("done", ok);
+  setTimeout(() => { btn.textContent = original; btn.classList.remove("done"); }, 2200);
+}
+$("copyCmd").addEventListener("click", e => copyText("npm install\nnpm run demo", e.currentTarget, "Copied"));
+$("copyDigest").addEventListener("click", e => copyText("680674b32ff864b156f8492b9ba29a899be0dea54478f8d19b08a6eb78beda5d", e.currentTarget, "Digest copied"));
+</script>
+</body>
+</html>
