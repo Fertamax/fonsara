@@ -1,0 +1,37 @@
+{
+  "name": "fonsara",
+  "version": "1.0.0",
+  "description": "Fonsara traces every asset back to its source.",
+  "main": "src/verifier.mjs",
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "setup": "node scripts/setup-testnet.mjs",
+    "hero": "node scripts/hero.mjs",
+    "arena": "node scripts/arena.mjs",
+    "suite": "node scripts/attack-suite.mjs",
+    "deploy-impostor": "node scripts/deploy-impostor.mjs",
+    "check-endpoint": "node scripts/check-endpoint.mjs",
+    "example": "node examples/integrate.mjs"
+  },
+  "keywords": [
+    "stellar",
+    "x402",
+    "usdc",
+    "agent-payments",
+    "asset-provenance"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@x402/core": "^2.34.0",
+    "@x402/express": "^2.34.0",
+    "@x402/fetch": "^2.34.0",
+    "@x402/stellar": "^2.34.0",
+    "express": "^5.3.0"
+  },
+  "exports": {
+    ".": "./src/verifier.mjs"
+  }
+}
