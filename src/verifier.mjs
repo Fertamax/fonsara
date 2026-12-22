@@ -94,10 +94,19 @@ export async function verifyPaymentRequirement(req, options = {}) {
   if (req.network !== OFFICIAL_TESTNET_USDC.network) {
     reasons.push(`network mismatch: expected ${OFFICIAL_TESTNET_USDC.network}, got ${req.network}`);
   }
+  if (options.strictChallenge && !req.scheme) {
+    reasons.push("scheme missing from challenge, failing closed");
+  }
   if (req.scheme && req.scheme !== "exact") {
     reasons.push(`scheme not supported by policy: ${req.scheme}`);
   }
   const expiry = req.expiresAt ?? req.validBefore ?? req.extra?.expiresAt;
+  if (options.strictChallenge && expiry == null) {
+    reasons.push("expiry missing from challenge, failing closed");
+  }
+  if (options.strictChallenge && !/^G[A-Z2-7]{55}$/.test(req.payTo ?? "")) {
+    reasons.push("payTo missing or not a Stellar account address, failing closed");
+  }
   if (expiry != null) {
     const expiryMs = typeof expiry === "number" ? expiry * (expiry < 1e12 ? 1000 : 1) : Date.parse(expiry);
     if (!Number.isFinite(expiryMs) || expiryMs <= Date.now()) {
@@ -214,4 +223,91 @@ export function makeReceipt({ challenge, decision, settlementHash = null }) {
   };
   const digest = createHash("sha256").update(canonicalJson(body)).digest("hex");
   return { ...body, receiptDigest: digest };
+}
+
+// Official registry, Stellar testnet. Registry membership and proven
+// settlement are different claims, kept separate on purpose: USDC and EURC
+// are both Circle issued and verified live in this registry, while the
+// x402 settlement proven with a hash is official USDC. EURC settlement is
+// not claimed until a settlement hash exists.
+export const OFFICIAL_TESTNET_ASSETS = [
+  { ...OFFICIAL_TESTNET_USDC, settlementProven: true },
+  {
+    network: "stellar:testnet",
+    assetCode: "EURC",
+    issuer: "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+    assetContract: "CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ",
+    decimals: 7,
+    settlementProven: false,
+    source: "Circle EURC contract addresses, Stellar Testnet",
+  },
+];
+export const NATIVE_XLM_SAC = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
+
+// Read-only provenance lookup for any SAC or contract address on testnet.
+// Verdicts: official, foreign-sac, contract-token, native, unknown.
+// Official means an exact match with the verified registry above.
+// paymentAllowed is true only where settlement is proven, today USDC.
+// Unknown or unreadable origin fails closed with paymentAllowed false.
+export async function lookupProvenance(assetContract, options = {}) {
+  const registry = options.registry ?? OFFICIAL_TESTNET_ASSETS;
+  const hit = registry.find((a) => a.assetContract === assetContract);
+  if (hit) {
+    return {
+      verdict: "official",
+      code: hit.assetCode,
+      issuer: hit.issuer,
+      assetContract,
+      settlementProven: hit.settlementProven === true,
+      paymentAllowed: hit.settlementProven === true,
+      note: hit.settlementProven
+        ? "Circle issued, in the official registry, x402 settlement proven on testnet."
+        : "Circle issued, in the official registry, verified live. Settlement is not claimed yet.",
+    };
+  }
+  if (assetContract === NATIVE_XLM_SAC) {
+    return {
+      verdict: "native",
+      code: "XLM",
+      issuer: null,
+      assetContract,
+      settlementProven: false,
+      paymentAllowed: false,
+      note: "Native XLM has no issuer. Recognized by lookup, not in the stablecoin payment policy.",
+    };
+  }
+  let origin = null;
+  if (options.identifyOrigin) {
+    try {
+      origin = await options.identifyOrigin(assetContract);
+    } catch (err) {
+      return { verdict: "unknown", assetContract, settlementProven: false, paymentAllowed: false, error: err.message,
+        note: "Origin could not be read, failing closed." };
+    }
+  }
+  if (origin?.isSac && origin.issuer) {
+    return {
+      verdict: "foreign-sac",
+      code: origin.code,
+      issuer: origin.issuer,
+      derivedMatches: origin.derivedMatches,
+      assetContract,
+      settlementProven: false,
+      paymentAllowed: false,
+      note: origin.derivedMatches
+        ? "Canonical Stellar Asset Contract, but the issuer is not in the official registry."
+        : "Claims an asset origin but is not the canonical Stellar Asset Contract for it.",
+    };
+  }
+  if (origin && origin.isSac === false) {
+    return {
+      verdict: "contract-token",
+      assetContract,
+      settlementProven: false,
+      paymentAllowed: false,
+      note: "SEP-41 contract token with no SAC origin. A symbol proves nothing.",
+    };
+  }
+  return { verdict: "unknown", assetContract, settlementProven: false, paymentAllowed: false,
+    note: "Origin could not be established, failing closed." };
 }

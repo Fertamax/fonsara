@@ -69,7 +69,8 @@ export function createMerchant({ merchantAddress, fakeSac, impostorContract = nu
     ),
   );
 
-  for (const path of ["/official", "/fake", "/official-expensive", "/impostor"]) {
+  const handlerPaths = ["/official", "/fake", "/official-expensive", ...(impostorContract ? ["/impostor"] : [])];
+  for (const path of handlerPaths) {
     app.get(path, (req, res) => {
       res.json({ ok: true, resource: path, product: "Fonsara" });
     });
