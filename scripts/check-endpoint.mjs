@@ -54,10 +54,11 @@ let decision;
 try {
   decision = await verifyPaymentRequirement(requirements, {
     identifyOrigin: (id) => identifySacOrigin(id, { rpcUrl: RPC_URL, sdk }),
+    strictChallenge: true,
   });
 } catch (err) {
   fail("BLOCKED", `provenance check failed, failing closed: ${err.message}`, res.status);
 }
 
-console.log(JSON.stringify({ url: url.href, status: res.status, requirements, decision }, null, 2));
+console.log(JSON.stringify({ url: url.href, status: res.status, requirements, decision, limits: "payTo format is checked, but no expected recipient allowlist is configured in this checker, so ALLOWED does not prove the recipient is the one you intended." }, null, 2));
 if (decision.verdict !== "ALLOWED") process.exitCode = 1;
