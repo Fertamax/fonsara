@@ -458,6 +458,231 @@ h1 em{background:none;color:var(--teal)}
   .judge-steps b{font-size:13px;white-space:nowrap}
   .judge-steps .n{width:25px;height:25px;font-size:12px}
 }
+
+/* Design pass 22 Dec night: rival app patterns, Fonsara identity.
+   One working accent, live data first, dense console surfaces. */
+:root{--radius:14px;--shadow:0 14px 36px rgba(13,27,42,.14)}
+body{background:linear-gradient(180deg,#fffaf0 0,#fff8ec 420px)}
+.wrap{max-width:1220px}
+header{background:rgba(255,250,240,.96)}
+header:after{height:2px;background:var(--teal-bright);animation:none}
+.nav{padding-top:11px;padding-bottom:11px}
+.brand svg{width:38px;height:38px;border-radius:10px}
+.brand b{font-size:24px}
+nav.links{gap:22px}
+nav.links a:after{background:var(--teal-bright);height:2px}
+nav.links a.active{color:var(--teal)}
+.btn{border-radius:12px;min-height:44px}
+.btn:hover{transform:translateY(-1px)}
+.statusbar{background:var(--dark);color:#c8d6df;border-bottom:1px solid #20384e;font-family:var(--mono);font-size:11.5px}
+.statusbar-in{display:flex;align-items:center;gap:22px;min-height:34px;overflow:hidden;white-space:nowrap}
+.statusbar span{display:inline-flex;align-items:center;gap:7px}
+.statusbar i{width:7px;height:7px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 0 4px rgba(46,230,168,.14)}
+.statusbar .status-right{margin-left:auto;color:#8fa6b5}
+.hero{padding:36px 0 30px}
+[data-page="home"] .hero-grid{grid-template-columns:.94fr 1.06fr;gap:44px;align-items:start}
+.hero h1{font-size:clamp(42px,4.6vw,62px);line-height:1.04;letter-spacing:-.015em}
+.eyebrow{letter-spacing:.13em}
+.lede{margin-top:18px}
+.sub{max-width:34em}
+.hero-boundary{background:rgba(255,255,255,.55);padding:10px 12px;border-radius:0 10px 10px 0}
+.proofline{gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fffdf7;max-width:520px}
+.proofline a{flex:1;border:0!important;border-radius:0!important;background:transparent!important;padding:11px 14px}
+.proofline a+a{border-left:1px solid var(--line)!important}
+.console,.lookup-panel,.panel,.live-proof{border-radius:var(--radius);border:1px solid #20384e;box-shadow:var(--shadow)}
+.console{padding:22px}
+.console h2{font-size:30px;margin:12px 0 14px}
+.console-head .evidence-label{border-radius:999px}
+.lookup-row input{border-radius:10px;min-height:46px}
+.lookup-row .btn{min-height:46px}
+.compare button{border-radius:12px}
+.compare button[aria-pressed="true"]{outline-width:2px;outline-offset:1px}
+.compare .official[aria-pressed="true"]{outline-color:#2ee6a8}
+.compare .fake[aria-pressed="true"]{outline-color:#ff8a70}
+.compare button:active,.lookup-examples button:active{transform:scale(.985)}
+.console[data-verdict="official"] .verdict-meaning,.lookup-result[data-verdict="official"] .verdict-meaning{border-left-color:#2ee6a8}
+.console[data-verdict="foreign-sac"] .verdict-meaning,.console[data-verdict="contract-token"] .verdict-meaning,.lookup-result[data-verdict="foreign-sac"] .verdict-meaning,.lookup-result[data-verdict="contract-token"] .verdict-meaning{border-left-color:#ff8a70}
+.console[data-verdict="unknown"] .verdict-meaning,.lookup-result[data-verdict="unknown"] .verdict-meaning{border-left-color:var(--gold2)}
+.console[data-verdict="unknown"] .console-out>b,.lookup-result[data-verdict="unknown"] .verdict-word{color:#b77900}
+.lookup-result[data-verdict="official"] .verdict-word{color:var(--teal)}
+.lookup-result[data-verdict="foreign-sac"] .verdict-word,.lookup-result[data-verdict="contract-token"] .verdict-word{color:var(--coral)}
+button[aria-busy="true"]{opacity:.78;cursor:wait}
+button[aria-busy="true"]:after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.page-links{gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);padding:0;margin-top:26px;margin-bottom:34px}
+.page-links a{border:0;border-top:0;border-radius:0;padding:18px;position:relative}
+.page-links a+a{border-left:1px solid var(--line)}
+.page-links a:after{content:"→";position:absolute;right:16px;top:16px;color:var(--teal);font-weight:900;transition:transform .2s}
+.page-links a:hover{background:#fff;transform:none;box-shadow:none}
+.page-links a:hover:after{transform:translateX(3px)}
+section{padding:44px 0}
+.sec-head{max-width:780px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(34px,4vw,48px);line-height:1.08;letter-spacing:-.012em}
+.sec-head p{font-size:16.5px}
+.judge{background:radial-gradient(720px 360px at 88% -80px,rgba(0,179,134,.16),transparent 65%),var(--dark)}
+.judge-steps button{border-radius:11px}
+.judge-steps button[aria-current="step"]{border-color:var(--teal-bright);box-shadow:0 10px 26px rgba(0,0,0,.24)}
+.judge-card{border-radius:var(--radius);border-top:4px solid var(--teal-bright);box-shadow:var(--shadow)}
+.judge-progress{height:6px}
+.judge-progress i{background:var(--teal-bright)}
+.judge-controls{position:static;box-shadow:none}
+.lookup-page,.proof-page{padding:40px 0 52px}
+.lookup-shell{gap:24px}
+.lookup-panel,.lookup-result{border-radius:var(--radius);box-shadow:var(--shadow)}
+.lookup-panel{border-top:4px solid var(--teal-bright)}
+.lookup-result{border-top:4px solid var(--teal-bright);min-height:0}
+.lookup-result dl{gap:0;margin-top:14px;border-top:1px solid var(--line)}
+.lookup-result dt,.lookup-result dd{padding:9px 0;border-bottom:1px solid #f0e2c8}
+.lookup-result dd{overflow-wrap:normal;word-break:break-word}
+.raw-inspector{margin-top:16px;border:1px solid var(--line);border-radius:11px;background:#fffaf0}
+.raw-inspector summary{cursor:pointer;padding:11px 13px;font-weight:900;font-size:13px}
+.raw-inspector pre{padding:0 13px 13px;overflow:auto;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--ink2)}
+.registry-cards{gap:12px}
+.registry-card{border-radius:12px}
+.registry-card code{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proof-panel-wrap{max-width:none;display:grid;grid-template-columns:1.04fr .96fr;gap:24px;align-items:start}
+.panel:before{height:4px;background:var(--teal-bright);animation:none}
+.panel .switch button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.live-proof{margin-top:0;padding:22px}
+.live-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.live-row code{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-state{white-space:nowrap}
+.card,.step,.defense,.registry-card{border-radius:12px}
+.card .tag{background:var(--teal-bg)!important;color:#005c46!important}
+.card:hover,.step:hover{transform:translateY(-3px)}
+.terminal,.receipt{border-radius:var(--radius)}
+.receipt dd{overflow-wrap:anywhere}
+@media(max-width:900px){
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .statusbar-in{gap:14px;font-size:10.5px}
+  .statusbar .status-mid{display:none}
+  .hero{padding:24px 0 26px}
+  [data-page="home"] .hero-grid{grid-template-columns:1fr;gap:22px}
+  .hero h1{font-size:37px}
+  .lede{margin-top:14px;font-size:19px}
+  .sub{font-size:15.5px}
+  .hero-boundary{font-size:12.5px;padding:8px 10px}
+  .judge-sigbar .sig small{max-width:none;font-size:11px;white-space:nowrap}
+  .console{padding:18px}
+  .page-links{grid-template-columns:1fr 1fr;margin-top:20px;margin-bottom:24px}
+  .page-links a{padding:16px}
+  .page-links a:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+  .page-links a:nth-child(4){border-top:1px solid var(--line)}
+  section{padding:34px 0}
+  .lookup-page,.proof-page{padding:32px 0 42px}
+  .proof-panel-wrap{grid-template-columns:1fr}
+  .judge-card{padding-bottom:104px}
+  .judge-controls{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));box-shadow:0 14px 34px rgba(13,27,42,.2)}
+  .tabbar{border-radius:16px;padding:6px}
+  .tabbar a{font-size:11px!important;padding:11px 0!important;border-radius:11px}
+  .tabbar a.active{background:var(--teal);color:#fff}
+  .live-row{grid-template-columns:1fr;gap:8px}
+  .live-state{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  button[aria-busy="true"]:after{animation:none}
+}
+
+.hero-grid>*,.lookup-shell>*,.proof-panel-wrap>*,.judge-shell>*{min-width:0}
+.console,.lookup-panel,.lookup-result,.panel,.live-proof{max-width:100%}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs button{min-width:0}
+.switch{display:grid;grid-template-columns:1fr 1fr}
+.switch button{min-width:0}
+
+.page:focus,.page:focus-visible{outline:none}
+
+/* Living app layer, 22 Dec 2026: movement is tied to a real state change.
+   The gate flow mirrors the current verdict, the activity rail records only
+   actions from this visit, and checking states pulse only while a live read
+   is actually running. Nothing here invents a feed. */
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.gate-flow{margin-top:16px;border:1px solid #2b4359;border-radius:12px;padding:13px 14px 11px;background:rgba(16,38,60,.72)}
+.lookup-result .gate-flow{background:#fffdf7;border-color:var(--line)}
+.gate-track{position:relative;height:34px;margin:2px 8px 4px}
+.gate-track:before{content:"";position:absolute;left:0;right:0;top:16px;border-top:2px dashed #4a6a86}
+.gate-node{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;background:#10263c;border:2px solid #7d9bb2;transform:translateX(-50%);transition:background .3s,border-color .3s,box-shadow .3s}
+.lookup-result .gate-node{background:#fffdf7}
+.gate-node.start{left:0}.gate-node.gate{left:50%;border-radius:4px;border-color:var(--gold2);background:rgba(255,176,32,.16)}
+.gate-node.end{left:100%}
+.gate-dot{position:absolute;top:11px;left:0;width:12px;height:12px;border-radius:50%;background:#9fb4c2;transform:translateX(-50%);transition:left .85s cubic-bezier(.22,.8,.3,1),background .3s,box-shadow .3s;z-index:1}
+.gate-flow[data-state="tracing"] .gate-dot{left:50%;background:var(--gold2);box-shadow:0 0 0 6px rgba(255,176,32,.18);animation:gatePulse .8s ease-in-out infinite alternate}
+.gate-flow[data-state="allowed"] .gate-dot{left:100%;background:#2ee6a8;box-shadow:0 0 0 6px rgba(46,230,168,.16)}
+.gate-flow[data-state="allowed"] .gate-node.end{background:#2ee6a8;border-color:#2ee6a8}
+.gate-flow[data-state="blocked"] .gate-dot{left:50%;background:#ff5a3c;box-shadow:0 0 0 6px rgba(255,90,60,.18)}
+.gate-flow[data-state="blocked"] .gate-node.gate{border-color:#ff5a3c;background:rgba(255,90,60,.2)}
+.gate-flow[data-state="held"] .gate-dot{left:50%;background:var(--gold2);box-shadow:0 0 0 6px rgba(255,176,32,.18)}
+@keyframes gatePulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.28)}}
+.gate-labels{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8fa6b5}
+.lookup-result .gate-labels{color:var(--muted)}
+.gate-labels span:nth-child(2){color:var(--gold2)}
+.gate-outcome{font-size:13px!important;font-weight:800;margin-top:8px!important;color:#d3dee6!important}
+.lookup-result .gate-outcome{color:var(--ink2)!important}
+.activity-rail{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,253,247,.82);padding:13px 15px;max-width:520px}
+.activity-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--mono);font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.activity-head i{width:7px;height:7px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 0 4px rgba(46,230,168,.16);display:inline-block;margin-right:7px}
+.activity-list{list-style:none;margin-top:9px;display:grid;gap:7px}
+.activity-list li{display:grid;grid-template-columns:72px 1fr;gap:10px;font-size:13px;color:var(--ink2);animation:activityIn .35s ease both}
+.activity-list time{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:2px}
+.activity-list b{color:var(--ink)}
+@keyframes activityIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.lookup-process li{position:relative;transition:color .25s,border-color .25s}
+.lookup-process li.on{animation:processPulse .8s ease-in-out infinite alternate}
+.lookup-process li.done:before{content:"✓ "}
+@keyframes processPulse{from{opacity:.62}to{opacity:1}}
+.live-row{transition:border-color .3s,background .3s,transform .3s}
+.live-row.checking{border-color:var(--gold2);animation:rowChecking .8s ease-in-out infinite alternate}
+.live-row.verified{border-color:rgba(46,230,168,.55)}
+.live-row.failed{border-color:rgba(255,90,60,.65)}
+@keyframes rowChecking{from{background:#10263c}to{background:#16304a}}
+.judge-card.step-in{animation:judgeStepIn .38s cubic-bezier(.22,.8,.3,1) both}
+@keyframes judgeStepIn{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:none}}
+.judge-sigbar .sig b.pop{animation:sigPop .42s cubic-bezier(.22,.8,.3,1) both}
+@keyframes sigPop{0%{transform:scale(.72)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
+.compare button[aria-pressed="true"]{box-shadow:0 0 0 2px currentColor inset,0 14px 30px rgba(0,0,0,.22)}
+@media(max-width:900px){.activity-rail{max-width:none}.gate-flow{padding:12px}.activity-list li{grid-template-columns:64px 1fr}}
+
+.registry-cards,.live-rows{grid-template-columns:minmax(0,1fr)}
+.registry-card,.live-row,.live-row>div,.lookup-result,.lookup-panel{min-width:0;max-width:100%}
+.registry-card code,.live-row code{max-width:100%}
+.raw-inspector pre{max-width:100%;overflow:auto}
+
+@media(max-width:900px){
+  .console{padding:16px}
+  .console h2{font-size:27px;margin:9px 0 10px}
+  .console .lookup-row{gap:8px;margin-top:7px}
+  .console .lookup-row input,.console .lookup-row .btn{min-height:42px;padding-top:10px;padding-bottom:10px}
+  .console .compare{margin-top:13px;gap:8px}
+  .console .compare button{padding:11px 12px}
+  .console .compare .origin,.console .compare .consequence{font-size:12.5px;line-height:1.35}
+  .console .lookup-examples{margin-top:10px}
+  .console-out{margin-top:13px;padding-top:12px}
+  .console-out b{font-size:23px}
+  .console .verdict-meaning{font-size:14px;padding:10px 12px}
+  .gate-flow{margin-top:11px;padding:10px 11px 9px}
+  .gate-track{height:29px}
+  .gate-outcome{font-size:12.5px!important}
+}
+
+@media(max-width:900px){
+  [data-page="home"] .hero{padding-top:14px}
+  .console .lookup-row{flex-direction:row}
+  .console .lookup-row input{flex:1;min-width:0}
+  .console .lookup-row .btn{width:auto;padding-left:18px;padding-right:18px}
+  .console .compare .tap{display:none}
+}
+
+@media(max-width:900px){
+  [data-page="home"] .console{order:-1}
+  .lookup-page .sec-head,.proof-page .sec-head,.judge .sec-head{margin-bottom:20px}
+  .lookup-page .sec-head h2,.proof-page .sec-head h2,.judge .sec-head h2{font-size:34px;line-height:1.08}
+  .lookup-page .sec-head p,.proof-page .sec-head p,.judge .sec-head p{font-size:15.5px;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){
+  .gate-dot,.gate-node,.live-row,.lookup-process li{transition:none!important;animation:none!important}
+  .activity-list li,.judge-card.step-in,.judge-sigbar .sig b.pop{animation:none!important}
+}
 </style>
 </head>
 <body id="top">
@@ -473,6 +698,7 @@ h1 em{background:none;color:var(--teal)}
     <a class="btn" href="#guided">Guided demo · 90 sec</a>
   </div>
 </header>
+<div class="statusbar" aria-label="Fonsara status"><div class="wrap statusbar-in"><span><i aria-hidden="true"></i>Stellar testnet</span><span class="status-mid">Registry USDC + EURC</span><span class="status-mid">Settlement proven: official USDC</span><span class="status-right">Read only · no wallet</span></div></div>
 
 <main>
   <div class="page" data-page="home" aria-label="Home">
@@ -1030,7 +1256,7 @@ function renderLiveRows(states){
 async function runLiveProof(){
   if (liveProofRunning) return;
   liveProofRunning = true;
-  const btn = $("liveProofRun"); btn.disabled = true; btn.textContent = "Checking Horizon live...";
+  const btn = $("liveProofRun"); btn.disabled = true; btn.setAttribute("aria-busy","true"); btn.textContent = "Checking Horizon live...";
   renderLiveRows(LIVE_HASHES.map(() => ({cls:"", text:"CHECKING"})));
   $("liveProofChecked").textContent = "Calling Horizon testnet from your browser now.";
   const states = await Promise.all(LIVE_HASHES.map(async ([label, hash]) => {
@@ -1049,7 +1275,7 @@ async function runLiveProof(){
   $("liveProofChecked").textContent = "Live check finished " + new Date().toLocaleTimeString() +
     ": " + okCount + " of " + LIVE_HASHES.length + " recorded hashes read successful on Horizon testnet. " +
     (okCount === LIVE_HASHES.length ? "Recorded proof still holds." : "Anything not verified is shown as not verified, never assumed.");
-  btn.disabled = false; btn.textContent = "Re-verify hashes live";
+  btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = "Re-verify hashes live";
   liveProofRunning = false; liveProofDone = true;
 }
 renderLiveRows([]);
@@ -1105,6 +1331,9 @@ function verdictMeaning(r){
 }
 function renderLookup(r, ui){
   ui = ui || {};
+  document.querySelector(".console").dataset.verdict = r.verdict;
+  document.querySelector(".lookup-result").dataset.verdict = r.verdict;
+  document.querySelectorAll("#homeLookupRun,#lookupRun").forEach(b => { b.disabled = false; b.removeAttribute("aria-busy"); });
   if (ui.home){
     $("homeLookupVerdict").textContent = r.verdict + (r.code ? " · " + r.code : "");
     $("homeLookupMeaning").textContent = verdictMeaning(r);
@@ -1136,6 +1365,7 @@ async function runLookup(address, ui){
   document.querySelectorAll("[data-lookup]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lookup === addr ? "true" : "false"));
   document.querySelectorAll("[data-home-lookup]").forEach(b => b.setAttribute("aria-pressed", b.dataset.homeLookup === addr ? "true" : "false"));
   const render = (r) => renderLookup(r, ui);
+  document.querySelectorAll("#homeLookupRun,#lookupRun").forEach(b => { b.disabled = true; b.setAttribute("aria-busy","true"); });
   if (!/^C[A-Z2-7]{55}$/.test(addr)){
     render({verdict:"unknown", assetContract:addr || "empty input", code:null, issuer:null, derivedMatches:null, settlementProven:false, paymentAllowed:false,
       note:"That is not a valid contract address. Failing closed, nothing is trusted."});
@@ -1222,6 +1452,142 @@ async function copyText(text, btn, doneLabel){
 }
 $("copyCmd").addEventListener("click", e => copyText("npm install\nnpm run demo", e.currentTarget, "Copied"));
 $("copyDigest").addEventListener("click", e => copyText("680674b32ff864b156f8492b9ba29a899be0dea54478f8d19b08a6eb78beda5d", e.currentTarget, "Digest copied"));
+</script>
+
+<script>
+/* Living app layer: gate flow and this-visit activity, driven only by real
+   verdict, step, and proof state changes already produced by the page. */
+(function(){
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function gateFlow(id){
+    const el = document.createElement("div");
+    el.className = "gate-flow";
+    el.id = id;
+    el.dataset.state = "idle";
+    el.setAttribute("aria-label", "Payment path state for the current verdict");
+    el.innerHTML = '<div class="gate-track" aria-hidden="true"><span class="gate-node start"></span><span class="gate-node gate"></span><span class="gate-node end"></span><span class="gate-dot"></span></div>' +
+      '<div class="gate-labels" aria-hidden="true"><span>Challenge</span><span>Provenance gate</span><span>Merchant</span></div>' +
+      '<p class="gate-outcome">Waiting for a trace. The payment path will move only when a verdict exists.</p>';
+    return el;
+  }
+  const homeMeaning = document.getElementById("homeLookupMeaning");
+  const lookupMeaning = document.getElementById("lookupMeaning");
+  const homeGate = gateFlow("homeGateFlow");
+  const lookupGate = gateFlow("lookupGateFlow");
+  if (homeMeaning) homeMeaning.after(homeGate);
+  if (lookupMeaning) lookupMeaning.after(lookupGate);
+
+  function setGate(el, verdict, verdictText){
+    if (!el) return;
+    const outcome = el.querySelector(".gate-outcome");
+    const text = (verdictText || "").toLowerCase();
+    if (text.includes("tracing")) {
+      el.dataset.state = "tracing";
+      outcome.textContent = "Reading the contract instance live. No signature exists while the gate is checking.";
+    } else if (verdict === "official" && text.includes("eurc")) {
+      el.dataset.state = "held";
+      outcome.textContent = "Registry verified live. EURC settlement is not claimed yet, so this lookup does not authorize payment.";
+    } else if (verdict === "official") {
+      el.dataset.state = "allowed";
+      outcome.textContent = "Origin proven. This is the asset that may proceed to one signature.";
+    } else if (verdict === "foreign-sac" || verdict === "contract-token") {
+      el.dataset.state = "blocked";
+      outcome.textContent = "Stopped at the provenance gate. The merchant receives 0 signatures.";
+    } else if (verdict === "native") {
+      el.dataset.state = "held";
+      outcome.textContent = "Native XLM recognized. It is not authorized under the stablecoin payment policy.";
+    } else if (verdict === "unknown") {
+      el.dataset.state = "blocked";
+      outcome.textContent = "Origin not established. Failing closed at the gate, 0 signatures.";
+    } else {
+      el.dataset.state = "idle";
+      outcome.textContent = "Waiting for a trace. The payment path will move only when a verdict exists.";
+    }
+  }
+
+  const activity = document.createElement("section");
+  activity.className = "activity-rail";
+  activity.setAttribute("aria-label", "Activity from this visit");
+  activity.innerHTML = '<div class="activity-head"><span><i aria-hidden="true"></i>This visit</span><span>Session only</span></div><ol class="activity-list" id="activityList"></ol>';
+  const proofline = document.querySelector(".proofline");
+  if (proofline) proofline.after(activity);
+  const activityList = activity.querySelector("#activityList");
+  let lastActivity = "";
+  function addActivity(label, detail){
+    const key = label + "|" + detail;
+    if (!activityList || key === lastActivity) return;
+    lastActivity = key;
+    const li = document.createElement("li");
+    const time = document.createElement("time");
+    time.textContent = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false});
+    const span = document.createElement("span");
+    const b = document.createElement("b");
+    b.textContent = label + " ";
+    span.append(b, document.createTextNode(detail));
+    li.append(time, span);
+    activityList.prepend(li);
+    while (activityList.children.length > 3) activityList.lastElementChild.remove();
+  }
+  addActivity("Console ready.", "Trace official or fake USDC and the result will be recorded here for this visit only.");
+
+  function watchVerdict(containerSelector, verdictId, gate, sourceLabel){
+    const box = document.querySelector(containerSelector);
+    const verdictEl = document.getElementById(verdictId);
+    if (!box || !verdictEl) return;
+    const update = () => {
+      const verdict = box.dataset.verdict || "";
+      const text = verdictEl.textContent.trim();
+      setGate(gate, verdict, text);
+      if (verdict && !text.toLowerCase().includes("tracing") && !text.toLowerCase().includes("no check") && !text.toLowerCase().includes("pick an example")) {
+        addActivity(sourceLabel + " verdict:", text + ".");
+      }
+    };
+    new MutationObserver(update).observe(box, {attributes:true, attributeFilter:["data-verdict"]});
+    new MutationObserver(update).observe(verdictEl, {childList:true, characterData:true, subtree:true});
+    update();
+  }
+  watchVerdict(".console", "homeLookupVerdict", homeGate, "Live console");
+  watchVerdict(".lookup-result", "lookupVerdict", lookupGate, "Lookup");
+
+  const judgeCard = document.querySelector(".judge-card");
+  const judgeTitle = document.getElementById("judgeTitle");
+  const judgeSig = document.getElementById("judgeSig");
+  let firstJudgeTitle = true;
+  if (judgeCard && judgeTitle) {
+    new MutationObserver(() => {
+      if (firstJudgeTitle) { firstJudgeTitle = false; return; }
+      if (!reducedMotion) {
+        judgeCard.classList.remove("step-in"); void judgeCard.offsetWidth; judgeCard.classList.add("step-in");
+        if (judgeSig) { judgeSig.classList.remove("pop"); void judgeSig.offsetWidth; judgeSig.classList.add("pop"); }
+      }
+      const time = document.getElementById("judgeTime");
+      addActivity("Guided demo:", (time ? time.textContent.trim() + ", " : "") + judgeTitle.textContent.trim());
+    }).observe(judgeTitle, {childList:true, characterData:true, subtree:true});
+  }
+
+  const liveRows = document.getElementById("liveProofRows");
+  const liveChecked = document.getElementById("liveProofChecked");
+  function paintLiveRows(){
+    if (!liveRows) return;
+    liveRows.querySelectorAll(".live-row").forEach(row => {
+      const state = row.querySelector(".live-state");
+      const text = state ? state.textContent : "";
+      row.classList.toggle("checking", text.includes("CHECKING"));
+      row.classList.toggle("verified", text.includes("SUCCESSFUL"));
+      row.classList.toggle("failed", text.includes("NOT") || text.includes("UNREACHABLE"));
+    });
+  }
+  if (liveRows) {
+    new MutationObserver(paintLiveRows).observe(liveRows, {childList:true, subtree:true, characterData:true});
+    paintLiveRows();
+  }
+  if (liveChecked) {
+    new MutationObserver(() => {
+      const text = liveChecked.textContent.trim();
+      if (text.startsWith("Live check finished")) addActivity("Proof re-verified:", text.replace(/^Live check finished[^:]*: /, ""));
+    }).observe(liveChecked, {childList:true, characterData:true, subtree:true});
+  }
+})();
 </script>
 </body>
 </html>
