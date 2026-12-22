@@ -11,16 +11,18 @@
     "suite": "node scripts/attack-suite.mjs",
     "deploy-impostor": "node scripts/deploy-impostor.mjs",
     "check-endpoint": "node scripts/check-endpoint.mjs",
-    "example": "node examples/integrate.mjs"
+    "example": "node examples/integrate.mjs",
+    "lookup": "node scripts/lookup.mjs"
   },
   "keywords": [
     "stellar",
     "x402",
     "usdc",
     "agent-payments",
-    "asset-provenance"
+    "asset-provenance",
+    "eurc"
   ],
-  "author": "",
+  "author": "Fertamax",
   "license": "MIT",
   "type": "module",
   "dependencies": {

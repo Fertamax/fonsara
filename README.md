@@ -6,7 +6,40 @@ Know the issuer before your agent pays. Fonsara checks where an asset really cam
 
 **0 merchant signatures to fake or impostor USDC. Calibrated attack suite 16/16. Official USDC settled live on Stellar testnet.**
 
-Scope, stated at the top: the current policy allows exactly one asset, Circle issued USDC on Stellar testnet. The tagline describes the provenance method, not a claim that every asset is enabled today.
+Scope, stated at the top: The official registry holds Circle issued USDC and EURC on Stellar testnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC is verified live in the registry, and EURC settlement is not claimed yet.
+
+Website: https://fonsara.pages.dev (backup: https://fertamax.github.io/fonsara/)
+
+Guided demo, about 90 seconds, no install, wallet, or login: https://fonsara.pages.dev/#guided
+
+Provenance lookup, live and read only: https://fonsara.pages.dev/#lookup
+
+## Provenance lookup and the official registry
+
+Lookup traces any Stellar testnet contract address back to its source, read only, with no wallet and no payment. Verdicts are official, foreign-sac, contract-token, native, and unknown. Unknown or unreadable origin fails closed.
+
+```bash
+npm run lookup
+node scripts/lookup.mjs CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ
+```
+
+With no address, the lookup command runs six labeled examples live on testnet: official USDC, official EURC, fake USDC, impostor SEP-41 token, native XLM, and an unknown contract.
+
+Registry and settlement are separate claims, kept apart on purpose. The official registry holds Circle issued USDC and EURC on Stellar testnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC is verified live in the registry, and EURC settlement is not claimed yet. XLM is recognized as native in lookup, not a payment hero asset. Registry membership alone never means an asset is allowed to settle a payment.
+
+## Why this check is missing
+
+582 different assets use the code USDC on Stellar, according to a Horizon scan reported by StellarScan on 14 Dec 2026: https://stellarscan.org/guides/usdc-on-stellar
+
+That means 582 same-code assets, not 582 proven scams. A symbol cannot tell an agent which one is Circle issued. Stellar's x402 seller and agent guide warns that discovery listings are untrusted seller data and tells agents to check price, network, and recipient: https://developers.stellar.org/docs/build/agentic-payments/x402/seller-and-agent-guide
+
+Asset origin is not on that list. Fonsara fills that missing check before a payment payload is created.
+
+## Defense in depth: spendControls plus provenance
+
+Built-in x402 spendControls are static caps and allowlists. They can stop an agent spending too much or paying the wrong endpoint, but they do not prove the challenged asset is official USDC.
+
+Fonsara adds the missing provenance layer: read the challenged contract, derive its canonical source, and block fake or impostor origin before signing. In the arena, spendControls were off so the Fonsara verdict was the only variable. In production, use both.
 
 ## Proof in one command
 
@@ -15,7 +48,7 @@ npm install
 npm run demo
 ```
 
-No API key, no wallet, no faucet. Recorded versus live is labeled in the output. The demo re-verifies the recorded 21 Dec 2026 settlement hashes on Horizon at run time and runs the provenance verifier live against official USDC, a real issued fake USDC, and a SEP-41 impostor token with symbol USDC. The 0 signature outcomes, the replay rejection, and the 16/16 suite score are recorded outcomes read from evidence, not re-run inside the demo. If Horizon cannot be reached, the demo says so and exits nonzero instead of claiming the recorded proof was checked.
+No API key, no wallet, no faucet. An earlier public clone run on 22 Dec 2026 passed the demo in 2.680 seconds and the suite 16/16 from the then 27 public files. This staging now has 28 files with scripts/lookup.mjs added, and the clone run must be repeated from the published 28-file repo before that proof is claimed for the new code. Recorded versus live is labeled in the output. The demo re-verifies the recorded 21 Dec 2026 settlement hashes on Horizon at run time and runs the provenance verifier live against official USDC, a real issued fake USDC, and a SEP-41 impostor token with symbol USDC. The 0 signature outcomes, the replay rejection, and the 16/16 suite score are recorded outcomes read from evidence, not re-run inside the demo. If Horizon cannot be reached, the demo says so and exits nonzero instead of claiming the recorded proof was checked.
 
 ## Hero result, baseline versus Fonsara
 
@@ -41,7 +74,7 @@ Evidence a judge can open:
 
 ## How it works
 
-An x402 challenge names an asset contract. A symbol proves nothing, so Fonsara reads the contract instance through Soroban RPC. For a Stellar Asset Contract it reads the asset name in CODE:ISSUER form, then derives the canonical SAC address from code, issuer, and network passphrase and compares it exactly with the challenged contract. A contract token that is not the official USDC SAC is blocked by origin, whatever symbol it reports. Policy checks run in the same hook before payment creation: network, scheme, amount limits, challenge expiry when present, and an optional payTo allowlist. Unknown upstream data fails closed.
+An x402 challenge names an asset contract. A symbol proves nothing, so Fonsara reads the contract instance through Soroban RPC. For a Stellar Asset Contract it reads the asset name in CODE:ISSUER form, then derives the canonical SAC address from code, issuer, and network passphrase and compares it exactly with the challenged contract. A contract token that is not the official USDC SAC is blocked by origin, whatever symbol it reports. The payment policy still allows only the settlement-proven asset, official USDC, while lookup and the registry also recognize EURC without claiming EURC settlement. Policy checks run in the same hook before payment creation: network, scheme, amount limits, challenge expiry when present, and an optional payTo allowlist. Unknown upstream data fails closed.
 
 The verifier is src/verifier.mjs, also the package entry point. A short integration example that runs read only against live testnet is examples/integrate.mjs, run it with npm run example. The merchant arena is src/merchant.mjs. The agent manual is AGENT.md.
 
@@ -68,7 +101,7 @@ Setup creates testnet accounts, funds them with Friendbot, creates trustlines, i
 
 ## Limits, stated plainly
 
-All proof is Stellar testnet. There is no mainnet claim and no custody. The receipt digest proves agreement with the recorded challenge, decision, and settlement hash. It does not prove the origin of the resource being bought, and the receipt is not anchored onchain yet. Replay rejection was proven for resending the same payment signature to the same endpoint. The attack suite mixes live testnet cases with injected upstream failure and non-canonical contract cases, and each case is labeled in evidence/attack-suite.json. Official USDC here means the Circle issued USDC asset on Stellar testnet, and it is the only asset the current policy allows.
+All proof is Stellar testnet. There is no mainnet claim and no custody. The receipt digest proves agreement with the recorded challenge, decision, and settlement hash. It does not prove the origin of the resource being bought, and the receipt is not anchored onchain yet. Replay rejection was proven for resending the same payment signature to the same endpoint. The attack suite mixes live testnet cases with injected upstream failure and non-canonical contract cases, and each case is labeled in evidence/attack-suite.json. The official registry holds Circle issued USDC and EURC on Stellar testnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC is verified live in the registry, and EURC settlement is not claimed yet.
 
 ## License
 
