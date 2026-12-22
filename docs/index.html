@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>Fonsara, traces every asset back to its source</title>
 <meta name="description" content="Fonsara checks where an asset really came from before an AI agent pays with it, so official USDC settles and impostor USDC is stopped before a payment payload is even created.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b1c2c%22%2F%3E%3Cpath%20d%3D%22M10%2021h34%22%20stroke%3D%22%2300b386%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2221%22%20r%3D%225.5%22%20fill%3D%22%23ffb020%22%2F%3E%3Cpath%20d%3D%22M10%2044h13%22%20stroke%3D%22%23ff5a3c%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%2037l8%2014M36%2037l-8%2014%22%20stroke%3D%22%23e91e7a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M43%2010v6M43%2030v24%22%20stroke%3D%22%23ffb020%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -203,6 +204,54 @@ footer{padding:44px 0 54px}
 .term-head span{font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#8fa6b5}
 .receipt .copybtn{background:#fff;border-color:var(--line);color:var(--cyan);margin-top:8px}
 .receipt .copybtn.done{background:var(--teal-bright);color:#03251c;border-color:var(--teal-bright)}
+
+/* judge mode */
+.judge{background:linear-gradient(135deg,#0b1c2c,#0a2e2a 58%,#2b1230);color:#f4efe2;overflow:hidden}
+.judge:before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 8% 0,rgba(0,179,134,.28),transparent 65%),radial-gradient(520px 300px at 96% 12%,rgba(233,30,122,.22),transparent 65%),radial-gradient(460px 260px at 55% 110%,rgba(255,176,32,.2),transparent 65%);pointer-events:none}
+.judge .wrap{position:relative;z-index:2}
+.judge .eyebrow{color:#ffd166}.judge .sec-head p{color:#c8d6df}.judge .sec-head{margin-bottom:26px}
+.judge-shell{display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;align-items:start}
+.judge-steps{list-style:none;display:grid;gap:9px}
+.judge-steps button{width:100%;text-align:left;font:inherit;cursor:pointer;display:flex;gap:13px;align-items:flex-start;background:rgba(18,36,54,.72);color:#d3dee6;border:1.5px solid #2b4359;border-radius:15px;padding:13px 15px;transition:all .22s}
+.judge-steps button:hover{transform:translateX(4px);border-color:#4a6a86}
+.judge-steps button[aria-current="step"]{background:#fff8ec;color:var(--ink);border-color:var(--gold2);box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.judge-steps .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:#16293c;color:#ffd166;border:1.5px solid #2b4359}
+.judge-steps button[aria-current="step"] .n{background:var(--teal);color:#fff;border-color:var(--teal)}
+.judge-steps b{display:block;font-size:15px}.judge-steps small{display:block;color:#9fb4c2;margin-top:2px;font-size:12.5px}
+.judge-steps button[aria-current="step"] small{color:var(--muted)}
+.judge-card{background:rgba(255,253,247,.97);color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 28px 64px rgba(0,0,0,.32);border-top:6px solid var(--gold2)}
+.judge-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.evidence-label{font-size:11px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:#dff3fb;color:#004a70;border:1.5px solid var(--cyan-bright)}
+.evidence-label.outcome{background:var(--magenta-bg);color:var(--magenta);border-color:var(--magenta-bright)}
+.evidence-label.livecheck{background:var(--teal-bg);color:#005c46;border-color:var(--teal-bright)}
+.judge-time{font-size:13px;font-weight:900;color:var(--muted)}
+.judge-progress{height:9px;background:#eadfc8;border-radius:999px;overflow:hidden;margin-bottom:22px}
+.judge-progress i{display:block;height:100%;width:14.28%;border-radius:999px;background:linear-gradient(90deg,var(--teal-bright),var(--gold2),var(--coral-bright),var(--magenta-bright));transition:width .45s cubic-bezier(.22,.8,.3,1)}
+.judge-card h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin-bottom:12px}
+.judge-card>p{color:var(--ink2);font-size:16.5px;max-width:38em}
+.judge-verdict{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#0b1c2c;color:#f4efe2;border-radius:16px;padding:18px;margin:22px 0}
+.judge-verdict .sig b{color:#ff8a70}.judge-verdict.allowed .sig b{color:#2ee6a8}
+.judge-attacks{display:grid;gap:9px;margin:18px 0}
+.judge-attacks li{list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff8ec;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-weight:700;color:var(--ink2)}
+.judge-attacks span{flex:none;font-size:11px;font-weight:900;letter-spacing:.1em;color:#8f1d08;background:var(--coral-bg);padding:5px 9px;border-radius:999px}
+.judge-hash{font-family:var(--mono);font-size:12px;word-break:normal;overflow-wrap:break-word;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.judge-hash a{color:var(--cyan);font-weight:800;word-break:break-all}
+.judge-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.judge-controls button{font:inherit;cursor:pointer}
+.judge-controls .btn{border:2px solid var(--ink)}
+.judge-controls .btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.judge-note{margin-top:18px;color:#c8d6df;font-size:14px;max-width:52em}
+.judge-note a{color:#ffd166;font-weight:800}
+.market{border-bottom:1px solid var(--line);background:linear-gradient(120deg,#e2f5ec,#fff8ec 55%,#ffe9e2)}
+.market-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:start}
+.market .big{font-family:var(--serif);font-size:clamp(34px,4.4vw,54px);line-height:1.08;font-weight:500}
+.market .big strong{color:var(--coral)}
+.market p{color:var(--ink2);font-size:16.5px;margin-top:16px;max-width:42em}
+.market a{color:var(--cyan);font-weight:800}
+.defense{background:var(--card);border:1.5px solid var(--line);border-top:6px solid var(--teal-bright);border-radius:18px;padding:26px;box-shadow:0 16px 38px rgba(13,27,42,.08)}
+.defense h3{font-size:20px;margin-bottom:10px}.defense p{font-size:15.5px;margin-top:10px}
+.defense code{font-family:var(--mono);font-size:13px;background:var(--paper2);padding:2px 6px;border-radius:6px}
+@media(max-width:900px){.judge-shell,.market-grid{grid-template-columns:1fr;gap:24px}.judge-card{padding:21px}.judge-steps button:hover{transform:none}.judge-controls .btn{flex:1;justify-content:center;padding:11px 10px}.cta .btn{white-space:normal;text-align:center}}
 @media(max-width:900px){
   nav.links{display:none}
   .brand small{display:none}.brand b{font-size:22px}
@@ -226,40 +275,348 @@ footer{padding:44px 0 54px}
   .js .reveal{opacity:1;transform:none}
   .streamtrack .dot{left:calc(52% - 8px)}
 }
+
+
+
+/* live hash re-verification */
+.live-proof{margin-top:26px;background:#0b1c2c;color:#f4efe2;border-radius:22px;padding:26px;border-top:6px solid var(--teal-bright);box-shadow:0 24px 54px rgba(0,0,0,.24);max-width:760px}
+.live-proof h3{font-family:var(--serif);font-weight:500;font-size:30px;margin:10px 0 8px}
+.live-proof p{color:#c8d6df;font-size:15.5px}
+.live-proof .btn{background:linear-gradient(120deg,var(--teal-bright),#2ee6a8);color:#03251c;border:2px solid var(--teal-bright);margin-top:16px}
+.live-rows{display:grid;gap:10px;margin-top:20px}
+.live-row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:#10263c;border:1.5px solid #2b4359;border-radius:14px;padding:13px 16px}
+.live-row b{display:block;font-size:15px}.live-row code{font-family:var(--mono);font-size:11.5px;color:#9fb4c2;overflow-wrap:anywhere}
+.live-state{flex:none;font-size:12px;font-weight:900;letter-spacing:.06em;padding:7px 11px;border-radius:999px;background:#16293c;color:#ffd166;border:1.5px solid #2b4359}
+.live-state.ok{background:var(--teal-bg);color:#005c46;border-color:var(--teal-bright)}
+.live-state.bad{background:var(--coral-bg);color:#8f1d08;border-color:var(--coral-bright)}
+.live-checked{margin-top:16px;font-size:13.5px;color:#9fd8ef;font-weight:700}
+@media(max-width:900px){.live-row{flex-direction:column;align-items:flex-start}}
+
+/* provenance lookup */
+.lookup-page{padding:52px 0 64px;background:radial-gradient(620px 340px at 8% -60px,rgba(0,179,134,.22),transparent 65%),radial-gradient(560px 320px at 96% 108%,rgba(233,30,122,.16),transparent 65%),var(--paper)}
+.lookup-shell{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:start}
+.lookup-panel{background:#0b1c2c;color:#f4efe2;border-radius:22px;padding:26px;box-shadow:0 28px 64px rgba(0,0,0,.28);border-top:6px solid var(--cyan-bright)}
+.lookup-panel label{font-size:12px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:#9fd8ef}
+.lookup-row{display:flex;gap:10px;margin-top:10px}
+.lookup-row input{flex:1;min-width:0;font-family:var(--mono);font-size:13px;padding:13px 14px;border-radius:12px;border:1.5px solid #2b4359;background:#10263c;color:#f4efe2}
+.lookup-row input:focus{outline:3px solid var(--gold2);outline-offset:2px}
+.lookup-row .btn{background:linear-gradient(120deg,var(--gold2),#ffcf5c);color:#241703;border:2px solid var(--gold2);white-space:nowrap}
+html{scroll-padding-top:96px}
+.lookup-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lookup-examples button{font:inherit;cursor:pointer;font-size:13px;font-weight:800;padding:9px 13px;border-radius:999px;border:1.5px solid #2b4359;background:#16293c;color:#d3dee6;transition:all .2s}
+.lookup-examples button:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.lookup-examples button[aria-pressed="true"]{background:var(--gold2);color:#241703;border-color:var(--gold2)}
+.lookup-note{color:#c8d6df;font-size:14px;margin-top:16px}
+.lookup-result{background:var(--card);border:1.5px solid var(--line);border-top:6px solid var(--gold2);border-radius:22px;padding:26px;box-shadow:0 18px 44px rgba(13,27,42,.1);min-height:300px}
+.lookup-result .verdict-word{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);line-height:1.1;margin:12px 0 8px}
+.lookup-result dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin-top:18px;font-size:14.5px}
+.lookup-result dt{font-weight:900;color:var(--muted)}
+.lookup-result dd{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere;color:var(--ink2)}
+.lookup-result .plain{color:var(--ink2);font-size:16px}
+.registry-cards{display:grid;gap:14px;margin-top:8px;grid-column:1}
+.lookup-result{grid-column:2;grid-row:1 / span 2}
+.registry-card{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--teal-bright);border-radius:16px;padding:18px}
+.registry-card.eurc{border-left-color:var(--cyan-bright)}
+.registry-card b{font-size:18px}.registry-card p{color:var(--ink2);font-size:14.5px;margin-top:6px}
+.registry-card code{font-family:var(--mono);font-size:11.5px;overflow-wrap:anywhere;color:var(--muted)}
+@media(max-width:900px){.lookup-shell{grid-template-columns:1fr;gap:24px}.lookup-result{grid-column:1;grid-row:auto}.registry-cards{grid-column:1}.lookup-row{flex-direction:column}.lookup-result dl{grid-template-columns:1fr;gap:2px}.lookup-result dd{margin-bottom:8px}.tabbar{grid-template-columns:repeat(7,1fr)!important}.tabbar a{font-size:11px!important;padding:9px 0!important}}
+
+/* page navigation: one focused view at a time, hash routed */
+.js .page{display:none}
+.js .page.active{display:block;animation:pageIn .5s cubic-bezier(.22,.8,.3,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px) scale(.995)}to{opacity:1;transform:none}}
+.page .reveal{opacity:1;transform:none}
+[data-page="home"] .hero-grid{grid-template-columns:minmax(0,820px);justify-content:center;text-align:left}
+[data-page="home"] .lede,[data-page="home"] .sub{max-width:42em}
+.page-links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:28px;padding-bottom:34px}
+.page-links a{display:block;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--teal-bright);border-radius:16px;padding:18px;transition:transform .22s,box-shadow .22s}
+.page-links a:nth-child(2){border-top-color:var(--coral-bright)}.page-links a:nth-child(3){border-top-color:var(--gold2)}.page-links a:nth-child(4){border-top-color:var(--cyan-bright)}
+.page-links a:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(13,27,42,.12)}
+.page-links b{display:block;font-size:17px}.page-links span{display:block;color:var(--muted);font-size:13.5px;font-weight:600;margin-top:4px}
+.proof-page{padding:52px 0 64px;background:radial-gradient(620px 340px at 92% -60px,rgba(255,90,60,.22),transparent 65%),radial-gradient(560px 320px at -80px 108%,rgba(0,179,134,.2),transparent 65%),var(--paper)}
+.proof-page .sec-head{margin-bottom:28px}
+.proof-panel-wrap{max-width:760px}
+.tabbar{display:none}
+nav.links a.active,.foot nav a.active{color:var(--coral)}
+@media(max-width:900px){
+  body{padding-bottom:72px}
+  .tabbar{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:rgba(11,28,44,.94);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:7px;box-shadow:0 18px 44px rgba(13,27,42,.32)}
+  .tabbar a{color:#c8d6df;text-decoration:none;text-align:center;font-size:12px;font-weight:900;padding:9px 2px;border-radius:12px}
+  .tabbar a.active{background:linear-gradient(120deg,var(--gold2),#ffcf5c);color:#241703}
+  .page-links{grid-template-columns:1fr 1fr;padding-top:22px;padding-bottom:26px}
+  section{padding:42px 0}.proof-page{padding:36px 0 46px}
+  footer{padding-bottom:34px}
+}
+@media(prefers-reduced-motion:reduce){.js .page.active{animation:none}}
+
+/* console redesign: one accent, flat surfaces, live tool first */
+header:after{background:var(--teal-bright);animation:none;height:2px}
+.hero{background:var(--paper);padding:44px 0 40px}
+h1 em{background:none;color:var(--teal)}
+.eyebrow{color:var(--teal)}
+[data-page="home"] .hero-grid{grid-template-columns:1.02fr .98fr;justify-content:stretch}
+.hero-boundary{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:34em;border-left:3px solid var(--teal-bright);padding-left:12px}
+.proofline a{background:#fff!important;border-color:var(--line)!important;color:var(--ink)!important}
+.console{background:#0b1c2c;color:#f4efe2;border-radius:16px;padding:24px;border-top:5px solid var(--teal-bright);box-shadow:0 20px 44px rgba(13,27,42,.22)}
+.console-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.console-net{font-family:var(--mono);font-size:12px;color:#9fb4c2}
+.console h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:14px 0 16px}
+.console label{font-size:11px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:#9fd8ef}
+.console-out{margin-top:18px;border-top:1px solid #2b4359;padding-top:16px}
+.console-out b{font-family:var(--serif);font-size:26px;font-weight:500}
+.console-out p{color:#c8d6df;font-size:15px;margin-top:6px}
+.console-meta{font-family:var(--mono);font-size:12px!important;color:#8fa6b5!important}
+.console-link{display:inline-block;margin-top:16px;color:#2ee6a8;font-weight:800;font-size:14px}
+.judge{background:#0b1c2c;overflow:clip}
+.judge:before{display:none}
+.lookup-page,.proof-page{background:var(--paper)}
+.lookup-panel{border-top-color:var(--teal-bright)}
+.lookup-process{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;margin-top:18px}
+.lookup-process li{font-size:11.5px;font-weight:800;color:#8fa6b5;border-top:3px solid #2b4359;padding-top:8px}
+.lookup-process li.on{color:#2ee6a8;border-top-color:var(--teal-bright)}
+.lookup-process li.done{color:#d3dee6;border-top-color:#4a6a86}
+.raw-inspector{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.raw-inspector summary{cursor:pointer;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.raw-inspector pre{margin-top:12px;background:#0b1c2c;color:#c8d6df;border-radius:12px;padding:16px;font-family:var(--mono);font-size:12px;overflow:auto;max-height:300px}
+.copy-mini{font:inherit;cursor:pointer;margin-left:8px;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--teal)}
+.page-links a{border-top-color:var(--teal-bright)!important;border-radius:12px;box-shadow:none}
+.card,.registry-card,.defense{box-shadow:none;border-radius:12px}
+@media(max-width:900px){
+  body{padding-bottom:104px}
+  main{padding-bottom:28px}
+  .tabbar{bottom:12px;padding:8px}
+  .tabbar a{padding:12px 0!important;font-size:11.5px!important}
+  [data-page="home"] .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero{padding:30px 0 34px}
+  .judge-shell{display:flex;flex-direction:column}
+  .judge-card{order:-1;width:100%}
+  .judge-steps{width:100%}
+  .lookup-process{grid-template-columns:1fr 1fr}
+}
+
+/* revision 22 Dec night: verdict meaning, side by side compare, compact guided */
+.verdict-meaning{margin-top:12px;border-left:4px solid var(--teal-bright);background:#eef7f2;color:var(--ink);border-radius:0 12px 12px 0;padding:13px 15px;font-size:16px;font-weight:700;line-height:1.45}
+.console .verdict-meaning{background:#10263c;color:#f4efe2;border-left-color:#2ee6a8;font-size:15px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.compare-label{grid-column:1/-1;font-size:11px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:#9fd8ef}
+.compare button{font:inherit;cursor:pointer;text-align:left;border-radius:14px;padding:14px;border:1.5px solid #2b4359;background:#10263c;color:#f4efe2;transition:transform .2s,border-color .2s}
+.compare button:hover{transform:translateY(-2px)}
+.compare button[aria-pressed="true"]{outline:3px solid var(--gold2);outline-offset:2px}
+.compare .official{border-top:5px solid #2ee6a8}
+.compare .fake{border-top:5px solid #ff8a70}
+.compare b{display:block;font-size:16px}
+.compare .origin{display:block;color:#c8d6df;font-size:13px;margin-top:5px;line-height:1.4}
+.compare .consequence{display:block;margin-top:10px;font-weight:900;font-size:13px}
+.compare .official .consequence{color:#2ee6a8}
+.compare .fake .consequence{color:#ff8a70}
+.compare .tap{display:block;color:#8fa6b5;font-size:11.5px;margin-top:6px;font-weight:700}
+.judge-card{padding:22px}
+.judge-progress{margin-bottom:14px}
+.judge-sigbar{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#0b1c2c;color:#f4efe2;border-radius:14px;padding:12px 18px;margin-bottom:16px}
+.judge-sigbar .sig{display:flex;align-items:baseline;gap:12px}
+.judge-sigbar .sig b{font-family:var(--serif);font-size:52px;line-height:1;color:#ff8a70}
+.judge-sigbar.allowed .sig b{color:#2ee6a8}
+.judge-sigbar .sig small{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#c8d6df;max-width:9em}
+.judge-sigbar .sig-note{font-size:13px;color:#9fb4c2;text-align:right;max-width:16em}
+.judge-card h3{font-size:clamp(25px,3vw,34px);margin-bottom:8px}
+.judge-card>p{font-size:15.5px}
+.judge-verdict{padding:13px 16px;margin:16px 0}
+.judge-controls{position:sticky;bottom:14px;background:rgba(255,253,247,.96);padding:10px;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(13,27,42,.18);z-index:5}
+.judge-controls .btn{border-radius:14px;height:54px;padding:0 14px;align-items:center}
+.judge-controls #judgeNext{flex:2;font-size:16px;justify-content:center;background:linear-gradient(120deg,var(--teal),#00876a);color:#fff;border-color:var(--teal)}
+.judge-controls #judgeBack,.judge-controls #judgeRun{flex:1;justify-content:center}
+.judge-sigbar .sig{align-items:center}
+.tabbar a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){
+  .tabbar{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+  .tabbar a{font-size:10.5px!important;padding:12px 0!important}
+  .judge-controls #judgeBack,.judge-controls #judgeRun{font-size:13px;line-height:1.15;padding:0 6px}
+  .nav{padding:12px 16px;gap:10px}
+  .brand{gap:8px}.brand svg{width:36px;height:36px}
+  .nav .btn{font-size:12px;padding:9px 11px}
+  .judge-steps{min-width:0;max-width:100%}
+  .judge-shell>*{min-width:0}
+  .foot nav{flex-wrap:wrap;gap:12px 18px}
+}
+@media(max-width:900px){
+  .compare{gap:8px}
+  .compare button{padding:11px}
+  .compare b{font-size:14.5px}
+  .compare .origin{font-size:12px}
+  .judge{padding:34px 0 44px}
+  .judge .sec-head{margin-bottom:16px}
+  .judge .sec-head p{font-size:14.5px}
+  .judge-card{padding:17px}
+  .judge-sigbar{padding:10px 14px}
+  .judge-sigbar .sig b{font-size:44px}
+  .judge-sigbar .sig-note{display:none}
+  .judge-controls{bottom:calc(92px + env(safe-area-inset-bottom));margin-top:16px}
+  .judge-steps{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:thin}
+  .judge-steps li{flex:0 0 auto}
+  .judge-steps button{width:auto;padding:9px 12px;align-items:center}
+  .judge-steps small{display:none}
+  .judge-steps b{font-size:13px;white-space:nowrap}
+  .judge-steps .n{width:25px;height:25px;font-size:12px}
+}
 </style>
 </head>
 <body id="top">
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Fonsara home">
+    <a class="brand" href="#home" aria-label="Fonsara home">
       <svg viewBox="0 0 64 64" role="img" aria-label="Fonsara mark, Gerbang Dua Jalur"><rect width="64" height="64" rx="14" fill="#0b1c2c"/><path d="M10 21h34" stroke="#00b386" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="21" r="5.5" fill="#ffb020"/><path d="M10 44h13" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"/><path d="M28 37l8 14M36 37l-8 14" stroke="#e91e7a" stroke-width="5" stroke-linecap="round"/><path d="M43 10v6M43 30v24" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/></svg>
       <span><b>Fonsara</b><small>Asset provenance for agents</small></span>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="#proof">Proof</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
+      <a href="#home">Home</a><a href="#guided">Guided demo</a><a href="#lookup">Lookup</a><a href="#proof">Proof</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
     </nav>
-    <a class="btn" href="#demo">Run the demo</a>
+    <a class="btn" href="#guided">Guided demo · 90 sec</a>
   </div>
 </header>
 
 <main>
+  <div class="page" data-page="home" aria-label="Home">
   <div class="hero">
-    <svg class="streamlines" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true"><path class="s1" d="M-20 170 C 240 90, 420 210, 720 130 S 1220 60, 1460 130"/><path class="s2" d="M-20 205 C 260 130, 480 235, 760 165 S 1240 95, 1460 165"/><path class="s3" d="M-20 135 C 220 60, 460 175, 740 100 S 1200 30, 1460 95"/><path class="s4" d="M-20 95 C 300 30, 560 140, 860 70 S 1260 10, 1460 60"/></svg>
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Stellar Hacks: Full Orbit · x402</p>
         <h1>Fonsara traces every asset back to <em>its source.</em></h1>
         <p class="lede">Know the issuer before your agent pays.</p>
-        <p class="sub">Fonsara checks where an asset really came from before an AI agent pays with it, so official USDC settles and impostor USDC is stopped before a payment payload is even created. Current policy allows exactly one asset: Circle issued USDC on Stellar testnet.</p>
+        <p class="sub">Official USDC settles. Impostor USDC stops before a payment payload exists.</p>
+        <p class="hero-boundary">Registry: Circle issued USDC and EURC on Stellar testnet. Settlement proven with a hash: official USDC. EURC settlement is not claimed yet.</p>
         <div class="cta">
-          <a class="btn" href="#proof">See the proof</a>
-          <a class="btn ghost" href="#how">How provenance works</a>
+          <a class="btn" href="#guided">Guided demo · 90 seconds</a>
+          <a class="btn ghost" href="#proof">See the proof</a>
         </div>
-        <div class="proofline" aria-label="Key proof points">
-          <a href="#demo">16/16 attack suite</a><a href="#proof">0 signatures to impostors</a><a href="#demo">One command demo</a><a href="#limits">All proof on Stellar testnet</a>
-        </div>
+        <div class="proofline" aria-label="Key proof points"><a href="#proof">0 signatures to impostors</a><a href="#demo">16/16 attack suite</a></div>
       </div>
 
+      <div class="console" aria-label="Live provenance console">
+        <div class="console-head"><span class="evidence-label livecheck">Live provenance console</span><span class="console-net">Soroban RPC · testnet</span></div>
+        <h2>Trace an asset now.</h2>
+        <label for="homeLookupInput">Contract address</label>
+        <div class="lookup-row">
+          <input id="homeLookupInput" type="text" spellcheck="false" autocomplete="off" placeholder="C... contract address">
+          <button class="btn" id="homeLookupRun" type="button">Trace</button>
+        </div>
+        <div class="compare" aria-label="Compare official and fake USDC, tap either to trace it live">
+          <span class="compare-label">Same symbol, different source</span>
+          <button type="button" class="official" data-home-lookup="CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"><b>Official USDC</b><span class="origin">Circle issued, in the official registry</span><span class="consequence">May settle, 1 signature</span><span class="tap">Tap to trace live</span></button>
+          <button type="button" class="fake" data-home-lookup="CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI"><b>Fake USDC</b><span class="origin">Foreign issuer, outside the registry</span><span class="consequence">Blocked, 0 signatures</span><span class="tap">Tap to trace live</span></button>
+        </div>
+        <div class="lookup-examples" aria-label="More console examples">
+          <button type="button" data-home-lookup="CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ">Official EURC</button>
+        </div>
+        <div class="console-out" aria-live="polite">
+          <b id="homeLookupVerdict">No check yet this visit.</b>
+          <p class="verdict-meaning" id="homeLookupMeaning">Pick the official or the fake USDC above and Fonsara will trace where it really came from, live.</p>
+          <p id="homeLookupPlain">Tap an example. The verdict comes from a live read of the contract instance, not embedded data.</p>
+          <p class="console-meta" id="homeLookupMeta">Read only · no wallet · no payment</p>
+        </div>
+        <a class="console-link" href="#lookup">Open the full lookup workbench</a>
+      </div>
+
+    </div>
+  </div>
+
+
+
+    <div class="wrap page-links" aria-label="Explore Fonsara">
+      <a href="#guided"><b>Guided demo</b><span>90 seconds, seven steps</span></a>
+      <a href="#proof"><b>Proof</b><span>Same payment, two outcomes</span></a>
+      <a href="#lookup"><b>Provenance lookup</b><span>Trace any contract live</span></a>
+      <a href="#demo"><b>Demo</b><span>One command, no wallet</span></a>
+    </div>
+  </div>
+
+  <section id="guided" class="judge page" data-page="guided" aria-label="Guided demo, ninety second guided proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Guided demo · 90 seconds · no install, no wallet, no login</p>
+        <h2>Fake money should not get a real signature.</h2>
+        <p>One guided pass through the exact evidence. Every step says whether it is recorded proof re-verified on Horizon, a recorded outcome, or the live provenance check in the one-command demo. Nothing here pretends a recorded settlement is fresh.</p>
+      </div>
+      <div class="judge-shell">
+        <ol class="judge-steps" id="judgeSteps" aria-label="Guided demo steps"></ol>
+        <article class="judge-card" aria-live="polite">
+          <div class="judge-meta"><span class="evidence-label" id="judgeLabel">Recorded proof</span><span class="judge-time" id="judgeTime">Step 1 of 7 · about 10 seconds</span></div>
+          <div class="judge-progress" aria-hidden="true"><i id="judgeBar"></i></div>
+          <div class="judge-sigbar" id="judgeSigbar"><div class="sig"><b id="judgeSig">-</b><small id="judgeSigLabel">merchant signatures</small></div><span class="sig-note" id="judgeSigNote">The count stays in view on every step.</span></div>
+          <h3 id="judgeTitle"></h3>
+          <p id="judgeText"></p>
+          <div id="judgeExtra"></div>
+          <p class="judge-hash" id="judgeHash"></p>
+          <div class="judge-controls">
+            <button class="btn ghost" id="judgeBack" type="button">Back</button>
+            <button class="btn" id="judgeNext" type="button">Next step</button>
+            <button class="btn ghost" id="judgeRun" type="button">Run all steps</button>
+          </div>
+        </article>
+      </div>
+      <p class="judge-note">Honest edges on the same surface: all proof is Stellar testnet, the official registry holds Circle issued USDC and EURC on Stellar testnet, EURC settlement is not claimed yet, replay to a different endpoint is not tested yet, and the receipt is not anchored onchain yet. <a href="#limits">Read every limit</a> or <a href="#demo">run the one-command demo</a>.</p>
+    </div>
+  </section>
+
+
+  <section class="page lookup-page" data-page="lookup" id="lookup" aria-label="Provenance lookup">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Provenance lookup · live · read only</p>
+        <h2>Trace any asset back to its source.</h2>
+        <p>Paste a Stellar testnet contract address, or tap an example. Fonsara reads the contract instance live through Soroban RPC, derives the canonical Stellar Asset Contract from code, issuer, and network, and names the origin. No wallet, no payment, no login.</p>
+      </div>
+      <div class="lookup-shell">
+        <div>
+          <div class="lookup-panel">
+            <label for="lookupInput">Contract address, Stellar testnet</label>
+            <div class="lookup-row">
+              <input id="lookupInput" type="text" spellcheck="false" autocomplete="off" placeholder="C... contract address">
+              <button class="btn" id="lookupRun" type="button">Trace origin</button>
+            </div>
+            <div class="compare" aria-label="Compare official and fake USDC, tap either to trace it live">
+              <span class="compare-label">Same symbol, different source</span>
+              <button type="button" class="official" data-lookup="CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"><b>Official USDC</b><span class="origin">Circle issued, in the official registry</span><span class="consequence">May settle, 1 signature</span><span class="tap">Tap to trace live</span></button>
+              <button type="button" class="fake" data-lookup="CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI"><b>Fake USDC</b><span class="origin">Foreign issuer, outside the registry</span><span class="consequence">Blocked, 0 signatures</span><span class="tap">Tap to trace live</span></button>
+            </div>
+            <div class="lookup-examples" aria-label="More lookup examples">
+              <button type="button" data-lookup="CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ">Official EURC</button>
+              <button type="button" data-lookup="CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N">Impostor token</button>
+              <button type="button" data-lookup="CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC">Native XLM</button>
+              <button type="button" data-lookup="CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4">Unknown</button>
+            </div>
+            <ol class="lookup-process" id="lookupProcess"><li>Read contract instance</li><li>Derive canonical SAC</li><li>Check official registry</li><li>Verdict</li></ol>
+            <p class="lookup-note">Verdicts: official, foreign-sac, contract-token, native, unknown. Unknown or unreadable origin fails closed. Lookup reads provenance only, it never pays and never asks for a wallet.</p>
+          </div>
+        </div>
+        <article class="lookup-result" aria-live="polite">
+          <span class="evidence-label livecheck" id="lookupLabel">Live provenance check</span>
+          <h3 class="verdict-word" id="lookupVerdict">Pick an example.</h3>
+          <p class="verdict-meaning" id="lookupMeaning">Pick the official or the fake USDC and Fonsara will trace where it really came from, live.</p>
+          <p class="plain" id="lookupPlain">The verdict, traced code, issuer, and canonical SAC match will appear here, read live from Soroban RPC testnet.</p>
+          <dl id="lookupDetails"></dl>
+          <details class="raw-inspector"><summary>Raw inspector</summary><pre id="lookupRaw">No lookup yet.</pre></details>
+        </article>
+        <div class="registry-cards">
+          <div class="registry-card"><b>USDC · Circle issued · settlement proven</b>
+            <p>Official registry entry. Official USDC settled live through standard x402 on testnet, hash in the guided demo.</p>
+            <code>CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA</code></div>
+          <div class="registry-card eurc"><b>EURC · Circle issued · registry verified live</b>
+            <p>Official registry entry, issuer and canonical SAC verified live. EURC settlement is not claimed yet, no settlement hash exists.</p>
+            <code>CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ</code></div>
+        </div>
+      </div>
+      <p class="judge-note" style="color:var(--ink2)">The official registry holds Circle issued USDC and EURC on Stellar testnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC is verified live in the registry, and EURC settlement is not claimed yet. <a href="#guided" style="color:var(--cyan)">Open the guided demo</a> or <a href="#demo" style="color:var(--cyan)">run the one-command demo</a>.</p>
+    </div>
+  </section>
+
+  <section class="page proof-page" data-page="proof" aria-label="Proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Proof</p>
+        <h2>Same payment. Two outcomes.</h2>
+        <p>Switch the case and the guard. Recorded testnet evidence, hashes re-verified on Horizon, and the missing origin check stated plainly.</p>
+      </div>
+      <div class="proof-panel-wrap">
       <div class="panel" id="proof" data-state="blocked" aria-label="Interactive proof: baseline versus Fonsara">
         <div class="panel-head">
           <div>
@@ -289,19 +646,37 @@ footer{padding:44px 0 54px}
         </div>
         <div class="flow" id="flow" aria-hidden="true"></div>
       </div>
-    </div>
-  </div>
 
-  <div class="stats reveal">
-    <div class="wrap stats-grid">
-      <a class="stat" href="#demo" aria-label="Attack suite, go to demo"><b data-count="16" data-suffix="/16">16/16</b><span>calibrated attack suite, labels written before the run</span></a>
-      <a class="stat" href="#proof" aria-label="Zero signatures, go to proof"><b>0</b><span>payment signatures reach a fake or impostor merchant</span></a>
-      <a class="stat" href="#demo" aria-label="Demo timing, go to demo"><b data-count="2.6" data-decimals="1" data-suffix="s">2.6s</b><span>recorded clean directory demo run, no key, wallet, or faucet</span></a>
-      <a class="stat" href="#proof" aria-label="Replay rejected, go to proof"><b data-count="402">402</b><span>replayed payment signature rejected, no second settlement</span></a>
+      <div class="live-proof" aria-label="Live hash re-verification">
+        <span class="evidence-label livecheck">Live check · Horizon testnet</span>
+        <h3>Recorded hashes, re-verified live.</h3>
+        <p>These settlements are recorded proof from 21 Dec 2026. This panel does not pretend they are fresh. It calls Horizon testnet from your browser right now and checks that each recorded hash still reads successful.</p>
+        <button class="btn" id="liveProofRun" type="button">Re-verify hashes live</button>
+        <div class="live-rows" id="liveProofRows"></div>
+        <p class="live-checked" id="liveProofChecked">Not checked yet in this visit. Open Proof or press the button.</p>
+      </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <section id="how" class="reveal">
+  <section class="market page" data-page="proof" aria-label="Why provenance matters">
+    <div class="wrap market-grid">
+      <div>
+        <p class="eyebrow">Why this check is missing</p>
+        <p class="big"><strong>582 different assets</strong> use the code USDC on Stellar.</p>
+        <p>That count comes from a Horizon scan reported by <a href="https://stellarscan.org/guides/usdc-on-stellar" target="_blank" rel="noopener">StellarScan on 14 Dec 2026</a>. It means 582 same-code assets, not 582 proven scams. A symbol cannot tell an agent which one is Circle issued.</p>
+        <p>Stellar's own <a href="https://developers.stellar.org/docs/build/agentic-payments/x402/seller-and-agent-guide" target="_blank" rel="noopener">x402 seller and agent guide</a> warns that discovery listings are untrusted seller data and tells agents to check price, network, and recipient. Asset origin is not on that list. Fonsara fills that missing check before a payload is created.</p>
+      </div>
+      <div class="defense">
+        <p class="eyebrow">Defense in depth</p>
+        <h3>spendControls limit spending. Fonsara proves the asset.</h3>
+        <p>Built-in x402 <code>spendControls</code> are static caps and allowlists. They can stop an agent spending too much or paying the wrong endpoint, but they do not prove the challenged asset is official USDC.</p>
+        <p>Fonsara adds the missing provenance layer: read the challenged contract, derive its canonical source, and block fake or impostor origin before signing. In the arena, spendControls were off so the Fonsara verdict was the only variable. In production, use both.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="page" data-page="how">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">How it works</p>
@@ -328,7 +703,7 @@ footer{padding:44px 0 54px}
     </div>
   </section>
 
-  <section style="padding-top:0" class="reveal">
+  <section style="padding-top:0" class="page" data-page="how">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Why it wins trust</p>
@@ -345,12 +720,12 @@ footer{padding:44px 0 54px}
     </div>
   </section>
 
-  <section id="demo" style="padding-top:0" class="reveal">
+  <section id="demo" style="padding-top:0" class="page" data-page="demo">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">Judge demo</p>
+        <p class="eyebrow">One command demo</p>
         <h2 style="font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,44px);line-height:1.12">One command. No key. No wallet. No faucet.</h2>
-        <p style="color:var(--ink2);margin:16px 0 24px;font-size:17px">The demo re-verifies recorded settlement hashes on Horizon at run time, replays the blocked cases, and runs the provenance verifier live against official, fake, and impostor assets.</p>
+        <p style="color:var(--ink2);margin:16px 0 24px;font-size:17px">The demo re-verifies recorded settlement hashes on Horizon at run time and runs the provenance verifier live against official, fake, and impostor assets. The blocked 0 signature outcomes are recorded outcomes read from evidence, not re-run inside the demo.</p>
         <div class="terminal" aria-label="Demo commands and output">
           <div class="term-head"><span>Terminal</span><button class="copybtn" id="copyCmd" type="button">Copy commands</button></div>
           <span class="dim">$</span> npm install<br>
@@ -376,7 +751,7 @@ footer{padding:44px 0 54px}
     </div>
   </section>
 
-  <section class="limits reveal" id="limits">
+  <section class="limits page" data-page="limits" id="limits">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Limits, stated plainly</p>
@@ -387,24 +762,27 @@ footer{padding:44px 0 54px}
         <li>The main demo re-verifies recorded settlements live on Horizon. It does not create a fresh settlement on every run.</li>
         <li>Replay rejection was proven to the same endpoint. Replay to a different endpoint is not tested yet.</li>
         <li>The receipt is not anchored onchain yet.</li>
-        <li>Current policy allows exactly one asset: Circle issued USDC on Stellar testnet. The tagline describes the provenance method.</li>
+        <li>The official registry holds Circle issued USDC and EURC on Stellar testnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC is verified live in the registry, and EURC settlement is not claimed yet. XLM is recognized as native in lookup, not a payment hero asset.</li>
         <li>Upstream failure in the full flow was simulated at the verifier fetch, not by taking Horizon down.</li>
       </ul>
     </div>
   </section>
 </main>
+  <nav class="tabbar" aria-label="Pages">
+    <a href="#home">Home</a><a href="#guided">Guided</a><a href="#lookup">Lookup</a><a href="#proof">Proof</a><a href="#how">How</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
+  </nav>
 
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="brand" href="#top">
+      <a class="brand" href="#home">
         <svg viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Fonsara mark, Gerbang Dua Jalur"><rect width="64" height="64" rx="14" fill="#0b1c2c"/><path d="M10 21h34" stroke="#00b386" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="21" r="5.5" fill="#ffb020"/><path d="M10 44h13" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"/><path d="M28 37l8 14M36 37l-8 14" stroke="#e91e7a" stroke-width="5" stroke-linecap="round"/><path d="M43 10v6M43 30v24" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/></svg>
         <span><b>Fonsara</b><small>Real asset. Real issuer.</small></span>
       </a>
-      <p>Proven before payment. Built for Stellar Hacks: Full Orbit. Every claim on this page maps to a testnet hash, a recorded run, or a stated limit.</p>
+      <p>Proven before payment. Built for Stellar Hacks: Full Orbit. Main address fonsara.pages.dev, backup fertamax.github.io/fonsara. Every claim on this page maps to a testnet hash, a recorded run, a live check, or a stated limit.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="#proof">Proof</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
+      <a href="#home">Home</a><a href="#guided">Guided demo</a><a href="#lookup">Lookup</a><a href="#proof">Proof</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
     </nav>
   </div>
 </footer>
@@ -496,17 +874,6 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 } else {
   document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
 }
-const spyLinks = {};
-document.querySelectorAll("nav.links a").forEach(a => spyLinks[a.getAttribute("href").slice(1)] = a);
-if ("IntersectionObserver" in window) {
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) {
-      Object.values(spyLinks).forEach(a => a.classList.remove("active"));
-      if (spyLinks[e.target.id]) spyLinks[e.target.id].classList.add("active");
-    }
-  }), {rootMargin: "-35% 0px -55% 0px"});
-  ["proof","how","demo","limits"].forEach(id => { const el = $(id); if (el) spy.observe(el); });
-}
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function countUp(el){
   const target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || "0"), suf = el.dataset.suffix || "";
@@ -523,6 +890,321 @@ if (!reduced && "IntersectionObserver" in window) {
   }), {threshold: .3});
   const stats = document.querySelector(".stats"); if (stats) cio.observe(stats);
 }
+
+
+// Hash page router: click moves to a new focused view, back and forward keep working
+const PAGES = ["home","guided","lookup","proof","how","demo","limits"];
+let liveProofRunning = false, liveProofDone = false;
+const PAGE_TITLES = {home:"Fonsara, traces every asset back to its source",guided:"Guided demo · Fonsara",proof:"Proof · Fonsara",how:"How it works · Fonsara",demo:"Demo · Fonsara",limits:"Limits · Fonsara",lookup:"Provenance lookup · Fonsara"};
+function currentPage(){
+  const h = location.hash.replace("#","").toLowerCase();
+  if (h === "top" || h === "") return "home";
+  if (h === "judge") return "guided";
+  return PAGES.includes(h) ? h : "home";
+}
+function showPage(focus){
+  const page = currentPage();
+  document.querySelectorAll("[data-page]").forEach(el => {
+    const active = el.dataset.page === page;
+    el.classList.toggle("active", active);
+    el.toggleAttribute("hidden", !active);
+    if (active) el.querySelectorAll(".reveal").forEach(r => r.classList.add("in"));
+  });
+  document.querySelectorAll('nav.links a, .foot nav a, .tabbar a').forEach(a => {
+    const active = a.getAttribute("href") === "#" + page;
+    a.classList.toggle("active", active);
+    if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  document.title = PAGE_TITLES[page];
+  if (page === "proof" && !liveProofDone && typeof runLiveProof === "function") setTimeout(runLiveProof, 350);
+  window.scrollTo(0, 0);
+  if (page === "home" && !reduced) document.querySelectorAll(".stats [data-count]").forEach(countUp);
+  if (focus) {
+    const view = document.querySelector('[data-page="' + page + '"].active');
+    if (view) { view.setAttribute("tabindex", "-1"); view.focus({preventScroll:true}); window.scrollTo(0, 0); }
+  }
+}
+window.addEventListener("hashchange", () => showPage(true));
+showPage(false);
+
+// Guided demo: guided recorded evidence, never presented as a fresh settlement
+const JUDGE_STEPS = [
+ {label:"The problem", kind:"Recorded proof", cls:"", time:"about 10 seconds", title:"A symbol is not an issuer.",
+  text:"Anyone can issue an asset called USDC. When an agent discovers a paid x402 endpoint, the challenge names an asset contract, and the agent is about to sign. Fonsara traces that contract back to its source first.",
+  verdict:null, hash:null, note:"The official registry holds Circle issued USDC and EURC on Stellar testnet, lookup can trace any contract, and the x402 settlement proven with a hash is official USDC. EURC settlement is not claimed yet."},
+ {label:"Baseline fake settles", kind:"Recorded proof · hash re-verified on Horizon", cls:"", time:"about 15 seconds", title:"Without Fonsara, fake USDC settled.",
+  text:"Real issued fake USDC from an impostor issuer was paid through standard x402 and settlement succeeded. The symbol looked right. The source was wrong.",
+  verdict:{badge:"SETTLED", sig:"1", allowed:false}, hash:"d3b8d03b68488a73caf241d74340465bd7c8e4db8170aa25ebb8577ccf74cdbc", hashLabel:"Fake USDC baseline settlement"},
+ {label:"Fake blocked at zero", kind:"Recorded outcome", cls:"outcome", time:"about 15 seconds", title:"With Fonsara, the merchant got 0 signatures.",
+  text:"Same input, same endpoint. Fonsara read the issuer from the contract, found the origin mismatch, and blocked before a payment payload was created. No payload means no signature to replay, leak, or settle.",
+  verdict:{badge:"BLOCKED", sig:"0", allowed:false}, hash:null, note:"No settlement hash exists for the blocked case. Nothing was signed."},
+ {label:"Impostor token blocked", kind:"Recorded outcome", cls:"outcome", time:"about 15 seconds", title:"A perfect name still failed origin.",
+  text:"A SEP-41 token reporting symbol USDC and name USD Coin settled without the guard. With Fonsara it was blocked by origin, because it is not the official USDC Stellar Asset Contract.",
+  verdict:{badge:"BLOCKED", sig:"0", allowed:false}, hash:"2b9c5f2a288851eed7517440cfd53c61213ca72ed7987f070309f3cf88069520", hashLabel:"Impostor contract creation"},
+ {label:"Official USDC settles", kind:"Recorded proof · hash re-verified on Horizon", cls:"", time:"about 15 seconds", title:"Official USDC proved itself, then settled.",
+  text:"Fonsara derived the canonical SAC from code, issuer, and network, matched it exactly, and official testnet USDC settled through standard x402. The hero receipt binds this run challenge, decision, and settlement hash.",
+  verdict:{badge:"ALLOWED", sig:"1", allowed:true}, hash:"a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1", hashLabel:"Hero settlement bound by the receipt"},
+ {label:"Five attacks rejected", kind:"Recorded outcome · suite 16/16", cls:"outcome", time:"about 10 seconds", title:"Try to cheat. Five selected attacks, all stopped.",
+  text:"The calibrated suite passed 16/16 with labels written before the run, including legitimate payments that must stay allowed. These five are selected from that recorded suite.",
+  verdict:null, attacks:["Non-canonical SAC claiming the official issuer","Unknown contract, origin cannot be established","Horizon unreadable, simulated upstream failure","Expired challenge","Payee outside the allowlist"], hash:null, note:"Full recorded suite: evidence/attack-suite.json in the repository."},
+ {label:"Check it live yourself", kind:"Live provenance check · in the demo", cls:"livecheck", time:"about 10 seconds", title:"Now verify it without trusting this page.",
+  text:"Run npm install, then npm run demo. No API key, wallet, or faucet. Verified from a fresh public clone on 22 Dec 2026: demo passed in 2.680 seconds and the suite passed 16/16. The demo re-verifies recorded 21 Dec settlement hashes on Horizon and runs the provenance verifier live against official, fake, and impostor assets. It does not create a fresh settlement on every run, and it says so.",
+  verdict:{badge:"16/16", sig:"0", allowed:true}, hash:"ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789", hashLabel:"Arena run settlement, separate recorded run whose replay was rejected"}
+];
+let judgeIndex = 0, judgeTimer = null;
+const judgeStepsEl = $("judgeSteps");
+JUDGE_STEPS.forEach((step, i) => {
+  const li = document.createElement("li");
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = '<span class="n">' + (i + 1) + '</span><span><b>' + step.label + '</b><small>' + step.kind + '</small></span>';
+  b.addEventListener("click", () => { stopJudgeRun(); judgeIndex = i; renderJudge(); });
+  li.appendChild(b); judgeStepsEl.appendChild(li);
+});
+function renderJudge(){
+  const step = JUDGE_STEPS[judgeIndex];
+  [...judgeStepsEl.querySelectorAll("button")].forEach((b, i) => {
+    if (i === judgeIndex) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
+  const label = $("judgeLabel");
+  label.textContent = step.kind; label.className = "evidence-label " + step.cls;
+  $("judgeTime").textContent = "Step " + (judgeIndex + 1) + " of " + JUDGE_STEPS.length + " · " + step.time;
+  $("judgeBar").style.width = ((judgeIndex + 1) / JUDGE_STEPS.length * 100) + "%";
+  $("judgeTitle").textContent = step.title;
+  $("judgeText").textContent = step.text;
+  const sigDisplay = step.verdict ? step.verdict.sig : (judgeIndex === 0 ? "-" : "0");
+  const sigAllowed = step.verdict ? step.verdict.allowed : judgeIndex !== 0;
+  $("judgeSig").textContent = sigDisplay;
+  $("judgeSigLabel").textContent = judgeIndex === 0 ? "no signature yet" : "merchant signatures";
+  $("judgeSigNote").textContent = judgeIndex === 0
+    ? "Fonsara checks the source before any signing."
+    : (sigDisplay === "0" ? "Nothing reached the merchant to settle." : "One real signature, for the real asset or the unguarded fake.");
+  $("judgeSigbar").classList.toggle("allowed", sigAllowed && sigDisplay !== "-");
+  let extra = "";
+  if (step.verdict) {
+    extra += '<div class="judge-verdict' + (step.verdict.allowed ? " allowed" : "") + '"><span class="badge ' + (step.verdict.badge === "ALLOWED" || step.verdict.badge === "16/16" ? "ok" : "bad") + '">' + step.verdict.badge + '</span><span>' + (step.verdict.sig === "0" ? "The merchant received nothing to settle." : "The merchant received one payment signature.") + '</span></div>';
+  }
+  if (step.attacks) {
+    extra += '<ul class="judge-attacks">' + step.attacks.map(a => "<li>" + a + "<span>BLOCKED</span></li>").join("") + "</ul>";
+  }
+  $("judgeExtra").innerHTML = extra;
+  $("judgeHash").innerHTML = step.hash
+    ? step.hashLabel + ' · <a href="' + EXPLORER + step.hash + '" target="_blank" rel="noopener" aria-label="Open this transaction on Stellar explorer in a new tab">' + step.hash.slice(0,18) + "…" + step.hash.slice(-8) + "</a>"
+    : (step.note || "");
+  $("judgeBack").disabled = judgeIndex === 0;
+  $("judgeNext").textContent = judgeIndex === JUDGE_STEPS.length - 1 ? "Back to step 1" : "Next step";
+}
+function stopJudgeRun(){
+  if (judgeTimer) { clearInterval(judgeTimer); judgeTimer = null; $("judgeRun").textContent = "Run all steps"; }
+}
+$("judgeBack").addEventListener("click", () => { stopJudgeRun(); if (judgeIndex > 0) { judgeIndex--; renderJudge(); } });
+$("judgeNext").addEventListener("click", () => { stopJudgeRun(); judgeIndex = judgeIndex === JUDGE_STEPS.length - 1 ? 0 : judgeIndex + 1; renderJudge(); });
+$("judgeRun").addEventListener("click", e => {
+  if (judgeTimer) { stopJudgeRun(); return; }
+  judgeIndex = 0; renderJudge();
+  e.currentTarget.textContent = "Stop";
+  judgeTimer = setInterval(() => {
+    if (judgeIndex >= JUDGE_STEPS.length - 1) { stopJudgeRun(); return; }
+    judgeIndex++; renderJudge();
+  }, reduced ? 4000 : 2600);
+});
+renderJudge();
+
+
+// Live hash re-verification: recorded settlements stay recorded, this check
+// calls Horizon testnet from the browser at view time and fails closed.
+const LIVE_HASHES = [
+  ["Hero official USDC settlement", "a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1"],
+  ["Arena official USDC settlement", "ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789"],
+  ["Fake USDC baseline settlement", "d3b8d03b68488a73caf241d74340465bd7c8e4db8170aa25ebb8577ccf74cdbc"],
+  ["Impostor baseline settlement", "d49f046bb022bfac3912baadf6b5325e330d47fef933b3f6e5fc76e7ae20f612"]
+];
+liveProofRunning = false;
+function renderLiveRows(states){
+  $("liveProofRows").innerHTML = LIVE_HASHES.map(([label, hash], i) => {
+    const st = states[i] || {cls:"", text:"WAITING"};
+    return '<div class="live-row"><div><b>' + label + '</b><code>' + hash + '</code></div>' +
+      '<span class="live-state ' + st.cls + '">' + st.text + '</span></div>';
+  }).join("");
+}
+async function runLiveProof(){
+  if (liveProofRunning) return;
+  liveProofRunning = true;
+  const btn = $("liveProofRun"); btn.disabled = true; btn.textContent = "Checking Horizon live...";
+  renderLiveRows(LIVE_HASHES.map(() => ({cls:"", text:"CHECKING"})));
+  $("liveProofChecked").textContent = "Calling Horizon testnet from your browser now.";
+  const states = await Promise.all(LIVE_HASHES.map(async ([label, hash]) => {
+    try {
+      const res = await fetch("https://horizon-testnet.stellar.org/transactions/" + hash, {headers:{accept:"application/json"}});
+      if (!res.ok) return {cls:"bad", text:"NOT VERIFIED · HTTP " + res.status};
+      const tx = await res.json();
+      if (tx.successful === true) return {cls:"ok", text:"SUCCESSFUL · ledger " + tx.ledger};
+      return {cls:"bad", text:"NOT SUCCESSFUL"};
+    } catch (err) {
+      return {cls:"bad", text:"UNREACHABLE · FAIL CLOSED"};
+    }
+  }));
+  renderLiveRows(states);
+  const okCount = states.filter(s => s.cls === "ok").length;
+  $("liveProofChecked").textContent = "Live check finished " + new Date().toLocaleTimeString() +
+    ": " + okCount + " of " + LIVE_HASHES.length + " recorded hashes read successful on Horizon testnet. " +
+    (okCount === LIVE_HASHES.length ? "Recorded proof still holds." : "Anything not verified is shown as not verified, never assumed.");
+  btn.disabled = false; btn.textContent = "Re-verify hashes live";
+  liveProofRunning = false; liveProofDone = true;
+}
+renderLiveRows([]);
+$("liveProofRun").addEventListener("click", runLiveProof);
+
+// Provenance lookup: live read-only trace through Soroban RPC testnet.
+// Registry membership and proven settlement stay separate: USDC and EURC are
+// Circle issued registry entries, the settlement proven with a hash is USDC.
+const LOOKUP_REGISTRY = {
+  "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA": {code:"USDC", issuer:"GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5", settlementProven:true},
+  "CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ": {code:"EURC", issuer:"GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO", settlementProven:false}
+};
+const NATIVE_XLM_SAC = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
+const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+function b32decode(s){ let bits=0, val=0; const out=[]; for (const c of s){ const i=B32.indexOf(c); if(i<0) return null; val=(val<<5)|i; bits+=5; if(bits>=8){ out.push((val>>(bits-8))&255); bits-=8; } } return new Uint8Array(out); }
+function b32encode(bytes){ let bits=0, val=0, out=""; for (const b of bytes){ val=(val<<8)|b; bits+=8; while(bits>=5){ out+=B32[(val>>(bits-5))&31]; bits-=5; } } if(bits>0) out+=B32[(val<<(5-bits))&31]; return out; }
+function crc16(bytes){ let crc=0; for (const b of bytes){ crc^=b<<8; for(let i=0;i<8;i++) crc = crc&0x8000 ? ((crc<<1)^0x1021)&0xffff : (crc<<1)&0xffff; } return crc; }
+function u32be(n){ return new Uint8Array([(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255]); }
+function concatBytes(parts){ const len=parts.reduce((a,p)=>a+p.length,0); const out=new Uint8Array(len); let o=0; for(const p of parts){ out.set(p,o); o+=p.length; } return out; }
+async function sha256(bytes){ return new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)); }
+async function deriveSac(code, issuer){
+  const net = await sha256(new TextEncoder().encode("Test SDF Network ; September 2015"));
+  const issuerRaw = b32decode(issuer).slice(1,33);
+  let asset;
+  if (code.length <= 4){ const c=new Uint8Array(4); c.set(new TextEncoder().encode(code)); asset=concatBytes([u32be(1),c,u32be(0),issuerRaw]); }
+  else { const c=new Uint8Array(12); c.set(new TextEncoder().encode(code)); asset=concatBytes([u32be(2),c,u32be(0),issuerRaw]); }
+  const preimage = concatBytes([u32be(8), net, u32be(1), asset]);
+  const hash = await sha256(preimage);
+  const body = concatBytes([new Uint8Array([16]), hash]);
+  const crc = crc16(body);
+  return b32encode(concatBytes([body, new Uint8Array([crc&255, crc>>8])]));
+}
+function ledgerKeyBase64(contractId){
+  const raw = b32decode(contractId);
+  const key = concatBytes([u32be(6), u32be(1), raw.slice(1,33), u32be(20), u32be(1)]);
+  let bin=""; key.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin);
+}
+function shortAddr(a){ return a && a.length > 20 ? a.slice(0,10) + "..." + a.slice(-8) : a; }
+function setProcess(step){
+  document.querySelectorAll("#lookupProcess li").forEach((li,i)=>{
+    li.classList.toggle("done", i < step);
+    li.classList.toggle("on", i === step);
+  });
+}
+function verdictMeaning(r){
+  if (r.verdict === "official" && r.settlementProven) return "This is the real Circle issued asset, so a payment may proceed under the proven USDC policy.";
+  if (r.verdict === "official") return "This is the real Circle issued asset in the registry, but EURC settlement is not claimed yet, so lookup does not authorize a payment.";
+  if (r.verdict === "foreign-sac") return "This asset traces to an issuer outside the official registry, so Fonsara blocks it before any signature.";
+  if (r.verdict === "contract-token") return "This token has no Stellar Asset Contract origin to trust, so Fonsara blocks it before any signature.";
+  if (r.verdict === "native") return "Native XLM has no issuer to trace, so lookup recognizes it but does not authorize it under the stablecoin policy.";
+  return "Fonsara could not establish where this asset came from, so it fails closed and no payment is authorized.";
+}
+function renderLookup(r, ui){
+  ui = ui || {};
+  if (ui.home){
+    $("homeLookupVerdict").textContent = r.verdict + (r.code ? " · " + r.code : "");
+    $("homeLookupMeaning").textContent = verdictMeaning(r);
+    $("homeLookupPlain").textContent = r.note;
+    $("homeLookupMeta").textContent = "Live read · Soroban RPC testnet · " + new Date().toLocaleTimeString() + " · " + shortAddr(r.assetContract);
+    return;
+  }
+  setProcess(3);
+  $("lookupVerdict").textContent = r.verdict;
+  $("lookupMeaning").textContent = verdictMeaning(r);
+  $("lookupPlain").textContent = r.note;
+  $("lookupRaw").textContent = JSON.stringify(r, null, 2);
+  const rows = [
+    ["Contract", shortAddr(r.assetContract) + ' <button class="copy-mini" type="button" data-copy="' + r.assetContract + '">Copy</button>'],
+    ["Traced code", r.code || "none established"],
+    ["Issuer", r.issuer ? shortAddr(r.issuer) + ' <button class="copy-mini" type="button" data-copy="' + r.issuer + '">Copy</button>' : "none, or not established"],
+    ["Canonical SAC match", r.derivedMatches == null ? "not applicable" : (r.derivedMatches ? "yes, derived address matches exactly" : "no, not the canonical SAC")],
+    ["Registry", r.verdict === "official" ? "official Circle issued registry entry" : "not in the official registry"],
+    ["Settlement", r.settlementProven ? "proven with a testnet hash, official USDC" : "not claimed for this asset"],
+    ["Payment allowed", r.paymentAllowed ? "yes, proven settlement asset" : "no"],
+    ["Source", "live read from Soroban RPC testnet, " + new Date().toLocaleTimeString()]
+  ];
+  $("lookupDetails").innerHTML = rows.map(([k,v]) => "<dt>"+k+"</dt><dd>"+v+"</dd>").join("");
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copy, b, "Copied")));
+  $("lookupLabel").textContent = "Live provenance check";
+}
+async function runLookup(address, ui){
+  const addr = (address || "").trim().toUpperCase();
+  document.querySelectorAll("[data-lookup]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lookup === addr ? "true" : "false"));
+  document.querySelectorAll("[data-home-lookup]").forEach(b => b.setAttribute("aria-pressed", b.dataset.homeLookup === addr ? "true" : "false"));
+  const render = (r) => renderLookup(r, ui);
+  if (!/^C[A-Z2-7]{55}$/.test(addr)){
+    render({verdict:"unknown", assetContract:addr || "empty input", code:null, issuer:null, derivedMatches:null, settlementProven:false, paymentAllowed:false,
+      note:"That is not a valid contract address. Failing closed, nothing is trusted."});
+    return;
+  }
+  if (ui && ui.home){
+    $("homeLookupVerdict").textContent = "Tracing...";
+    $("homeLookupMeaning").textContent = "Tracing this asset back to its source now.";
+    $("homeLookupPlain").textContent = "Reading the contract instance live through Soroban RPC testnet.";
+  } else {
+    setProcess(0);
+    $("lookupVerdict").textContent = "Tracing...";
+    $("lookupMeaning").textContent = "Tracing this asset back to its source now.";
+    $("lookupPlain").textContent = "Reading the contract instance live through Soroban RPC testnet.";
+    $("lookupDetails").innerHTML = "";
+  }
+  try {
+    const res = await fetch("https://soroban-testnet.stellar.org", {method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify({jsonrpc:"2.0", id:1, method:"getLedgerEntries", params:{keys:[ledgerKeyBase64(addr)]}})});
+    if (!res.ok) throw new Error("RPC HTTP " + res.status);
+    const data = await res.json();
+    const entry = data.result && data.result.entries && data.result.entries[0];
+    if (!entry){
+      render({verdict:"unknown", assetContract:addr, code:null, issuer:null, derivedMatches:null, settlementProven:false, paymentAllowed:false,
+        note:"No contract instance found on testnet. Origin could not be established, failing closed."});
+      return;
+    }
+    const bytes = Uint8Array.from(atob(entry.xdr), c => c.charCodeAt(0));
+    let latin = ""; bytes.forEach(b => latin += String.fromCharCode(b));
+    const m = latin.match(/([A-Za-z0-9]{1,12}):(G[A-Z2-7]{55})/);
+    if (addr === NATIVE_XLM_SAC || (!m && latin.includes("native"))){
+      render({verdict:"native", assetContract:addr, code:"XLM", issuer:null, derivedMatches:true, settlementProven:false, paymentAllowed:false,
+        note:"Native XLM has no issuer. Recognized by lookup, not in the stablecoin payment policy."});
+      return;
+    }
+    if (!m){
+      render({verdict:"contract-token", assetContract:addr, code:null, issuer:null, derivedMatches:null, settlementProven:false, paymentAllowed:false,
+        note:"SEP-41 contract token with no SAC origin. A symbol proves nothing, so it is not payment allowed."});
+      return;
+    }
+    if (!(ui && ui.home)) setProcess(1);
+    const code = m[1], issuer = m[2];
+    const derived = await deriveSac(code, issuer);
+    const derivedMatches = derived === addr;
+    if (!(ui && ui.home)) setProcess(2);
+    const hit = LOOKUP_REGISTRY[addr];
+    if (hit && hit.code === code && hit.issuer === issuer && derivedMatches){
+      render({verdict:"official", assetContract:addr, code, issuer, derivedMatches, settlementProven:hit.settlementProven, paymentAllowed:hit.settlementProven,
+        note: hit.settlementProven
+          ? "Circle issued " + code + ", traced live to its source. In the official registry, and x402 settlement is proven with a testnet hash."
+          : "Circle issued " + code + ", traced live to its source. In the official registry and verified live. Settlement is not claimed yet."});
+      return;
+    }
+    render({verdict:"foreign-sac", assetContract:addr, code, issuer, derivedMatches, settlementProven:false, paymentAllowed:false,
+      note: derivedMatches
+        ? "Canonical Stellar Asset Contract for " + code + ", but the issuer is not in the official registry. Traced to its real source, and not payment allowed."
+        : "Claims " + code + " origin but is not the canonical Stellar Asset Contract for that asset. Not payment allowed."});
+  } catch (err) {
+    render({verdict:"unknown", assetContract:addr, code:null, issuer:null, derivedMatches:null, settlementProven:false, paymentAllowed:false,
+      note:"Origin could not be read live right now. Failing closed, nothing is trusted."});
+  }
+}
+document.querySelectorAll("[data-lookup]").forEach(b => b.addEventListener("click", () => { $("lookupInput").value = b.dataset.lookup; runLookup(b.dataset.lookup); }));
+$("lookupRun").addEventListener("click", () => runLookup($("lookupInput").value));
+$("lookupInput").addEventListener("keydown", e => { if (e.key === "Enter") runLookup(e.currentTarget.value); });
+document.querySelectorAll("[data-home-lookup]").forEach(b => b.addEventListener("click", () => { $("homeLookupInput").value = b.dataset.homeLookup; runLookup(b.dataset.homeLookup, {home:true}); }));
+$("homeLookupRun").addEventListener("click", () => runLookup($("homeLookupInput").value, {home:true}));
+$("homeLookupInput").addEventListener("keydown", e => { if (e.key === "Enter") runLookup(e.currentTarget.value, {home:true}); });
+
 async function copyText(text, btn, doneLabel){
   const original = btn.textContent;
   let ok = false;
