@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
 <title>Fonsara, traces every asset back to its source</title>
-<meta name="description" content="Fonsara checks where an asset really came from before an AI agent pays with it, so official USDC settles and impostor USDC is stopped before a payment payload is even created.">
+<meta name="description" content="Inside a standard x402 challenge, before a payment payload exists, Fonsara traces the named asset contract to its issuer. Fake and impostor USDC settled without the guard on testnet and stopped at 0 merchant signatures with it. Official USDC settled.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b1c2c%22%2F%3E%3Cpath%20d%3D%22M10%2021h34%22%20stroke%3D%22%2300b386%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2221%22%20r%3D%225.5%22%20fill%3D%22%23ffb020%22%2F%3E%3Cpath%20d%3D%22M10%2044h13%22%20stroke%3D%22%23ff5a3c%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%2037l8%2014M36%2037l-8%2014%22%20stroke%3D%22%23e91e7a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M43%2010v6M43%2030v24%22%20stroke%3D%22%23ffb020%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{
@@ -683,6 +683,33 @@ section{padding:44px 0}
   .gate-dot,.gate-node,.live-row,.lookup-process li{transition:none!important;animation:none!important}
   .activity-list li,.judge-card.step-in,.judge-sigbar .sig b.pop{animation:none!important}
 }
+
+/* Penyempurnaan 23 Dec: mainnet read-only panel + evidence table */
+.mainnet-panel{margin-top:26px;background:#0b1c2c;color:#f4efe2;border-radius:var(--radius);border:1px solid #20384e;border-top:4px solid var(--gold2);padding:24px;box-shadow:var(--shadow)}
+.mainnet-panel h3{font-family:var(--serif);font-weight:500;font-size:30px;margin:10px 0 8px}
+.mainnet-panel p{color:#c8d6df;font-size:15.5px;max-width:52em}
+.mainnet-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.mainnet-card{background:#10263c;border:1.5px solid #2b4359;border-radius:12px;padding:16px;min-width:0}
+.mainnet-card b{font-size:17px}.mainnet-card code{display:block;font-family:var(--mono);font-size:11.5px;color:#9fb4c2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}
+.mainnet-card .state{display:inline-block;margin-top:10px;font-size:12px;font-weight:900;letter-spacing:.05em;padding:6px 10px;border-radius:999px;background:#16293c;color:#ffd166;border:1.5px solid #2b4359}
+.mainnet-card .state.ok{background:var(--teal-bg);color:#005c46;border-color:var(--teal-bright)}
+.mainnet-card .state.bad{background:var(--coral-bg);color:#8f1d08;border-color:var(--coral-bright)}
+.mainnet-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.mainnet-out{margin-top:16px;border-top:1px solid #2b4359;padding-top:14px;font-size:15px}
+.mainnet-out b{font-family:var(--serif);font-size:24px;font-weight:500}
+.evidence-table{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--teal-bright);border-radius:var(--radius);padding:24px}
+.evidence-table h3{font-family:var(--serif);font-weight:500;font-size:30px;margin:8px 0 6px}
+.evidence-table>p{color:var(--ink2);font-size:15.5px;max-width:52em}
+.evidence-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.evidence-cols h4{font-size:12px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.evidence-cols .not h4{color:var(--coral)}
+.evidence-cols ul{list-style:none;display:grid;gap:9px}
+.evidence-cols li{color:var(--ink2);font-size:14.5px;padding-left:22px;position:relative}
+.evidence-cols li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:900}
+.evidence-cols .not li:before{content:"×";color:var(--coral)}
+.hero-hashes{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px;font-size:14px}
+.hero-hashes a{color:var(--cyan);font-weight:800;word-break:break-all}
+@media(max-width:900px){.mainnet-grid,.evidence-cols{grid-template-columns:1fr}.mainnet-panel,.evidence-table{padding:18px}}
 </style>
 </head>
 <body id="top">
@@ -690,7 +717,7 @@ section{padding:44px 0}
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Fonsara home">
       <svg viewBox="0 0 64 64" role="img" aria-label="Fonsara mark, Gerbang Dua Jalur"><rect width="64" height="64" rx="14" fill="#0b1c2c"/><path d="M10 21h34" stroke="#00b386" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="21" r="5.5" fill="#ffb020"/><path d="M10 44h13" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"/><path d="M28 37l8 14M36 37l-8 14" stroke="#e91e7a" stroke-width="5" stroke-linecap="round"/><path d="M43 10v6M43 30v24" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/></svg>
-      <span><b>Fonsara</b><small>Asset provenance for agents</small></span>
+      <span><b>Fonsara</b><small>Provenance inside x402 challenges</small></span>
     </a>
     <nav class="links" aria-label="Main">
       <a href="#home">Home</a><a href="#guided">Guided demo</a><a href="#lookup">Lookup</a><a href="#proof">Proof</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
@@ -698,7 +725,7 @@ section{padding:44px 0}
     <a class="btn" href="#guided">Guided demo · 90 sec</a>
   </div>
 </header>
-<div class="statusbar" aria-label="Fonsara status"><div class="wrap statusbar-in"><span><i aria-hidden="true"></i>Stellar testnet</span><span class="status-mid">Registry USDC + EURC</span><span class="status-mid">Settlement proven: official USDC</span><span class="status-right">Read only · no wallet</span></div></div>
+<div class="statusbar" aria-label="Fonsara status"><div class="wrap statusbar-in"><span><i aria-hidden="true"></i>Stellar testnet</span><span class="status-mid">Registry USDC + EURC</span><span class="status-mid">Settlement proven: official USDC, testnet</span><span class="status-mid">Mainnet lookup: read only</span><span class="status-right">Read only · no wallet</span></div></div>
 
 <main>
   <div class="page" data-page="home" aria-label="Home">
@@ -707,9 +734,9 @@ section{padding:44px 0}
       <div>
         <p class="eyebrow">Stellar Hacks: Full Orbit · x402</p>
         <h1>Fonsara traces every asset back to <em>its source.</em></h1>
-        <p class="lede">Know the issuer before your agent pays.</p>
-        <p class="sub">Official USDC settles. Impostor USDC stops before a payment payload exists.</p>
-        <p class="hero-boundary">Registry: Circle issued USDC and EURC on Stellar testnet. Settlement proven with a hash: official USDC. EURC settlement is not claimed yet.</p>
+        <p class="lede">Provenance inside the x402 challenge, before a payload exists.</p>
+        <p class="sub">Not a paywall and not a symbol check. When a standard x402 challenge names an asset contract, Fonsara traces that contract to its issuer before signing. On testnet, fake and impostor USDC settled without the guard, stopped at 0 merchant signatures with it, and official USDC settled.</p>
+        <p class="hero-boundary">Registry: Circle issued USDC and EURC on Stellar testnet, with a mainnet read-only registry check in Lookup. Settlement proven with a hash: official USDC on testnet. EURC settlement and mainnet settlement are not claimed.</p>
         <div class="cta">
           <a class="btn" href="#guided">Guided demo · 90 seconds</a>
           <a class="btn ghost" href="#proof">See the proof</a>
@@ -832,6 +859,22 @@ section{padding:44px 0}
         </div>
       </div>
       <p class="judge-note" style="color:var(--ink2)">The official registry holds Circle issued USDC and EURC on Stellar testnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC is verified live in the registry, and EURC settlement is not claimed yet. <a href="#guided" style="color:var(--cyan)">Open the guided demo</a> or <a href="#demo" style="color:var(--cyan)">run the one-command demo</a>.</p>
+      <div class="mainnet-panel" aria-label="Mainnet read-only registry and lookup">
+        <span class="evidence-label livecheck">Mainnet · read only · no wallet</span>
+        <h3>Same method, checked against mainnet.</h3>
+        <p>Registry and lookup only. This panel reads Circle issued USDC and EURC on Stellar mainnet live from your browser, derives each canonical SAC with the mainnet passphrase, and checks the issuer home domain on Horizon. Counted live on 23 Dec 2026: 597 issuers use the code USDC on mainnet and 113 use EURC. Same code is not the same asset, and neither count means proven scams.</p>
+        <p><strong>Claim boundary:</strong> mainnet lookup is read only. Settlement proven with a hash stays official USDC on Stellar testnet. No mainnet settlement and no custody are claimed.</p>
+        <div class="mainnet-grid">
+          <div class="mainnet-card"><b>USDC · Circle issued · mainnet</b><code>CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</code><span class="state" id="mainnetUsdcState">NOT CHECKED YET</span></div>
+          <div class="mainnet-card"><b>EURC · Circle issued · mainnet</b><code>CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV</code><span class="state" id="mainnetEurcState">NOT CHECKED YET</span></div>
+        </div>
+        <div class="mainnet-actions">
+          <button class="btn" id="mainnetVerify" type="button">Verify mainnet registry live</button>
+          <button class="btn ghost" type="button" data-mainnet-lookup="CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75">Trace mainnet USDC</button>
+          <button class="btn ghost" type="button" data-mainnet-lookup="CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV">Trace mainnet EURC</button>
+        </div>
+        <div class="mainnet-out" aria-live="polite"><b id="mainnetVerdict">Not checked yet in this visit.</b><p id="mainnetNote">Press verify, or trace either asset. Unreadable mainnet data fails closed and is shown as not verified, never assumed.</p><p class="console-meta" id="mainnetMeta">Read only · no signature · no payment · no custody</p></div>
+      </div>
     </div>
   </section>
 
@@ -882,6 +925,38 @@ section{padding:44px 0}
         <p class="live-checked" id="liveProofChecked">Not checked yet in this visit. Open Proof or press the button.</p>
       </div>
       </div>
+
+      <div class="evidence-table" aria-label="What the evidence shows and does not show">
+        <span class="evidence-label">Evidence, honestly bounded</span>
+        <h3>What this shows. What it does not.</h3>
+        <p>Recorded settlements stay recorded. Live lookup, mainnet registry reads, and hash re-verification are live checks at view time. Anything not verified is shown that way.</p>
+        <div class="evidence-cols">
+          <div><h4>Shows</h4><ul>
+            <li>Fake USDC and a SEP-41 impostor settled without the guard on testnet, recorded hashes below.</li>
+            <li>With Fonsara on the same inputs, both blocked before a payload existed, merchant signatures 0, recorded outcome.</li>
+            <li>Official USDC settled through standard x402 on testnet, hero and arena hashes below.</li>
+            <li>Default spendControls already reject non-default assets. After opt-in to non-default assets, Fonsara blocked fake and impostor in the 23 Dec 2026 combined spike, no new signature created.</li>
+            <li>Lookup traces testnet contracts live, and the mainnet panel verifies the Circle registry read only.</li>
+            <li>Calibrated suite 16/16, including legitimate cases that must stay allowed.</li>
+          </ul></div>
+          <div class="not"><h4>Does not show</h4><ul>
+            <li>No mainnet settlement, no custody, and no EURC settlement hash.</li>
+            <li>No fresh settlement on every demo run. Blocked 0 signatures and 16/16 are recorded outcomes.</li>
+            <li>Receipt digest is not anchored onchain and does not prove the bought resource origin.</li>
+            <li>Replay to a different endpoint is not tested yet. Replay protection is not claimed as a Fonsara feature.</li>
+            <li>Clone proof is from the 27-file repo on 22 Dec 2026. The 28-file clone run still has to be repeated.</li>
+            <li>No users yet, and who pays is still UNKNOWN.</li>
+          </ul></div>
+        </div>
+        <div class="hero-hashes" aria-label="Hero hashes on Stellar explorer">
+          <span>Hero official USDC settlement · <a href="https://stellar.expert/explorer/testnet/tx/a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1" target="_blank" rel="noopener">a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1</a></span>
+          <span>Arena official USDC settlement · <a href="https://stellar.expert/explorer/testnet/tx/ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789" target="_blank" rel="noopener">ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789</a></span>
+          <span>Fake USDC baseline settlement · <a href="https://stellar.expert/explorer/testnet/tx/d3b8d03b68488a73caf241d74340465bd7c8e4db8170aa25ebb8577ccf74cdbc" target="_blank" rel="noopener">d3b8d03b68488a73caf241d74340465bd7c8e4db8170aa25ebb8577ccf74cdbc</a></span>
+          <span>Impostor baseline settlement · <a href="https://stellar.expert/explorer/testnet/tx/d49f046bb022bfac3912baadf6b5325e330d47fef933b3f6e5fc76e7ae20f612" target="_blank" rel="noopener">d49f046bb022bfac3912baadf6b5325e330d47fef933b3f6e5fc76e7ae20f612</a></span>
+          <span>Impostor contract creation · <a href="https://stellar.expert/explorer/testnet/tx/2b9c5f2a288851eed7517440cfd53c61213ca72ed7987f070309f3cf88069520" target="_blank" rel="noopener">2b9c5f2a288851eed7517440cfd53c61213ca72ed7987f070309f3cf88069520</a></span>
+        </div>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -889,15 +964,15 @@ section{padding:44px 0}
     <div class="wrap market-grid">
       <div>
         <p class="eyebrow">Why this check is missing</p>
-        <p class="big"><strong>582 different assets</strong> use the code USDC on Stellar.</p>
-        <p>That count comes from a Horizon scan reported by <a href="https://stellarscan.org/guides/usdc-on-stellar" target="_blank" rel="noopener">StellarScan on 14 Dec 2026</a>. It means 582 same-code assets, not 582 proven scams. A symbol cannot tell an agent which one is Circle issued.</p>
+        <p class="big"><strong>597 different issuers</strong> use the code USDC on Stellar mainnet.</p>
+        <p>Counted live from Horizon mainnet on 23 Dec 2026, with 113 issuers using the code EURC the same day. Same code is not the same asset, and this is not 597 proven scams. An earlier Horizon scan reported by <a href="https://stellarscan.org/guides/usdc-on-stellar" target="_blank" rel="noopener">StellarScan on 14 Dec 2026</a> found 582. A symbol cannot tell an agent which one Circle issued.</p>
         <p>Stellar's own <a href="https://developers.stellar.org/docs/build/agentic-payments/x402/seller-and-agent-guide" target="_blank" rel="noopener">x402 seller and agent guide</a> warns that discovery listings are untrusted seller data and tells agents to check price, network, and recipient. Asset origin is not on that list. Fonsara fills that missing check before a payload is created.</p>
       </div>
       <div class="defense">
         <p class="eyebrow">Defense in depth</p>
-        <h3>spendControls limit spending. Fonsara proves the asset.</h3>
-        <p>Built-in x402 <code>spendControls</code> are static caps and allowlists. They can stop an agent spending too much or paying the wrong endpoint, but they do not prove the challenged asset is official USDC.</p>
-        <p>Fonsara adds the missing provenance layer: read the challenged contract, derive its canonical source, and block fake or impostor origin before signing. In the arena, spendControls were off so the Fonsara verdict was the only variable. In production, use both.</p>
+        <h3>spendControls bound spending. Fonsara names the source.</h3>
+        <p>Tested together on 23 Dec 2026, selection and pre-payment hook only, no new signature or settlement. With default <code>spendControls</code>, fake and impostor USDC were already rejected as non-default assets before the Fonsara hook ran, and a tight USD cap rejected even official USDC. That layer is real, and Fonsara does not claim it.</p>
+        <p>When an agent opts into non-default assets, the case discovery creates, fake and impostor passed spendControls and Fonsara blocked both before a payload existed, merchant signatures 0. Official USDC passed both layers. The recorded arena baseline relaxed <code>allowedAssets</code> so the guard was the only variable. Use both layers, and know which one stopped what.</p>
       </div>
     </div>
   </section>
@@ -918,7 +993,7 @@ section{padding:44px 0}
         <a class="step" href="#proof" aria-label="Step two, see the proof cases">
           <span class="no">Two</span>
           <h3>Derive the canonical source</h3>
-          <p>It re-derives the canonical SAC address from code, issuer, and network passphrase, then compares it exactly with the challenged contract. A lookalike cannot pass by reporting the right symbol.</p>
+          <p>Official USDC must match the verified registry SAC exactly, with issuer flags read live. For any other contract, Fonsara reads its origin and re-derives the canonical SAC address from code, issuer, and network passphrase. A lookalike cannot pass by reporting the right symbol.</p>
         </a>
         <a class="step" href="#demo" aria-label="Step three, go to the demo">
           <span class="no">Three</span>
@@ -984,7 +1059,7 @@ section{padding:44px 0}
         <h2>Honest edges make the proof believable.</h2>
       </div>
       <ul>
-        <li>All proof is Stellar testnet. There is no mainnet claim and no custody.</li>
+        <li>Settlement proof is Stellar testnet. The mainnet panel is read-only registry and lookup only. No mainnet settlement, no custody, and no wallet is asked for.</li>
         <li>The main demo re-verifies recorded settlements live on Horizon. It does not create a fresh settlement on every run.</li>
         <li>Replay rejection was proven to the same endpoint. Replay to a different endpoint is not tested yet.</li>
         <li>The receipt is not anchored onchain yet.</li>
@@ -1005,7 +1080,7 @@ section{padding:44px 0}
         <svg viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Fonsara mark, Gerbang Dua Jalur"><rect width="64" height="64" rx="14" fill="#0b1c2c"/><path d="M10 21h34" stroke="#00b386" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="21" r="5.5" fill="#ffb020"/><path d="M10 44h13" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"/><path d="M28 37l8 14M36 37l-8 14" stroke="#e91e7a" stroke-width="5" stroke-linecap="round"/><path d="M43 10v6M43 30v24" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/></svg>
         <span><b>Fonsara</b><small>Real asset. Real issuer.</small></span>
       </a>
-      <p>Proven before payment. Built for Stellar Hacks: Full Orbit. Main address fonsara.pages.dev, backup fertamax.github.io/fonsara. Every claim on this page maps to a testnet hash, a recorded run, a live check, or a stated limit.</p>
+      <p>Provenance inside the x402 challenge, before a payload exists. Built for Stellar Hacks: Full Orbit. Main address fonsara.pages.dev, backup fertamax.github.io/fonsara. Every claim on this page maps to a testnet hash, a recorded run, a live check, or a stated limit.</p>
     </div>
     <nav aria-label="Footer">
       <a href="#home">Home</a><a href="#guided">Guided demo</a><a href="#lookup">Lookup</a><a href="#proof">Proof</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#limits">Limits</a>
@@ -1021,7 +1096,7 @@ const CASES = {
       text:"The genuine Circle issued testnet USDC pays through standard x402. This is the payment that should go through.",
       hash:null, note:"No separate unguarded official run was recorded. The guarded arena settlement is under With Fonsara.", flow:["Challenge","Payload","Settled"]},
     with: {badge:"ALLOWED", ok:true, sig:"1", title:"Proven, then paid.",
-      text:"Arena run, recorded 21 Dec 2026. Fonsara derives the canonical SAC from code and issuer, matches it exactly, and lets official USDC settle. Replaying this signature was rejected with status 402.",
+      text:"Arena run, recorded 21 Dec 2026. The challenged contract matched the official USDC SAC exactly and official USDC settled. Replaying this signature was rejected with status 402.",
       hash:"ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789", flow:["Challenge","Provenance","Settled"]}
   },
   fake: {
@@ -1156,7 +1231,7 @@ showPage(false);
 // Guided demo: guided recorded evidence, never presented as a fresh settlement
 const JUDGE_STEPS = [
  {label:"The problem", kind:"Recorded proof", cls:"", time:"about 10 seconds", title:"A symbol is not an issuer.",
-  text:"Anyone can issue an asset called USDC. When an agent discovers a paid x402 endpoint, the challenge names an asset contract, and the agent is about to sign. Fonsara traces that contract back to its source first.",
+  text:"Anyone can issue an asset called USDC. Inside a standard x402 challenge, the endpoint names an asset contract and the agent is about to sign. Fonsara traces that named contract to its issuer before a payment payload exists. This is provenance inside the challenge, not a generic paywall or a symbol check.",
   verdict:null, hash:null, note:"The official registry holds Circle issued USDC and EURC on Stellar testnet, lookup can trace any contract, and the x402 settlement proven with a hash is official USDC. EURC settlement is not claimed yet."},
  {label:"Baseline fake settles", kind:"Recorded proof · hash re-verified on Horizon", cls:"", time:"about 15 seconds", title:"Without Fonsara, fake USDC settled.",
   text:"Real issued fake USDC from an impostor issuer was paid through standard x402 and settlement succeeded. The symbol looked right. The source was wrong.",
@@ -1168,13 +1243,13 @@ const JUDGE_STEPS = [
   text:"A SEP-41 token reporting symbol USDC and name USD Coin settled without the guard. With Fonsara it was blocked by origin, because it is not the official USDC Stellar Asset Contract.",
   verdict:{badge:"BLOCKED", sig:"0", allowed:false}, hash:"2b9c5f2a288851eed7517440cfd53c61213ca72ed7987f070309f3cf88069520", hashLabel:"Impostor contract creation"},
  {label:"Official USDC settles", kind:"Recorded proof · hash re-verified on Horizon", cls:"", time:"about 15 seconds", title:"Official USDC proved itself, then settled.",
-  text:"Fonsara derived the canonical SAC from code, issuer, and network, matched it exactly, and official testnet USDC settled through standard x402. The hero receipt binds this run challenge, decision, and settlement hash.",
+  text:"The challenged contract matched the official USDC SAC in the verified registry exactly, the issuer flags were read live on Horizon, and official testnet USDC settled through standard x402. For non-official contracts, Fonsara reads the origin and re-derives the canonical SAC before blocking. The hero receipt binds this run challenge, decision, and settlement hash.",
   verdict:{badge:"ALLOWED", sig:"1", allowed:true}, hash:"a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1", hashLabel:"Hero settlement bound by the receipt"},
  {label:"Five attacks rejected", kind:"Recorded outcome · suite 16/16", cls:"outcome", time:"about 10 seconds", title:"Try to cheat. Five selected attacks, all stopped.",
   text:"The calibrated suite passed 16/16 with labels written before the run, including legitimate payments that must stay allowed. These five are selected from that recorded suite.",
   verdict:null, attacks:["Non-canonical SAC claiming the official issuer","Unknown contract, origin cannot be established","Horizon unreadable, simulated upstream failure","Expired challenge","Payee outside the allowlist"], hash:null, note:"Full recorded suite: evidence/attack-suite.json in the repository."},
  {label:"Check it live yourself", kind:"Live provenance check · in the demo", cls:"livecheck", time:"about 10 seconds", title:"Now verify it without trusting this page.",
-  text:"Run npm install, then npm run demo. No API key, wallet, or faucet. Verified from a fresh public clone on 22 Dec 2026: demo passed in 2.680 seconds and the suite passed 16/16. The demo re-verifies recorded 21 Dec settlement hashes on Horizon and runs the provenance verifier live against official, fake, and impostor assets. It does not create a fresh settlement on every run, and it says so.",
+  text:"Run npm install, then npm run demo. No API key, wallet, or faucet. A fresh public clone run on 22 Dec 2026 passed the demo in 2.680 seconds and the suite 16/16, from the then 27-file repo. The published repo now has 28 files, and that clone run must be repeated before it is claimed for the new code. The demo re-verifies recorded 21 Dec settlement hashes on Horizon and runs the provenance verifier live against official, fake, and impostor assets. It does not create a fresh settlement on every run, and it says so.",
   verdict:{badge:"16/16", sig:"0", allowed:true}, hash:"ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789", hashLabel:"Arena run settlement, separate recorded run whose replay was rejected"}
 ];
 let judgeIndex = 0, judgeTimer = null;
@@ -1243,13 +1318,14 @@ const LIVE_HASHES = [
   ["Hero official USDC settlement", "a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1"],
   ["Arena official USDC settlement", "ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789"],
   ["Fake USDC baseline settlement", "d3b8d03b68488a73caf241d74340465bd7c8e4db8170aa25ebb8577ccf74cdbc"],
-  ["Impostor baseline settlement", "d49f046bb022bfac3912baadf6b5325e330d47fef933b3f6e5fc76e7ae20f612"]
+  ["Impostor baseline settlement", "d49f046bb022bfac3912baadf6b5325e330d47fef933b3f6e5fc76e7ae20f612"],
+  ["Impostor contract creation", "2b9c5f2a288851eed7517440cfd53c61213ca72ed7987f070309f3cf88069520"]
 ];
 liveProofRunning = false;
 function renderLiveRows(states){
   $("liveProofRows").innerHTML = LIVE_HASHES.map(([label, hash], i) => {
     const st = states[i] || {cls:"", text:"WAITING"};
-    return '<div class="live-row"><div><b>' + label + '</b><code>' + hash + '</code></div>' +
+    return '<div class="live-row"><div><b>' + label + '</b><a href="' + EXPLORER + hash + '" target="_blank" rel="noopener" aria-label="Open ' + label + ' on Stellar explorer in a new tab"><code>' + hash + '</code></a></div>' +
       '<span class="live-state ' + st.cls + '">' + st.text + '</span></div>';
   }).join("");
 }
@@ -1272,7 +1348,7 @@ async function runLiveProof(){
   }));
   renderLiveRows(states);
   const okCount = states.filter(s => s.cls === "ok").length;
-  $("liveProofChecked").textContent = "Live check finished " + new Date().toLocaleTimeString() +
+  $("liveProofChecked").textContent = "Live check finished " + new Date().toLocaleString() +
     ": " + okCount + " of " + LIVE_HASHES.length + " recorded hashes read successful on Horizon testnet. " +
     (okCount === LIVE_HASHES.length ? "Recorded proof still holds." : "Anything not verified is shown as not verified, never assumed.");
   btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = "Re-verify hashes live";
@@ -1296,8 +1372,8 @@ function crc16(bytes){ let crc=0; for (const b of bytes){ crc^=b<<8; for(let i=0
 function u32be(n){ return new Uint8Array([(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255]); }
 function concatBytes(parts){ const len=parts.reduce((a,p)=>a+p.length,0); const out=new Uint8Array(len); let o=0; for(const p of parts){ out.set(p,o); o+=p.length; } return out; }
 async function sha256(bytes){ return new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)); }
-async function deriveSac(code, issuer){
-  const net = await sha256(new TextEncoder().encode("Test SDF Network ; September 2015"));
+async function deriveSac(code, issuer, passphrase){
+  const net = await sha256(new TextEncoder().encode(passphrase || "Test SDF Network ; September 2015"));
   const issuerRaw = b32decode(issuer).slice(1,33);
   let asset;
   if (code.length <= 4){ const c=new Uint8Array(4); c.set(new TextEncoder().encode(code)); asset=concatBytes([u32be(1),c,u32be(0),issuerRaw]); }
@@ -1434,6 +1510,73 @@ $("lookupInput").addEventListener("keydown", e => { if (e.key === "Enter") runLo
 document.querySelectorAll("[data-home-lookup]").forEach(b => b.addEventListener("click", () => { $("homeLookupInput").value = b.dataset.homeLookup; runLookup(b.dataset.homeLookup, {home:true}); }));
 $("homeLookupRun").addEventListener("click", () => runLookup($("homeLookupInput").value, {home:true}));
 $("homeLookupInput").addEventListener("keydown", e => { if (e.key === "Enter") runLookup(e.currentTarget.value, {home:true}); });
+
+
+// Mainnet read-only registry and lookup. No wallet, signature, payment, or
+// custody. Settlement proven with a hash stays official USDC on testnet.
+const MAINNET_REGISTRY = {
+  "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {code:"USDC", issuer:"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN", stateId:"mainnetUsdcState"},
+  "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV": {code:"EURC", issuer:"GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2", stateId:"mainnetEurcState"}
+};
+const MAINNET_PASSPHRASE = "Public Global Stellar Network ; September 2015";
+async function readMainnetOrigin(addr){
+  const res = await fetch("https://mainnet.sorobanrpc.com", {method:"POST", headers:{"content-type":"application/json"},
+    body: JSON.stringify({jsonrpc:"2.0", id:1, method:"getLedgerEntries", params:{keys:[ledgerKeyBase64(addr)]}})});
+  if (!res.ok) throw new Error("RPC HTTP " + res.status);
+  const data = await res.json();
+  const entry = data.result && data.result.entries && data.result.entries[0];
+  if (!entry) return null;
+  const bytes = Uint8Array.from(atob(entry.xdr), c => c.charCodeAt(0));
+  let latin = ""; bytes.forEach(b => latin += String.fromCharCode(b));
+  const m = latin.match(/([A-Za-z0-9]{1,12}):(G[A-Z2-7]{55})/);
+  return m ? {code:m[1], issuer:m[2]} : null;
+}
+async function verifyMainnetAsset(addr){
+  const reg = MAINNET_REGISTRY[addr];
+  const state = $(reg.stateId);
+  state.textContent = "CHECKING LIVE"; state.className = "state";
+  try {
+    const origin = await readMainnetOrigin(addr);
+    const derived = origin ? await deriveSac(origin.code, origin.issuer, MAINNET_PASSPHRASE) : null;
+    const issuerRes = await fetch("https://horizon.stellar.org/accounts/" + reg.issuer, {headers:{accept:"application/json"}});
+    if (!issuerRes.ok) throw new Error("Horizon HTTP " + issuerRes.status);
+    const issuer = await issuerRes.json();
+    const ok = origin && origin.code === reg.code && origin.issuer === reg.issuer && derived === addr && issuer.home_domain === "circle.com";
+    state.textContent = ok ? "VERIFIED LIVE · circle.com" : "NOT VERIFIED · FAIL CLOSED";
+    state.className = "state " + (ok ? "ok" : "bad");
+    return {ok, code:reg.code, origin, derivedMatches:derived === addr, homeDomain:issuer.home_domain || null};
+  } catch (err) {
+    state.textContent = "UNREACHABLE · FAIL CLOSED"; state.className = "state bad";
+    return {ok:false, code:reg.code, error:err.message};
+  }
+}
+async function runMainnetVerify(){
+  const btn = $("mainnetVerify"); btn.disabled = true; btn.setAttribute("aria-busy","true");
+  $("mainnetVerdict").textContent = "Checking mainnet live...";
+  $("mainnetNote").textContent = "Reading Soroban RPC and Horizon mainnet from your browser. Read only, nothing is signed.";
+  const results = [];
+  for (const addr of Object.keys(MAINNET_REGISTRY)) results.push(await verifyMainnetAsset(addr));
+  const okCount = results.filter(r => r.ok).length;
+  $("mainnetVerdict").textContent = okCount + " of " + results.length + " mainnet registry entries verified live.";
+  $("mainnetNote").textContent = okCount === results.length
+    ? "Circle issued USDC and EURC traced live to their source on mainnet. This is registry proof only. Settlement proven with a hash stays official USDC on testnet, and no mainnet settlement or custody is claimed."
+    : "Anything not verified is shown as not verified, never assumed. Settlement proven with a hash stays official USDC on testnet.";
+  $("mainnetMeta").textContent = "Live read · Soroban RPC + Horizon mainnet · " + new Date().toLocaleTimeString() + " · read only";
+  btn.disabled = false; btn.removeAttribute("aria-busy");
+}
+async function runMainnetLookup(addr){
+  const reg = MAINNET_REGISTRY[addr];
+  $("mainnetVerdict").textContent = "Tracing mainnet " + reg.code + "...";
+  $("mainnetNote").textContent = "Reading the contract instance live through Soroban RPC mainnet.";
+  const r = await verifyMainnetAsset(addr);
+  $("mainnetVerdict").textContent = r.ok ? "official · " + reg.code + " · mainnet" : "unknown · fail closed";
+  $("mainnetNote").textContent = r.ok
+    ? "Circle issued " + reg.code + " traced live to its source on mainnet, canonical SAC match yes, issuer home domain circle.com. Lookup is read only and does not authorize a payment. Settlement proven with a hash stays official USDC on testnet."
+    : "Origin could not be verified live on mainnet right now, so nothing is trusted. Settlement proven with a hash stays official USDC on testnet.";
+  $("mainnetMeta").textContent = "Live read · Soroban RPC + Horizon mainnet · " + new Date().toLocaleTimeString() + " · " + shortAddr(addr);
+}
+$("mainnetVerify").addEventListener("click", runMainnetVerify);
+document.querySelectorAll("[data-mainnet-lookup]").forEach(b => b.addEventListener("click", () => runMainnetLookup(b.dataset.mainnetLookup)));
 
 async function copyText(text, btn, doneLabel){
   const original = btn.textContent;
