@@ -12,15 +12,20 @@
     "deploy-impostor": "node scripts/deploy-impostor.mjs",
     "check-endpoint": "node scripts/check-endpoint.mjs",
     "example": "node examples/integrate.mjs",
-    "lookup": "node scripts/lookup.mjs"
+    "lookup": "node scripts/lookup.mjs",
+    "check-mpp": "node scripts/check-mpp.mjs"
   },
   "keywords": [
     "stellar",
     "x402",
+    "mpp",
     "usdc",
+    "eurc",
+    "pyusd",
+    "usdt0",
     "agent-payments",
     "asset-provenance",
-    "eurc"
+    "cctp"
   ],
   "author": "Fertamax",
   "license": "MIT",
