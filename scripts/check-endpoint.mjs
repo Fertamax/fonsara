@@ -5,7 +5,7 @@
 
 import * as sdk from "@stellar/stellar-sdk";
 import { x402Client, x402HTTPClient } from "@x402/fetch";
-import { verifyPaymentRequirement, identifySacOrigin } from "../src/verifier.mjs";
+import { verifyPaymentRequirement, identifySacOrigin, classifyAccepts } from "../src/verifier.mjs";
 
 const RPC_URL = "https://soroban-testnet.stellar.org";
 const rawUrl = process.argv[2];
@@ -30,7 +30,7 @@ try {
 
 let res;
 try {
-  res = await fetch(url);
+  res = await fetch(url, { signal: AbortSignal.timeout(10000), redirect: "follow" });
 } catch (err) {
   fail("BLOCKED", `endpoint unreachable, failing closed: ${err.cause?.code ?? err.message}`);
 }
@@ -40,25 +40,28 @@ if (res.status !== 402) {
   process.exit(0);
 }
 
-let requirements;
+let accepts;
 try {
   const httpClient = new x402HTTPClient(x402Client.fromConfig({ schemes: [] }));
   const challenge = httpClient.getPaymentRequiredResponse((name) => res.headers.get(name));
-  requirements = challenge.accepts?.[0] ?? challenge;
-  if (!requirements?.asset) throw new Error("challenge does not name an asset contract");
+  accepts = Array.isArray(challenge.accepts) && challenge.accepts.length ? challenge.accepts : [challenge];
+  if (!accepts.every((a) => a?.asset)) throw new Error("challenge does not name an asset contract in every accepts entry");
 } catch (err) {
   fail("BLOCKED", `payment challenge unreadable, failing closed: ${err.message}`, res.status);
 }
 
-let decision;
+let result;
 try {
-  decision = await verifyPaymentRequirement(requirements, {
-    identifyOrigin: (id) => identifySacOrigin(id, { rpcUrl: RPC_URL, sdk }),
-    strictChallenge: true,
-  });
+  result = await classifyAccepts(accepts, (requirements) =>
+    verifyPaymentRequirement(requirements, {
+      identifyOrigin: (id) => identifySacOrigin(id, { rpcUrl: RPC_URL, sdk }),
+      strictChallenge: true,
+    }));
 } catch (err) {
   fail("BLOCKED", `provenance check failed, failing closed: ${err.message}`, res.status);
 }
 
-console.log(JSON.stringify({ url: url.href, status: res.status, requirements, decision, limits: "payTo format is checked, but no expected recipient allowlist is configured in this checker, so ALLOWED does not prove the recipient is the one you intended." }, null, 2));
-if (decision.verdict !== "ALLOWED") process.exitCode = 1;
+console.log(JSON.stringify({ url: url.href, status: res.status, verdict: result.verdict,
+  paymentAuthorized: result.paymentAuthorized, selectedIndex: result.selectedIndex,
+  evaluated: result.evaluated, limits: "Every accepts entry is evaluated. ALLOWED and paymentAuthorized only for official USDC on stellar:testnet, the settlement-proven asset. Official EURC or PYUSD is REGISTRY_ONLY. payTo format is checked, but no expected recipient allowlist is configured in this checker, so ALLOWED does not prove the recipient is the one you intended. This checker never pays." }, null, 2));
+if (result.verdict !== "ALLOWED") process.exitCode = 1;
