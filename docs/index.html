@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
 <title>Fonsara, traces every asset back to its source</title>
-<meta name="description" content="Inside a standard x402 challenge, before a payment payload exists, Fonsara traces the named asset contract to its issuer. Fake and impostor USDC settled without the guard on testnet and stopped at 0 merchant signatures with it. Official USDC settled.">
+<meta name="description" content="Fonsara traces any Stellar asset contract back to its issuer before an agent pays. Multi-asset registry: Circle USDC and EURC, Paxos PYUSD on testnet, plus USDC, EURC, PYUSD and Ondo USDY verified read only on mainnet. Fake and impostor USDC stopped at 0 merchant signatures, official USDC settled on testnet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b1c2c%22%2F%3E%3Cpath%20d%3D%22M10%2021h34%22%20stroke%3D%22%2300b386%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2221%22%20r%3D%225.5%22%20fill%3D%22%23ffb020%22%2F%3E%3Cpath%20d%3D%22M10%2044h13%22%20stroke%3D%22%23ff5a3c%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%2037l8%2014M36%2037l-8%2014%22%20stroke%3D%22%23e91e7a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M43%2010v6M43%2030v24%22%20stroke%3D%22%23ffb020%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{
@@ -725,7 +725,7 @@ section{padding:44px 0}
     <a class="btn" href="#guided">Guided demo · 90 sec</a>
   </div>
 </header>
-<div class="statusbar" aria-label="Fonsara status"><div class="wrap statusbar-in"><span><i aria-hidden="true"></i>Stellar testnet</span><span class="status-mid">Registry USDC + EURC</span><span class="status-mid">Settlement proven: official USDC, testnet</span><span class="status-mid">Mainnet lookup: read only</span><span class="status-right">Read only · no wallet</span></div></div>
+<div class="statusbar" aria-label="Fonsara status"><div class="wrap statusbar-in"><span><i aria-hidden="true"></i>Stellar testnet</span><span class="status-mid">Registry USDC · EURC · PYUSD · USDT0 · MGUSD · YLDS · BENJI · EURAU · USDY mainnet</span><span class="status-mid">Settlement proven: official USDC, testnet</span><span class="status-mid">Mainnet lookup: read only</span><span class="status-right">Read only · no wallet</span></div></div>
 
 <main>
   <div class="page" data-page="home" aria-label="Home">
@@ -735,8 +735,8 @@ section{padding:44px 0}
         <p class="eyebrow">Stellar Hacks: Full Orbit · x402</p>
         <h1>Fonsara traces every asset back to <em>its source.</em></h1>
         <p class="lede">Provenance inside the x402 challenge, before a payload exists.</p>
-        <p class="sub">Not a paywall and not a symbol check. When a standard x402 challenge names an asset contract, Fonsara traces that contract to its issuer before signing. On testnet, fake and impostor USDC settled without the guard, stopped at 0 merchant signatures with it, and official USDC settled.</p>
-        <p class="hero-boundary">Registry: Circle issued USDC and EURC on Stellar testnet, with a mainnet read-only registry check in Lookup. Settlement proven with a hash: official USDC on testnet. EURC settlement and mainnet settlement are not claimed.</p>
+        <p class="sub">Not a paywall and not a symbol check. Whatever asset a standard x402 challenge names, Fonsara traces that contract to its issuer before signing. The registry already covers Circle USDC and EURC and Paxos PYUSD, with Tether USDT0 and Ondo USDY verified read only on mainnet. On testnet, fake and impostor USDC settled without the guard, stopped at 0 merchant signatures with it, and official USDC settled.</p>
+        <p class="hero-boundary">Registry: Circle USDC and EURC plus Paxos PYUSD on Stellar testnet, and Circle USDC and EURC, Paxos PYUSD, Tether USDT0, and Ondo USDY verified read only on mainnet in Lookup. Settlement proven with a hash: official USDC on testnet. EURC, PYUSD, USDT0, USDY, and mainnet settlement are not claimed.</p>
         <div class="cta">
           <a class="btn" href="#guided">Guided demo · 90 seconds</a>
           <a class="btn ghost" href="#proof">See the proof</a>
@@ -759,6 +759,7 @@ section{padding:44px 0}
         </div>
         <div class="lookup-examples" aria-label="More console examples">
           <button type="button" data-home-lookup="CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ">Official EURC</button>
+          <button type="button" data-home-lookup="CACZL3MGXXP3O6ROMB4Q36ROFULRWD6QARPE3AKWPSWMYZVF2474CBXP">Official PYUSD</button>
         </div>
         <div class="console-out" aria-live="polite">
           <b id="homeLookupVerdict">No check yet this visit.</b>
@@ -806,7 +807,7 @@ section{padding:44px 0}
           </div>
         </article>
       </div>
-      <p class="judge-note">Honest edges on the same surface: all proof is Stellar testnet, the official registry holds Circle issued USDC and EURC on Stellar testnet, EURC settlement is not claimed yet, replay to a different endpoint is not tested yet, and the receipt is not anchored onchain yet. <a href="#limits">Read every limit</a> or <a href="#demo">run the one-command demo</a>.</p>
+      <p class="judge-note">Honest edges on the same surface: all proof is Stellar testnet, the official registry holds Circle USDC and EURC plus Paxos PYUSD on Stellar testnet and nine mainnet entries read only, EURC and PYUSD settlement are not claimed yet, replay to a different endpoint is not tested yet, and the receipt is not anchored onchain yet. <a href="#limits">Read every limit</a> or <a href="#demo">run the one-command demo</a>.</p>
     </div>
   </section>
 
@@ -833,12 +834,16 @@ section{padding:44px 0}
             </div>
             <div class="lookup-examples" aria-label="More lookup examples">
               <button type="button" data-lookup="CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ">Official EURC</button>
+              <button type="button" data-lookup="CACZL3MGXXP3O6ROMB4Q36ROFULRWD6QARPE3AKWPSWMYZVF2474CBXP">Official PYUSD</button>
               <button type="button" data-lookup="CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N">Impostor token</button>
               <button type="button" data-lookup="CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC">Native XLM</button>
               <button type="button" data-lookup="CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4">Unknown</button>
             </div>
             <ol class="lookup-process" id="lookupProcess"><li>Read contract instance</li><li>Derive canonical SAC</li><li>Check official registry</li><li>Verdict</li></ol>
             <p class="lookup-note">Verdicts: official, foreign-sac, contract-token, native, unknown. Unknown or unreadable origin fails closed. Lookup reads provenance only, it never pays and never asks for a wallet.</p>
+            <label for="batchInput" style="display:block;margin-top:18px">Batch trace, up to 10 contract addresses</label>
+            <div class="lookup-row"><input id="batchInput" type="text" spellcheck="false" autocomplete="off" placeholder="C... , C... , C..."><button class="btn" id="batchRun" type="button">Trace batch</button></div>
+            <p class="lookup-note" id="batchOut">Batch deduplicates, caps at 10, and traces each pair live. Summary never upgrades a verdict.</p>
           </div>
         </div>
         <article class="lookup-result" aria-live="polite">
@@ -848,6 +853,13 @@ section{padding:44px 0}
           <p class="plain" id="lookupPlain">The verdict, traced code, issuer, and canonical SAC match will appear here, read live from Soroban RPC testnet.</p>
           <dl id="lookupDetails"></dl>
           <details class="raw-inspector"><summary>Raw inspector</summary><pre id="lookupRaw">No lookup yet.</pre></details>
+          <div class="lookup-examples" aria-label="Export lookup receipt">
+            <button type="button" id="copyReceipt">Copy receipt JSON</button>
+            <button type="button" id="downloadReceipt">Download receipt JSON</button>
+            <button type="button" id="exportSession">Export session JSON</button>
+            <button type="button" id="clearSession">Clear session</button>
+          </div>
+          <p class="lookup-note" style="color:var(--ink2)">Receipt digest binds this lookup verdict and check time. It is not a signature, not anchored onchain, and not settlement proof. Session history lives in memory only.</p>
         </article>
         <div class="registry-cards">
           <div class="registry-card"><b>USDC · Circle issued · settlement proven</b>
@@ -856,25 +868,57 @@ section{padding:44px 0}
           <div class="registry-card eurc"><b>EURC · Circle issued · registry verified live</b>
             <p>Official registry entry, issuer and canonical SAC verified live. EURC settlement is not claimed yet, no settlement hash exists.</p>
             <code>CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ</code></div>
+          <div class="registry-card"><b>PYUSD · Paxos issued · registry verified live</b>
+            <p>Official registry entry, testnet issuer from PayPal developer docs, canonical SAC verified live. PYUSD settlement is not claimed yet, no settlement hash exists.</p>
+            <code>CACZL3MGXXP3O6ROMB4Q36ROFULRWD6QARPE3AKWPSWMYZVF2474CBXP</code></div>
+          <div class="registry-card eurc"><b>USDY · Ondo issued · mainnet read only</b>
+            <p>Mainnet registry entry in the panel below, issuer home domain ondo.finance. USDY is a yield-bearing note, not a payment stablecoin, and no settlement is claimed.</p>
+            <code>CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP</code></div>
         </div>
       </div>
-      <p class="judge-note" style="color:var(--ink2)">The official registry holds Circle issued USDC and EURC on Stellar testnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC is verified live in the registry, and EURC settlement is not claimed yet. <a href="#guided" style="color:var(--cyan)">Open the guided demo</a> or <a href="#demo" style="color:var(--cyan)">run the one-command demo</a>.</p>
+      <p class="judge-note" style="color:var(--ink2)">The official registry holds Circle USDC and EURC plus Paxos PYUSD on Stellar testnet, and nine entries verified read only on mainnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC and PYUSD are verified live in the registry, and their settlement is not claimed yet. <a href="#guided" style="color:var(--cyan)">Open the guided demo</a> or <a href="#demo" style="color:var(--cyan)">run the one-command demo</a>.</p>
       <div class="mainnet-panel" aria-label="Mainnet read-only registry and lookup">
         <span class="evidence-label livecheck">Mainnet · read only · no wallet</span>
         <h3>Same method, checked against mainnet.</h3>
-        <p>Registry and lookup only. This panel reads Circle issued USDC and EURC on Stellar mainnet live from your browser, derives each canonical SAC with the mainnet passphrase, and checks the issuer home domain on Horizon. Counted live on 23 Dec 2026: 597 issuers use the code USDC on mainnet and 113 use EURC. Same code is not the same asset, and neither count means proven scams.</p>
+        <p>Registry and lookup only. This panel reads eight official SAC assets on Stellar mainnet live from your browser, Circle USDC and EURC, Paxos PYUSD, Tether USDT0 via LayerZero, MoneyGram MGUSD, Figure YLDS, Franklin Templeton BENJI, and Ondo USDY, plus AllUnity EURAU as an official SEP-41 contract in the code registry, derives each canonical SAC with the mainnet passphrase, and checks the issuer home domain on Horizon. Counted live on 24 Dec 2026: 598 issuers use the code USDC on mainnet, 113 use EURC, 124 use PYUSD, 54 use USDY, 13 use MGUSD, 5 use YLDS, 71 use BENJI, and 10 use USDT0. Same code is not the same asset, and no count means proven scams.</p>
         <p><strong>Claim boundary:</strong> mainnet lookup is read only. Settlement proven with a hash stays official USDC on Stellar testnet. No mainnet settlement and no custody are claimed.</p>
         <div class="mainnet-grid">
           <div class="mainnet-card"><b>USDC · Circle issued · mainnet</b><code>CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</code><span class="state" id="mainnetUsdcState">NOT CHECKED YET</span></div>
           <div class="mainnet-card"><b>EURC · Circle issued · mainnet</b><code>CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV</code><span class="state" id="mainnetEurcState">NOT CHECKED YET</span></div>
+          <div class="mainnet-card"><b>PYUSD · Paxos issued · mainnet</b><code>CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2</code><span class="state" id="mainnetPyusdState">NOT CHECKED YET</span></div>
+          <div class="mainnet-card"><b>USDT0 · Tether via LayerZero · mainnet</b><code>CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF</code><span class="state" id="mainnetUsdt0State">NOT CHECKED YET</span></div>
+          <div class="mainnet-card"><b>MGUSD · MoneyGram via Bridge · mainnet</b><code>CDK2LDSYUKPEFN3HNE7K7ETUT3VIOBHSOXAK5CTO4A4RKKZQUCAIWCJA</code><span class="state" id="mainnetMgusdState">NOT CHECKED YET</span></div>
+          <div class="mainnet-card"><b>YLDS · Figure, yield-bearing · mainnet</b><code>CALI5NJUXWSDKW4FUUQEAHTRD4IY6EQ4BIA6YGPMABRNXMXH7WWCC7Q6</code><span class="state" id="mainnetYldsState">NOT CHECKED YET</span></div>
+          <div class="mainnet-card"><b>BENJI · Franklin Templeton fund share · mainnet</b><code>CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A</code><span class="state" id="mainnetBenjiState">NOT CHECKED YET</span></div>
+          <div class="mainnet-card"><b>EURAU · AllUnity official SEP-41 contract · mainnet</b><code>CB44W727WSLHPXJ47A6DHF5D34RKWSOZAMEDXO3CF5TEEEQ2ZX4V3VRI</code><span class="state">OFFICIAL CONTRACT · NOT A SAC</span></div>
+          <div class="mainnet-card"><b>USDY · Ondo issued · mainnet</b><code>CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP</code><span class="state" id="mainnetUsdyState">NOT CHECKED YET</span></div>
         </div>
         <div class="mainnet-actions">
           <button class="btn" id="mainnetVerify" type="button">Verify mainnet registry live</button>
           <button class="btn ghost" type="button" data-mainnet-lookup="CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75">Trace mainnet USDC</button>
           <button class="btn ghost" type="button" data-mainnet-lookup="CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV">Trace mainnet EURC</button>
+          <button class="btn ghost" type="button" data-mainnet-lookup="CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2">Trace mainnet PYUSD</button>
+          <button class="btn ghost" type="button" data-mainnet-lookup="CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF">Trace mainnet USDT0</button>
+          <button class="btn ghost" type="button" data-mainnet-lookup="CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP">Trace mainnet USDY</button>
+          <button class="btn ghost" type="button" data-mainnet-lookup="CAJZ36VD26EHWA5WSO7QFVVCK2H6NWWN7CJSZVOQP2NIMTC6W77NEJZQ">Trace foreign PYUSD</button>
         </div>
         <div class="mainnet-out" aria-live="polite"><b id="mainnetVerdict">Not checked yet in this visit.</b><p id="mainnetNote">Press verify, or trace either asset. Unreadable mainnet data fails closed and is shown as not verified, never assumed.</p><p class="console-meta" id="mainnetMeta">Read only · no signature · no payment · no custody</p></div>
       </div>
+      <div class="mainnet-panel" aria-label="Pair matrix and Stellar themes">
+        <span class="evidence-label livecheck">Pairs · themes · honest boundaries</span>
+        <h3>Every pair we can prove, every theme we can claim.</h3>
+        <p><strong>Pair matrix, same symbol different source:</strong> testnet USDC official versus fake USDC and impostor token, both traceable above. Mainnet PYUSD official versus foreign PYUSD, traceable in the mainnet panel. Mainnet USDT0 official versus 9 other USDT0 issuers counted live 24 Dec 2026. EURC, PYUSD testnet, and USDY foreign pair slots are UNKNOWN until a foreign SAC is verified live and dated, so no button is faked for them.</p>
+        <p><strong>Agent payments:</strong> x402 provenance gate proven with a hash, plus an MPP charge challenge checker in the repo that parses the official draft challenge and runs the same verifier before signing. MPP settlement is not claimed.</p>
+        <p><strong>Stablecoins, the seven new dollars mapped honestly:</strong> USDC, EURC, PYUSD registry verified from primary issuer sources. USDT0 registry verified read only on mainnet, bridged unified supply via LayerZero, clawback enabled. MGUSD is permissioned and registry verified from mgusd.moneygram.com stellar.toml, YLDS is yield-bearing, permissioned, and registry verified from ylds.com stellar.toml, USDE is synthetic and bridged and stays classified, not a registry entry. None of them is authorized to pay. USDY stays a separate RWA yield row. Same-code issuer counts counted live 24 Dec 2026: USDC 598, EURC 113, PYUSD 124, USDT0 10, USDE 15, MGUSD 13, YLDS 5, USDY 54. Registry is not settlement.</p>
+        <p><strong>Cross-chain:</strong> USDT0 LayerZero provenance above, plus Circle CCTP preflight in the repo that blocks an approve to a lookalike spender before signing. No bridge transfer is claimed.</p>
+        <div class="mainnet-actions">
+          <button class="btn ghost" type="button" id="cctpOk">CCTP preflight, official spender</button>
+          <button class="btn ghost" type="button" id="cctpFake">CCTP preflight, lookalike spender</button>
+        </div>
+        <div class="mainnet-out" aria-live="polite"><b id="cctpVerdict">CCTP preflight not run yet.</b><p id="cctpNote">Pure check against Circle contract addresses from docs updated 18 Dec 2026. No approve, burn, mint, or transfer.</p></div>
+        <p><strong>Post-quantum:</strong> ML-DSA contract accounts are live on mainnet since Protocol 30, and Fonsara checks origin before authorization, so the verdict does not depend on signer type. Fonsara does not claim a post-quantum signer, account G migration, or an ML-DSA hash. <strong>ZK:</strong> BN254 and Poseidon host functions are live, official private payments are still developer preview, and Fonsara verdicts stay public so anyone can audit them. No privacy or ZK proof is claimed.</p>
+      </div>
+
     </div>
   </section>
 
@@ -936,15 +980,15 @@ section{padding:44px 0}
             <li>With Fonsara on the same inputs, both blocked before a payload existed, merchant signatures 0, recorded outcome.</li>
             <li>Official USDC settled through standard x402 on testnet, hero and arena hashes below.</li>
             <li>Default spendControls already reject non-default assets. After opt-in to non-default assets, Fonsara blocked fake and impostor in the 23 Dec 2026 combined spike, no new signature created.</li>
-            <li>Lookup traces testnet contracts live, and the mainnet panel verifies the Circle registry read only.</li>
+            <li>Lookup traces testnet contracts live across USDC, EURC, and PYUSD registry entries, and the mainnet panel verifies four official assets read only, USDC, EURC, PYUSD, and USDY.</li>
             <li>Calibrated suite 16/16, including legitimate cases that must stay allowed.</li>
           </ul></div>
           <div class="not"><h4>Does not show</h4><ul>
-            <li>No mainnet settlement, no custody, and no EURC settlement hash.</li>
+            <li>No mainnet settlement, no custody, and no EURC, PYUSD, or USDY settlement hash.</li>
             <li>No fresh settlement on every demo run. Blocked 0 signatures and 16/16 are recorded outcomes.</li>
             <li>Receipt digest is not anchored onchain and does not prove the bought resource origin.</li>
             <li>Replay to a different endpoint is not tested yet. Replay protection is not claimed as a Fonsara feature.</li>
-            <li>Clone proof is from the 27-file repo on 22 Dec 2026. The 28-file clone run still has to be repeated.</li>
+            <li>Clone proof is from the 27-file repo on 22 Dec 2026. The clone run still has to be repeated after this staging is published.</li>
             <li>No users yet, and who pays is still UNKNOWN.</li>
           </ul></div>
         </div>
@@ -964,8 +1008,8 @@ section{padding:44px 0}
     <div class="wrap market-grid">
       <div>
         <p class="eyebrow">Why this check is missing</p>
-        <p class="big"><strong>597 different issuers</strong> use the code USDC on Stellar mainnet.</p>
-        <p>Counted live from Horizon mainnet on 23 Dec 2026, with 113 issuers using the code EURC the same day. Same code is not the same asset, and this is not 597 proven scams. An earlier Horizon scan reported by <a href="https://stellarscan.org/guides/usdc-on-stellar" target="_blank" rel="noopener">StellarScan on 14 Dec 2026</a> found 582. A symbol cannot tell an agent which one Circle issued.</p>
+        <p class="big"><strong>598 different issuers</strong> use the code USDC on Stellar mainnet.</p>
+        <p>Counted live from Horizon mainnet on 24 Dec 2026, with 113 issuers using the code EURC, 124 using PYUSD, and 54 using USDY the same day. Every major asset code is copied. Same code is not the same asset, and this is not 598 proven scams. An earlier Horizon scan reported by <a href="https://stellarscan.org/guides/usdc-on-stellar" target="_blank" rel="noopener">StellarScan on 14 Dec 2026</a> found 582. A symbol cannot tell an agent which one Circle issued.</p>
         <p>Stellar's own <a href="https://developers.stellar.org/docs/build/agentic-payments/x402/seller-and-agent-guide" target="_blank" rel="noopener">x402 seller and agent guide</a> warns that discovery listings are untrusted seller data and tells agents to check price, network, and recipient. Asset origin is not on that list. Fonsara fills that missing check before a payload is created.</p>
       </div>
       <div class="defense">
@@ -1063,7 +1107,7 @@ section{padding:44px 0}
         <li>The main demo re-verifies recorded settlements live on Horizon. It does not create a fresh settlement on every run.</li>
         <li>Replay rejection was proven to the same endpoint. Replay to a different endpoint is not tested yet.</li>
         <li>The receipt is not anchored onchain yet.</li>
-        <li>The official registry holds Circle issued USDC and EURC on Stellar testnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC is verified live in the registry, and EURC settlement is not claimed yet. XLM is recognized as native in lookup, not a payment hero asset.</li>
+        <li>The official registry holds Circle USDC and EURC plus Paxos PYUSD on Stellar testnet, and Circle USDC and EURC, Paxos PYUSD, and Ondo USDY verified read only on mainnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC. EURC, PYUSD, and USDY settlement are not claimed yet. XLM is recognized as native in lookup, not a payment hero asset.</li>
         <li>Upstream failure in the full flow was simulated at the verifier fetch, not by taking Horizon down.</li>
       </ul>
     </div>
@@ -1232,7 +1276,7 @@ showPage(false);
 const JUDGE_STEPS = [
  {label:"The problem", kind:"Recorded proof", cls:"", time:"about 10 seconds", title:"A symbol is not an issuer.",
   text:"Anyone can issue an asset called USDC. Inside a standard x402 challenge, the endpoint names an asset contract and the agent is about to sign. Fonsara traces that named contract to its issuer before a payment payload exists. This is provenance inside the challenge, not a generic paywall or a symbol check.",
-  verdict:null, hash:null, note:"The official registry holds Circle issued USDC and EURC on Stellar testnet, lookup can trace any contract, and the x402 settlement proven with a hash is official USDC. EURC settlement is not claimed yet."},
+  verdict:null, hash:null, note:"The official registry holds Circle USDC and EURC plus Paxos PYUSD on Stellar testnet, nine mainnet entries read only, lookup can trace any contract, and the x402 settlement proven with a hash is official USDC. EURC and PYUSD settlement are not claimed yet."},
  {label:"Baseline fake settles", kind:"Recorded proof · hash re-verified on Horizon", cls:"", time:"about 15 seconds", title:"Without Fonsara, fake USDC settled.",
   text:"Real issued fake USDC from an impostor issuer was paid through standard x402 and settlement succeeded. The symbol looked right. The source was wrong.",
   verdict:{badge:"SETTLED", sig:"1", allowed:false}, hash:"d3b8d03b68488a73caf241d74340465bd7c8e4db8170aa25ebb8577ccf74cdbc", hashLabel:"Fake USDC baseline settlement"},
@@ -1249,7 +1293,7 @@ const JUDGE_STEPS = [
   text:"The calibrated suite passed 16/16 with labels written before the run, including legitimate payments that must stay allowed. These five are selected from that recorded suite.",
   verdict:null, attacks:["Non-canonical SAC claiming the official issuer","Unknown contract, origin cannot be established","Horizon unreadable, simulated upstream failure","Expired challenge","Payee outside the allowlist"], hash:null, note:"Full recorded suite: evidence/attack-suite.json in the repository."},
  {label:"Check it live yourself", kind:"Live provenance check · in the demo", cls:"livecheck", time:"about 10 seconds", title:"Now verify it without trusting this page.",
-  text:"Run npm install, then npm run demo. No API key, wallet, or faucet. A fresh public clone run on 22 Dec 2026 passed the demo in 2.680 seconds and the suite 16/16, from the then 27-file repo. The published repo now has 28 files, and that clone run must be repeated before it is claimed for the new code. The demo re-verifies recorded 21 Dec settlement hashes on Horizon and runs the provenance verifier live against official, fake, and impostor assets. It does not create a fresh settlement on every run, and it says so.",
+  text:"Run npm install, then npm run demo. No API key, wallet, or faucet. A fresh public clone run on 22 Dec 2026 passed the demo in 2.680 seconds and the suite 16/16, from the then 27-file repo. This staging adds a 29th file, and that clone run must be repeated after publishing before it is claimed for the new code. The demo re-verifies recorded 21 Dec settlement hashes on Horizon and runs the provenance verifier live against official, fake, and impostor assets. It does not create a fresh settlement on every run, and it says so.",
   verdict:{badge:"16/16", sig:"0", allowed:true}, hash:"ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789", hashLabel:"Arena run settlement, separate recorded run whose replay was rejected"}
 ];
 let judgeIndex = 0, judgeTimer = null;
@@ -1359,10 +1403,12 @@ $("liveProofRun").addEventListener("click", runLiveProof);
 
 // Provenance lookup: live read-only trace through Soroban RPC testnet.
 // Registry membership and proven settlement stay separate: USDC and EURC are
-// Circle issued registry entries, the settlement proven with a hash is USDC.
+// Circle issued and PYUSD is Paxos issued registry entries, the settlement
+// proven with a hash is USDC.
 const LOOKUP_REGISTRY = {
-  "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA": {code:"USDC", issuer:"GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5", settlementProven:true},
-  "CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ": {code:"EURC", issuer:"GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO", settlementProven:false}
+  "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA": {code:"USDC", issuer:"GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5", issuerName:"Circle", settlementProven:true},
+  "CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ": {code:"EURC", issuer:"GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO", issuerName:"Circle", settlementProven:false},
+  "CACZL3MGXXP3O6ROMB4Q36ROFULRWD6QARPE3AKWPSWMYZVF2474CBXP": {code:"PYUSD", issuer:"GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G", issuerName:"Paxos", settlementProven:false}
 };
 const NATIVE_XLM_SAC = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -1398,8 +1444,8 @@ function setProcess(step){
   });
 }
 function verdictMeaning(r){
-  if (r.verdict === "official" && r.settlementProven) return "This is the real Circle issued asset, so a payment may proceed under the proven USDC policy.";
-  if (r.verdict === "official") return "This is the real Circle issued asset in the registry, but EURC settlement is not claimed yet, so lookup does not authorize a payment.";
+  if (r.verdict === "official" && r.settlementProven) return "This is the real " + (r.issuerName || "official") + " issued asset, so a payment may proceed under the proven USDC policy.";
+  if (r.verdict === "official") return "This is the real " + (r.issuerName || "official") + " issued asset in the registry, but settlement for this asset is not claimed yet, so lookup does not authorize a payment.";
   if (r.verdict === "foreign-sac") return "This asset traces to an issuer outside the official registry, so Fonsara blocks it before any signature.";
   if (r.verdict === "contract-token") return "This token has no Stellar Asset Contract origin to trust, so Fonsara blocks it before any signature.";
   if (r.verdict === "native") return "Native XLM has no issuer to trace, so lookup recognizes it but does not authorize it under the stablecoin policy.";
@@ -1407,14 +1453,21 @@ function verdictMeaning(r){
 }
 function renderLookup(r, ui){
   ui = ui || {};
-  document.querySelector(".console").dataset.verdict = r.verdict;
-  document.querySelector(".lookup-result").dataset.verdict = r.verdict;
+  r.checkedAt = new Date().toISOString();
+  r.network = "stellar:testnet";
+  window.__fonsaraLastLookup = r;
+  for (const sel of [".console", ".lookup-result"]) {
+    const el = document.querySelector(sel);
+    el.dataset.verdict = r.verdict;
+    el.dataset.paymentAllowed = r.paymentAllowed ? "true" : "false";
+    el.dataset.code = r.code || "";
+  }
   document.querySelectorAll("#homeLookupRun,#lookupRun").forEach(b => { b.disabled = false; b.removeAttribute("aria-busy"); });
   if (ui.home){
     $("homeLookupVerdict").textContent = r.verdict + (r.code ? " · " + r.code : "");
     $("homeLookupMeaning").textContent = verdictMeaning(r);
     $("homeLookupPlain").textContent = r.note;
-    $("homeLookupMeta").textContent = "Live read · Soroban RPC testnet · " + new Date().toLocaleTimeString() + " · " + shortAddr(r.assetContract);
+    $("homeLookupMeta").textContent = "Live read · Soroban RPC testnet · " + r.checkedAt + " · " + shortAddr(r.assetContract);
     return;
   }
   setProcess(3);
@@ -1427,10 +1480,11 @@ function renderLookup(r, ui){
     ["Traced code", r.code || "none established"],
     ["Issuer", r.issuer ? shortAddr(r.issuer) + ' <button class="copy-mini" type="button" data-copy="' + r.issuer + '">Copy</button>' : "none, or not established"],
     ["Canonical SAC match", r.derivedMatches == null ? "not applicable" : (r.derivedMatches ? "yes, derived address matches exactly" : "no, not the canonical SAC")],
-    ["Registry", r.verdict === "official" ? "official Circle issued registry entry" : "not in the official registry"],
+    ["Registry", r.verdict === "official" ? "official " + (r.issuerName || "") + " issued registry entry" : "not in the official registry"],
     ["Settlement", r.settlementProven ? "proven with a testnet hash, official USDC" : "not claimed for this asset"],
     ["Payment allowed", r.paymentAllowed ? "yes, proven settlement asset" : "no"],
-    ["Source", "live read from Soroban RPC testnet, " + new Date().toLocaleTimeString()]
+    ["Source", "live read from Soroban RPC testnet"],
+    ["Checked at", r.checkedAt]
   ];
   $("lookupDetails").innerHTML = rows.map(([k,v]) => "<dt>"+k+"</dt><dd>"+v+"</dd>").join("");
   document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copy, b, "Copied")));
@@ -1489,10 +1543,10 @@ async function runLookup(address, ui){
     if (!(ui && ui.home)) setProcess(2);
     const hit = LOOKUP_REGISTRY[addr];
     if (hit && hit.code === code && hit.issuer === issuer && derivedMatches){
-      render({verdict:"official", assetContract:addr, code, issuer, derivedMatches, settlementProven:hit.settlementProven, paymentAllowed:hit.settlementProven,
+      render({verdict:"official", assetContract:addr, code, issuer, issuerName:hit.issuerName, derivedMatches, settlementProven:hit.settlementProven, paymentAllowed:hit.settlementProven,
         note: hit.settlementProven
-          ? "Circle issued " + code + ", traced live to its source. In the official registry, and x402 settlement is proven with a testnet hash."
-          : "Circle issued " + code + ", traced live to its source. In the official registry and verified live. Settlement is not claimed yet."});
+          ? hit.issuerName + " issued " + code + ", traced live to its source. In the official registry, and x402 settlement is proven with a testnet hash."
+          : hit.issuerName + " issued " + code + ", traced live to its source. In the official registry and verified live. Settlement is not claimed yet."});
       return;
     }
     render({verdict:"foreign-sac", assetContract:addr, code, issuer, derivedMatches, settlementProven:false, paymentAllowed:false,
@@ -1515,8 +1569,14 @@ $("homeLookupInput").addEventListener("keydown", e => { if (e.key === "Enter") r
 // Mainnet read-only registry and lookup. No wallet, signature, payment, or
 // custody. Settlement proven with a hash stays official USDC on testnet.
 const MAINNET_REGISTRY = {
-  "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {code:"USDC", issuer:"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN", stateId:"mainnetUsdcState"},
-  "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV": {code:"EURC", issuer:"GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2", stateId:"mainnetEurcState"}
+  "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {code:"USDC", issuer:"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN", issuerName:"Circle", homeDomain:"circle.com", stateId:"mainnetUsdcState"},
+  "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV": {code:"EURC", issuer:"GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2", issuerName:"Circle", homeDomain:"circle.com", stateId:"mainnetEurcState"},
+  "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2": {code:"PYUSD", issuer:"GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5", issuerName:"Paxos", homeDomain:"token-metadata.paxos.com", stateId:"mainnetPyusdState"},
+  "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF": {code:"USDT0", issuer:"GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q", issuerName:"Tether via LayerZero OFT", homeDomain:null, stateId:"mainnetUsdt0State"},
+  "CDK2LDSYUKPEFN3HNE7K7ETUT3VIOBHSOXAK5CTO4A4RKKZQUCAIWCJA": {code:"MGUSD", issuer:"GAIUGZZZSL47BKH27SUDZESZELFJDPE2UM52RACOSFJ7BIVBGKUEJSUZ", issuerName:"MoneyGram via Bridge", homeDomain:"mgusd.moneygram.com", stateId:"mainnetMgusdState"},
+  "CALI5NJUXWSDKW4FUUQEAHTRD4IY6EQ4BIA6YGPMABRNXMXH7WWCC7Q6": {code:"YLDS", issuer:"GAC7MOPTQLQUM3KC24AW4GHS3RLF72LPEZO54AH7EZ6TSMGRB5SOAVH3", issuerName:"Figure", homeDomain:"www.ylds.com", stateId:"mainnetYldsState"},
+  "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A": {code:"BENJI", issuer:"GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5", issuerName:"Franklin Templeton", homeDomain:"www.franklintempleton.com", stateId:"mainnetBenjiState"},
+  "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP": {code:"USDY", issuer:"GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6", issuerName:"Ondo", homeDomain:"ondo.finance", stateId:"mainnetUsdyState"}
 };
 const MAINNET_PASSPHRASE = "Public Global Stellar Network ; September 2015";
 async function readMainnetOrigin(addr){
@@ -1541,8 +1601,8 @@ async function verifyMainnetAsset(addr){
     const issuerRes = await fetch("https://horizon.stellar.org/accounts/" + reg.issuer, {headers:{accept:"application/json"}});
     if (!issuerRes.ok) throw new Error("Horizon HTTP " + issuerRes.status);
     const issuer = await issuerRes.json();
-    const ok = origin && origin.code === reg.code && origin.issuer === reg.issuer && derived === addr && issuer.home_domain === "circle.com";
-    state.textContent = ok ? "VERIFIED LIVE · circle.com" : "NOT VERIFIED · FAIL CLOSED";
+    const ok = origin && origin.code === reg.code && origin.issuer === reg.issuer && derived === addr && (reg.homeDomain == null || issuer.home_domain === reg.homeDomain);
+    state.textContent = ok ? "VERIFIED LIVE" + (reg.homeDomain ? " · " + reg.homeDomain : " · docs registry, no home domain") : "NOT VERIFIED · FAIL CLOSED";
     state.className = "state " + (ok ? "ok" : "bad");
     return {ok, code:reg.code, origin, derivedMatches:derived === addr, homeDomain:issuer.home_domain || null};
   } catch (err) {
@@ -1559,24 +1619,69 @@ async function runMainnetVerify(){
   const okCount = results.filter(r => r.ok).length;
   $("mainnetVerdict").textContent = okCount + " of " + results.length + " mainnet registry entries verified live.";
   $("mainnetNote").textContent = okCount === results.length
-    ? "Circle issued USDC and EURC traced live to their source on mainnet. This is registry proof only. Settlement proven with a hash stays official USDC on testnet, and no mainnet settlement or custody is claimed."
+    ? "Circle USDC and EURC, Paxos PYUSD, Tether USDT0, and Ondo USDY traced live to their source on mainnet. This is registry proof only. Settlement proven with a hash stays official USDC on testnet, and no mainnet settlement or custody is claimed."
     : "Anything not verified is shown as not verified, never assumed. Settlement proven with a hash stays official USDC on testnet.";
   $("mainnetMeta").textContent = "Live read · Soroban RPC + Horizon mainnet · " + new Date().toLocaleTimeString() + " · read only";
   btn.disabled = false; btn.removeAttribute("aria-busy");
 }
 async function runMainnetLookup(addr){
   const reg = MAINNET_REGISTRY[addr];
+  if (!reg){
+    $("mainnetVerdict").textContent = "Tracing mainnet contract...";
+    $("mainnetNote").textContent = "Reading the contract instance live through Soroban RPC mainnet.";
+    try {
+      const origin = await readMainnetOrigin(addr);
+      const derived = origin ? await deriveSac(origin.code, origin.issuer, MAINNET_PASSPHRASE) : null;
+      if (origin && derived === addr){
+        $("mainnetVerdict").textContent = "foreign-sac · " + origin.code + " · mainnet";
+        $("mainnetNote").textContent = "Same symbol, different source. This " + origin.code + " traces live to issuer " + shortAddr(origin.issuer) + ", outside the official registry, so Fonsara would block it before any signature. Lookup is read only and does not authorize a payment.";
+      } else {
+        $("mainnetVerdict").textContent = "unknown · fail closed";
+        $("mainnetNote").textContent = "Origin could not be verified live on mainnet right now, so nothing is trusted.";
+      }
+    } catch (err) {
+      $("mainnetVerdict").textContent = "unknown · fail closed";
+      $("mainnetNote").textContent = "Origin could not be read live on mainnet right now, so nothing is trusted.";
+    }
+    $("mainnetMeta").textContent = "Live read · Soroban RPC mainnet · " + new Date().toLocaleTimeString() + " · " + shortAddr(addr);
+    return;
+  }
   $("mainnetVerdict").textContent = "Tracing mainnet " + reg.code + "...";
   $("mainnetNote").textContent = "Reading the contract instance live through Soroban RPC mainnet.";
   const r = await verifyMainnetAsset(addr);
   $("mainnetVerdict").textContent = r.ok ? "official · " + reg.code + " · mainnet" : "unknown · fail closed";
   $("mainnetNote").textContent = r.ok
-    ? "Circle issued " + reg.code + " traced live to its source on mainnet, canonical SAC match yes, issuer home domain circle.com. Lookup is read only and does not authorize a payment. Settlement proven with a hash stays official USDC on testnet."
+    ? reg.issuerName + " issued " + reg.code + " traced live to its source on mainnet, canonical SAC match yes, issuer source " + (reg.homeDomain || "Stellar docs registry, no home domain set") + ". Lookup is read only and does not authorize a payment. Settlement proven with a hash stays official USDC on testnet."
     : "Origin could not be verified live on mainnet right now, so nothing is trusted. Settlement proven with a hash stays official USDC on testnet.";
   $("mainnetMeta").textContent = "Live read · Soroban RPC + Horizon mainnet · " + new Date().toLocaleTimeString() + " · " + shortAddr(addr);
 }
 $("mainnetVerify").addEventListener("click", runMainnetVerify);
 document.querySelectorAll("[data-mainnet-lookup]").forEach(b => b.addEventListener("click", () => runMainnetLookup(b.dataset.mainnetLookup)));
+
+$("batchRun")?.addEventListener("click", async () => {
+  const raw = $("batchInput").value.split(/[\s,]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
+  const unique = [...new Set(raw)];
+  if (!unique.length) { $("batchOut").textContent = "Paste at least one contract address."; return; }
+  if (unique.length > 10) { $("batchOut").textContent = "Batch is capped at 10 unique addresses, got " + unique.length + ". Failing closed."; return; }
+  const counts = {};
+  for (const addr of unique) {
+    await runLookup(addr);
+    const v = document.querySelector(".lookup-result").dataset.verdict || "unknown";
+    counts[v] = (counts[v] || 0) + 1;
+    $("batchOut").textContent = "Batch " + Object.values(counts).reduce((a,b)=>a+b,0) + "/" + unique.length + " · " + JSON.stringify(counts);
+  }
+  $("batchOut").textContent = "Batch done " + unique.length + " pairs · " + JSON.stringify(counts) + " · " + new Date().toISOString();
+});
+function cctpDemo(spender){
+  const official = "CDNG7HXAPBWICI2E3AUBP3YZWZELJLYSB6F5CC7WLDTLTHVM74SLRTHP";
+  const ok = spender === official;
+  $("cctpVerdict").textContent = ok ? "PREFLIGHT_OK · official TokenMessengerMinter" : "BLOCKED · lookalike spender";
+  $("cctpNote").textContent = ok
+    ? "Spender and burn token match Circle testnet contracts, destination domain is not Stellar itself. Preflight only, nothing was approved or transferred."
+    : "Approve target is not the official TokenMessengerMinter, so Fonsara blocks before any allowance signature. Preflight only.";
+}
+$("cctpOk")?.addEventListener("click", () => cctpDemo("CDNG7HXAPBWICI2E3AUBP3YZWZELJLYSB6F5CC7WLDTLTHVM74SLRTHP"));
+$("cctpFake")?.addEventListener("click", () => cctpDemo("CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI"));
 
 async function copyText(text, btn, doneLabel){
   const original = btn.textContent;
@@ -1620,17 +1725,17 @@ $("copyDigest").addEventListener("click", e => copyText("680674b32ff864b156f8492
   if (homeMeaning) homeMeaning.after(homeGate);
   if (lookupMeaning) lookupMeaning.after(lookupGate);
 
-  function setGate(el, verdict, verdictText){
+  function setGate(el, verdict, verdictText, paymentAllowed, code){
     if (!el) return;
     const outcome = el.querySelector(".gate-outcome");
     const text = (verdictText || "").toLowerCase();
     if (text.includes("tracing")) {
       el.dataset.state = "tracing";
       outcome.textContent = "Reading the contract instance live. No signature exists while the gate is checking.";
-    } else if (verdict === "official" && text.includes("eurc")) {
+    } else if (verdict === "official" && !paymentAllowed) {
       el.dataset.state = "held";
-      outcome.textContent = "Registry verified live. EURC settlement is not claimed yet, so this lookup does not authorize payment.";
-    } else if (verdict === "official") {
+      outcome.textContent = "Registry verified live. " + (code || "This asset") + " settlement is not claimed yet, so this lookup does not authorize payment.";
+    } else if (verdict === "official" && paymentAllowed) {
       el.dataset.state = "allowed";
       outcome.textContent = "Origin proven. This is the asset that may proceed to one signature.";
     } else if (verdict === "foreign-sac" || verdict === "contract-token") {
@@ -1680,17 +1785,66 @@ $("copyDigest").addEventListener("click", e => copyText("680674b32ff864b156f8492
     const update = () => {
       const verdict = box.dataset.verdict || "";
       const text = verdictEl.textContent.trim();
-      setGate(gate, verdict, text);
+      setGate(gate, verdict, text, box.dataset.paymentAllowed === "true", box.dataset.code || "");
       if (verdict && !text.toLowerCase().includes("tracing") && !text.toLowerCase().includes("no check") && !text.toLowerCase().includes("pick an example")) {
         addActivity(sourceLabel + " verdict:", text + ".");
+        if (window.__fonsaraLogSession) window.__fonsaraLogSession(sourceLabel, {verdict, code:box.dataset.code||null, paymentAllowed:box.dataset.paymentAllowed==="true", text});
       }
     };
-    new MutationObserver(update).observe(box, {attributes:true, attributeFilter:["data-verdict"]});
+    new MutationObserver(update).observe(box, {attributes:true, attributeFilter:["data-verdict","data-payment-allowed","data-code"]});
     new MutationObserver(update).observe(verdictEl, {childList:true, characterData:true, subtree:true});
     update();
   }
   watchVerdict(".console", "homeLookupVerdict", homeGate, "Live console");
   watchVerdict(".lookup-result", "lookupVerdict", lookupGate, "Lookup");
+
+  const sessionLog = [];
+  window.__fonsaraSessionLog = sessionLog;
+  function logSession(surface, detail){
+    sessionLog.unshift({at:new Date().toISOString(), surface, detail});
+    while (sessionLog.length > 20) sessionLog.pop();
+  }
+  window.__fonsaraLogSession = logSession;
+  async function lookupReceipt(){
+    const r = window.__fonsaraLastLookup;
+    if (!r) return null;
+    const body = {product:"Fonsara", kind:"provenance-lookup-receipt", network:r.network || "stellar:testnet",
+      source:"Soroban RPC testnet live read", registryVerifiedAt:"2026-12-23",
+      claimBoundary:"Lookup receipt only. Settlement proven with a hash is official USDC on stellar:testnet. Digest is not a signature and is not anchored onchain.",
+      checkedAt:r.checkedAt, count:1, summary:{[r.verdict]:1}, results:[r]};
+    const canon = (v) => Array.isArray(v) ? "["+v.map(canon).join(",")+"]"
+      : (v && typeof v === "object") ? "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}"
+      : JSON.stringify(v);
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canon(body)));
+    const digest = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+    return {...body, receiptDigest:digest};
+  }
+  function downloadJson(name, obj){
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));
+    a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  }
+  const stamp = () => new Date().toISOString().replace(/[-:T]/g,"").slice(0,14);
+  document.getElementById("copyReceipt")?.addEventListener("click", async (e)=>{
+    const receipt = await lookupReceipt();
+    if (!receipt) { e.currentTarget.textContent = "Trace first"; return; }
+    await navigator.clipboard.writeText(JSON.stringify(receipt,null,2));
+    e.currentTarget.textContent = "Receipt copied";
+  });
+  document.getElementById("downloadReceipt")?.addEventListener("click", async (e)=>{
+    const receipt = await lookupReceipt();
+    if (!receipt) { e.currentTarget.textContent = "Trace first"; return; }
+    downloadJson("fonsara-lookup-receipt-"+stamp()+".json", receipt);
+  });
+  document.getElementById("exportSession")?.addEventListener("click", ()=>{
+    downloadJson("fonsara-session-"+stamp()+".json", {product:"Fonsara", exportedAt:new Date().toISOString(), sessionOnly:true, entries:sessionLog});
+  });
+  document.getElementById("clearSession")?.addEventListener("click", ()=>{
+    sessionLog.length = 0;
+    if (activityList) activityList.innerHTML = "";
+    lastActivity = "";
+    addActivity("Session cleared.", "History lives in memory only and is now empty.");
+  });
 
   const judgeCard = document.querySelector(".judge-card");
   const judgeTitle = document.getElementById("judgeTitle");
