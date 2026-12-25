@@ -51,7 +51,7 @@ for (const [label, hash] of [
   ["arena run, official USDC settlement used for the replay case", arenaOfficialHash],
 ]) {
   const check = await horizonTx(hash);
-  if (check.error) horizonOk = false;
+  if (check.successful !== true) horizonOk = false;
   console.log(`${label}: successful=${check.successful}${check.ledger ? ` ledger=${check.ledger}` : ""}${check.error ? ` (${check.error})` : ""}`);
   console.log(`  https://stellar.expert/explorer/testnet/tx/${hash}`);
 }

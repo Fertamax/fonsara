@@ -1826,14 +1826,15 @@ $("copyDigest").addEventListener("click", e => copyText("680674b32ff864b156f8492
   }
   const stamp = () => new Date().toISOString().replace(/[-:T]/g,"").slice(0,14);
   document.getElementById("copyReceipt")?.addEventListener("click", async (e)=>{
+    const button = e.currentTarget;
     const receipt = await lookupReceipt();
-    if (!receipt) { e.currentTarget.textContent = "Trace first"; return; }
-    await navigator.clipboard.writeText(JSON.stringify(receipt,null,2));
-    e.currentTarget.textContent = "Receipt copied";
+    if (!receipt) { button.textContent = "Trace first"; return; }
+    await copyText(JSON.stringify(receipt,null,2), button, "Receipt copied");
   });
   document.getElementById("downloadReceipt")?.addEventListener("click", async (e)=>{
+    const button = e.currentTarget;
     const receipt = await lookupReceipt();
-    if (!receipt) { e.currentTarget.textContent = "Trace first"; return; }
+    if (!receipt) { button.textContent = "Trace first"; return; }
     downloadJson("fonsara-lookup-receipt-"+stamp()+".json", receipt);
   });
   document.getElementById("exportSession")?.addEventListener("click", ()=>{
