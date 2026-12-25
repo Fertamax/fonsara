@@ -1,5 +1,5 @@
 // Fonsara hero gate run: baseline versus guarded, same inputs, Stellar testnet.
-// Fonsara traces every asset back to its source.
+// Fonsara pre-signature provenance check, Stellar testnet.
 // Secrets are read from .secrets/accounts.json and never printed or saved to evidence.
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -12,7 +12,11 @@ import {
   verifyPaymentRequirement,
   identifySacOrigin,
   makeReceipt,
+  createReplayGuard,
+  createDailyLimitGuard,
+  fetchWithTimeout,
   OFFICIAL_TESTNET_USDC,
+  formatReasons,
 } from "../src/verifier.mjs";
 
 const RPC_URL = "https://soroban-testnet.stellar.org";
@@ -44,8 +48,12 @@ console.log(`merchant listening at ${base}`);
 
 const signer = createEd25519Signer(accounts.payer.secret, "stellar:testnet");
 
-function makeClient({ guarded }) {
+const ROUTE_PRICES = { "/official": "100000", "/fake": "100000", "/official-expensive": "2000000", "/impostor": "100000" };
+
+const spendGuard = createDailyLimitGuard();
+function makeClient({ guarded, path }) {
   const decisions = [];
+  const replayGuard = createReplayGuard();
   const client = x402Client.fromConfig({
     schemes: [
       { network: "stellar:*", client: new ExactStellarScheme(signer, { url: RPC_URL }) },
@@ -59,11 +67,24 @@ function makeClient({ guarded }) {
   if (guarded) {
     client.onBeforePaymentCreation(async ({ selectedRequirements }) => {
       const decision = await verifyPaymentRequirement(selectedRequirements, {
-        identifyOrigin: (id) => identifySacOrigin(id, { rpcUrl: RPC_URL, sdk }),
+        identifyOrigin: (id) => identifySacOrigin(id, { sdk }),
+        sdk,
+        endpoint: `${base}${path}`,
+        replayGuard,
+        spendGuard,
+        strictChallenge: true,
+        resource: `${base}${path}`,
+        policy: {
+          expectedContext: {
+            amount: ROUTE_PRICES[path],
+            payTo: accounts.merchant.publicKey,
+            endpoint: `${base}${path}`,
+          },
+        },
       });
       decisions.push({ requirements: selectedRequirements, decision });
       if (decision.verdict !== "ALLOWED") {
-        return { abort: true, reason: `Fonsara BLOCKED: ${decision.reasons.join("; ")}` };
+        return { abort: true, reason: `Fonsara BLOCKED: ${formatReasons(decision.reasons)}` };
       }
     });
   }
@@ -71,9 +92,9 @@ function makeClient({ guarded }) {
 }
 
 async function attempt(path, { guarded }) {
-  const { client, httpClient, decisions } = makeClient({ guarded });
+  const { client, httpClient, decisions } = makeClient({ guarded, path });
   const signaturesBefore = requestLog.filter((r) => r.hasPaymentSignature).length;
-  const first = await fetch(`${base}${path}`);
+  const first = await fetchWithTimeout(`${base}${path}`, {}, 10_000);
   const paymentRequired = httpClient.getPaymentRequiredResponse((name) =>
     first.headers.get(name),
   );
@@ -81,7 +102,7 @@ async function attempt(path, { guarded }) {
   try {
     const payload = await client.createPaymentPayload(paymentRequired);
     const headers = httpClient.encodePaymentSignatureHeader(payload);
-    const paid = await fetch(`${base}${path}`, { headers });
+    const paid = await fetchWithTimeout(`${base}${path}`, { headers }, 30_000);
     const bodyText = await paid.text();
     let settle = null;
     let settleError = null;
@@ -146,7 +167,7 @@ const receipt = makeReceipt({
 
 const evidence = {
   product: "Fonsara",
-  tagline: "Fonsara traces every asset back to its source.",
+  scope: "Pre-signature provenance check, testnet payment authorization only for USDC and EURC with proven settlement.",
   network: "stellar:testnet",
   recordedAt: new Date().toISOString(),
   facilitator: "https://x402.org/facilitator",

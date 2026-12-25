@@ -1,0 +1,5 @@
+Contact: https://github.com/Fertamax/fonsara/issues
+Expires: 2027-12-24T00:00:00.000Z
+Preferred-Languages: en, id
+Canonical: https://fonsara.pages.dev/.well-known/security.txt
+Policy: https://github.com/Fertamax/fonsara/blob/main/SECURITY.md

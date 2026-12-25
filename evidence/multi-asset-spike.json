@@ -1,0 +1,784 @@
+{
+  "checkedAt": "2026-12-24T12:15:14.824Z",
+  "network": "stellar:testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+  "merchant": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+  "targetAmount": "0.01",
+  "sourceCaps": {
+    "USDC": "0.10",
+    "XLM": "5"
+  },
+  "method": "Horizon order_book, offers, paths/strict-receive, paths/strict-send, liquidity_pools, assets, accounts; Soroswap aggregator testnet quote probe without API key. No faucet, no captcha, no hanging offers, no mainnet.",
+  "aggregatorTokenList": {
+    "endpoint": "https://api.soroswap.finance/api/tokens?network=testnet",
+    "status": 200,
+    "error": null,
+    "bytes": 5578,
+    "snippet": "[{\"network\":\"mainnet\",\"assets\":[]},{\"network\":\"testnet\",\"assets\":[{\"name\":\"Stellar Lumens\",\"contract\":\"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC\",\"code\":\"XLM\",\"icon\":\"https://assets.coingecko.com/coins/images/100/standard/Stellar_symbol_black_RGB.png\",\"decimals\":7},{\"name\":\"Dogstar\",\"",
+    "contains": {
+      "EURC": {
+        "contract": false,
+        "code": true
+      },
+      "PYUSD": {
+        "contract": false,
+        "code": false
+      }
+    }
+  },
+  "assets": {
+    "EURC": {
+      "assetCode": "EURC",
+      "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+      "issuerName": "Circle",
+      "contract": "CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ",
+      "decimals": 7,
+      "assetStats": {
+        "endpoint": "https://horizon-testnet.stellar.org/assets?asset_code=EURC&asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+        "status": 200,
+        "error": null,
+        "found": true,
+        "contractId": "CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ",
+        "balances": {
+          "authorized": "101044693.0613117",
+          "authorized_to_maintain_liabilities": "0.0000000",
+          "unauthorized": "0.0000000"
+        },
+        "accounts": {
+          "authorized": 4898,
+          "authorized_to_maintain_liabilities": 0,
+          "unauthorized": 0
+        },
+        "numContracts": 107,
+        "numClaimableBalances": 1,
+        "numLiquidityPools": 3,
+        "flags": {
+          "auth_required": false,
+          "auth_revocable": false,
+          "auth_immutable": false,
+          "auth_clawback_enabled": false
+        }
+      },
+      "payerTrustline": true,
+      "payerBalance": "0.0000000",
+      "payerXlmBalance": "9999.4996878",
+      "payerUsdcBalance": "0.9400000",
+      "payerBalanceLines": [
+        {
+          "asset": "EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "balance": "0.0000000"
+        },
+        {
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "balance": "0.9400000"
+        },
+        {
+          "asset": "USDC:GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+          "balance": "99.9900000"
+        },
+        {
+          "asset": "XLM",
+          "balance": "9999.4996878"
+        }
+      ],
+      "merchantTrustline": true,
+      "merchantBalance": "0.0000000",
+      "orderbook": {
+        "XLM": {
+          "endpoint": "https://horizon-testnet.stellar.org/order_book?selling_asset_type=native&buying_asset_type=credit_alphanum4&buying_asset_code=EURC&buying_asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&limit=200",
+          "status": 200,
+          "error": null,
+          "base": "XLM",
+          "counter": "EURC",
+          "bidsCount": 0,
+          "asksCount": 3,
+          "bidsNote": "bids buy base paying target asset = target-asset sellers",
+          "bestBid": null,
+          "bestAsk": {
+            "price": "0.1000000",
+            "amount": "800.3530650"
+          }
+        },
+        "USDC": {
+          "endpoint": "https://horizon-testnet.stellar.org/order_book?selling_asset_type=credit_alphanum4&selling_asset_code=USDC&selling_asset_issuer=GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&buying_asset_type=credit_alphanum4&buying_asset_code=EURC&buying_asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&limit=200",
+          "status": 200,
+          "error": null,
+          "base": "USDC",
+          "counter": "EURC",
+          "bidsCount": 1,
+          "asksCount": 2,
+          "bidsNote": "bids buy base paying target asset = target-asset sellers",
+          "bestBid": {
+            "price": "0.8620690",
+            "amount": "0.0000941"
+          },
+          "bestAsk": {
+            "price": "0.9126478",
+            "amount": "1979.1814543"
+          }
+        }
+      },
+      "offersSellingAsset": {
+        "forXLM": {
+          "endpoint": "https://horizon-testnet.stellar.org/offers?selling_asset_type=credit_alphanum4&selling_asset_code=EURC&selling_asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&buying_asset_type=native&limit=200",
+          "status": 200,
+          "error": null,
+          "selling": "EURC",
+          "buying": "XLM",
+          "count": 0,
+          "countCappedAtLimit": false,
+          "first": null
+        },
+        "forUSDC": {
+          "endpoint": "https://horizon-testnet.stellar.org/offers?selling_asset_type=credit_alphanum4&selling_asset_code=EURC&selling_asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&buying_asset_type=credit_alphanum4&buying_asset_code=USDC&buying_asset_issuer=GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&limit=200",
+          "status": 200,
+          "error": null,
+          "selling": "EURC",
+          "buying": "USDC",
+          "count": 1,
+          "countCappedAtLimit": false,
+          "first": {
+            "id": "578077",
+            "seller": "GBTVCTLPOAMPPIBIGKPKBYZYFOKO7E2ST4BDSTA5NF2YPD3QRYYBFV2Z",
+            "amount": "0.0000941",
+            "price": "1.1600000"
+          }
+        }
+      },
+      "pathsStrictReceive": {
+        "fromXLMtoPayer": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-receive?source_assets=native&destination_amount=0.01&destination_account=GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V&destination_asset_type=credit_alphanum4&destination_asset_code=EURC&destination_asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "status": 200,
+          "error": null,
+          "from": "XLM",
+          "destinationAmount": "0.01",
+          "destinationAccount": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+          "count": 0,
+          "paths": []
+        },
+        "fromUSDCtoPayer": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-receive?source_assets=USDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&destination_amount=0.01&destination_account=GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V&destination_asset_type=credit_alphanum4&destination_asset_code=EURC&destination_asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "status": 200,
+          "error": null,
+          "from": "USDC",
+          "destinationAmount": "0.01",
+          "destinationAccount": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+          "count": 0,
+          "paths": []
+        },
+        "fromXLMDestinationAssetOnly": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-receive?source_assets=native&destination_amount=0.01&destination_asset_type=credit_alphanum4&destination_asset_code=EURC&destination_asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "status": 200,
+          "error": null,
+          "from": "XLM",
+          "destinationAmount": "0.01",
+          "destinationAccount": null,
+          "count": 0,
+          "paths": []
+        },
+        "fromUSDCDestinationAssetOnly": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-receive?source_assets=USDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&destination_amount=0.01&destination_asset_type=credit_alphanum4&destination_asset_code=EURC&destination_asset_issuer=GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "status": 200,
+          "error": null,
+          "from": "USDC",
+          "destinationAmount": "0.01",
+          "destinationAccount": null,
+          "count": 0,
+          "paths": []
+        }
+      },
+      "pathsStrictSend": {
+        "fromXLM": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-send?source_account=GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V&source_amount=1&destination_assets=EURC%3AGB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&source_asset_type=native",
+          "status": 200,
+          "error": null,
+          "from": "XLM",
+          "sourceAmount": "1",
+          "count": 1,
+          "paths": [
+            {
+              "destinationAmount": "0.0000001",
+              "path": [
+                "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+              ]
+            }
+          ]
+        },
+        "fromUSDC": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-send?source_account=GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V&source_amount=0.02&destination_assets=EURC%3AGB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&source_asset_type=credit_alphanum4&source_asset_code=USDC&source_asset_issuer=GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "status": 200,
+          "error": null,
+          "from": "USDC",
+          "sourceAmount": "0.02",
+          "count": 0,
+          "paths": []
+        }
+      },
+      "pools": {
+        "withXLM": {
+          "endpoint": "https://horizon-testnet.stellar.org/liquidity_pools?reserves=native%2CEURC%3AGB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&limit=200",
+          "status": 200,
+          "error": null,
+          "label": "XLM+EURC",
+          "reserves": "native,EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "count": 0,
+          "pools": []
+        },
+        "withUSDC": {
+          "endpoint": "https://horizon-testnet.stellar.org/liquidity_pools?reserves=USDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5%2CEURC%3AGB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&limit=200",
+          "status": 200,
+          "error": null,
+          "label": "USDC+EURC",
+          "reserves": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5,EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "count": 1,
+          "pools": [
+            {
+              "id": "9ef4c440a71739db7d79f13b1be9815e6ac9be6cd94f1ef93e7917c60d916b7f",
+              "totalShares": "10.0215604",
+              "totalTrustlines": "2",
+              "reserves": [
+                {
+                  "asset": "EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+                  "amount": "0.0024897"
+                },
+                {
+                  "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                  "amount": "44539.2868447"
+                }
+              ]
+            }
+          ]
+        },
+        "assetOnly": {
+          "endpoint": "https://horizon-testnet.stellar.org/liquidity_pools?reserves=EURC%3AGB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO&limit=200",
+          "status": 200,
+          "error": null,
+          "label": "EURC only",
+          "reserves": "EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "count": 3,
+          "pools": [
+            {
+              "id": "572f052d4fb43857252436fd8b980bb3eb156792b30621799dd6e87d3012d8a2",
+              "totalShares": "0.0000000",
+              "totalTrustlines": "1",
+              "reserves": [
+                {
+                  "asset": "EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+                  "amount": "0.0000000"
+                },
+                {
+                  "asset": "EURC26:GCXIM3K6VE7NKNW5TKN5XXWZK3RZ5DGCR2QZI457GOUT5MIUBD6TKGO5",
+                  "amount": "0.0000000"
+                }
+              ]
+            },
+            {
+              "id": "9ef4c440a71739db7d79f13b1be9815e6ac9be6cd94f1ef93e7917c60d916b7f",
+              "totalShares": "10.0215604",
+              "totalTrustlines": "2",
+              "reserves": [
+                {
+                  "asset": "EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+                  "amount": "0.0024897"
+                },
+                {
+                  "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                  "amount": "44539.2868447"
+                }
+              ]
+            },
+            {
+              "id": "d2e23b1a542f59ff264489744ccc6ba38c726fa8360ccd70ea1ac8c6f3cafb60",
+              "totalShares": "0.0000000",
+              "totalTrustlines": "2",
+              "reserves": [
+                {
+                  "asset": "EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+                  "amount": "0.0000000"
+                },
+                {
+                  "asset": "GOLDRESERVE:GCXIM3K6VE7NKNW5TKN5XXWZK3RZ5DGCR2QZI457GOUT5MIUBD6TKGO5",
+                  "amount": "0.0000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aggregator": {
+        "name": "Soroswap Aggregator API (testnet)",
+        "quoteEndpoint": "https://api.soroswap.finance/quote?network=testnet",
+        "quoteStatus": 401,
+        "quoteError": null,
+        "quoteBodySnippet": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"code\":\"MISSING_CREDENTIAL\",\"message\":\"Missing credential. Get an API key at https://console.soroswap.finance/register and send it as \\\"Authorization: Bearer sk_...\\\"\",\"registerUrl\":\"https://console.soroswap.finance/register\"}",
+        "executableWithoutApiKey": false
+      },
+      "execution": {
+        "attempted": true,
+        "chosenSource": "USDC",
+        "destAmount": "0.00009",
+        "settleAmount": "0.000045",
+        "quotedSourceAmount": "0.0001044",
+        "cap": "0.10",
+        "trustlineHashes": {},
+        "obtainHash": "36485636dbfb01399c7c7e65ded94f94e002396a13d5362758b7e4b873be8e08",
+        "settlementAttempts": [
+          {
+            "type": "x402-exact (facilitator SAC transfer)",
+            "hash": "60fccddad5dd4983e8ae7613e362b83fba6705af0ecba8dcc747b163d0cfcdcb",
+            "verified": {
+              "hash": "60fccddad5dd4983e8ae7613e362b83fba6705af0ecba8dcc747b163d0cfcdcb",
+              "endpoint": "https://horizon-testnet.stellar.org/transactions/60fccddad5dd4983e8ae7613e362b83fba6705af0ecba8dcc747b163d0cfcdcb",
+              "status": 200,
+              "confirmed": true,
+              "ledger": 6418175,
+              "createdAt": "2026-12-24T12:15:34Z"
+            }
+          }
+        ],
+        "settlementType": "x402-exact (facilitator SAC transfer)",
+        "settlementHash": "60fccddad5dd4983e8ae7613e362b83fba6705af0ecba8dcc747b163d0cfcdcb",
+        "obtainLedger": 6418173,
+        "payerBalanceAfterObtain": "0.0000900"
+      },
+      "verdict": {
+        "status": "obtained-micro+settled",
+        "targetAmount": "0.01",
+        "targetAmountObtained": false,
+        "obtainedAmount": "0.00009",
+        "settledAmount": "0.000045",
+        "obtainHash": "36485636dbfb01399c7c7e65ded94f94e002396a13d5362758b7e4b873be8e08",
+        "settlementType": "x402-exact (facilitator SAC transfer)",
+        "settlementHash": "60fccddad5dd4983e8ae7613e362b83fba6705af0ecba8dcc747b163d0cfcdcb",
+        "detail": "0.01 EURC has no sane-price path (see microLadder: larger amounts route into a skewed pool at absurd cost); obtained micro 0.00009 EURC via strict-receive path payment from USDC for 0.0001044 USDC, settled 0.000045 EURC to merchant, confirmed on testnet. This does not claim 0.01 was obtained."
+      },
+      "checkedAt": "2026-12-24T12:15:14.824Z",
+      "microLadder": {
+        "0.001": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "29988.1229543",
+                "sourceAsset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                "path": []
+              }
+            ]
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "15105.3692683",
+                "sourceAsset": "XLM",
+                "path": [
+                  "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+                ]
+              }
+            ]
+          }
+        },
+        "0.0001": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "1869.4106694",
+                "sourceAsset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                "path": []
+              }
+            ]
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "941.4855690",
+                "sourceAsset": "XLM",
+                "path": [
+                  "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+                ]
+              }
+            ]
+          }
+        },
+        "0.00009": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "0.0001044",
+                "sourceAsset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                "path": []
+              }
+            ]
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "0.0000526",
+                "sourceAsset": "XLM",
+                "path": [
+                  "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+                ]
+              }
+            ]
+          }
+        },
+        "0.00005": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "0.0000580",
+                "sourceAsset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                "path": []
+              }
+            ]
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "0.0000293",
+                "sourceAsset": "XLM",
+                "path": [
+                  "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+                ]
+              }
+            ]
+          }
+        },
+        "0.00001": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "0.0000116",
+                "sourceAsset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                "path": []
+              }
+            ]
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 1,
+            "paths": [
+              {
+                "sourceAmount": "0.0000059",
+                "sourceAsset": "XLM",
+                "path": [
+                  "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "payerBalanceAfter": "0.0000450",
+      "merchantBalanceAfter": "0.0000450"
+    },
+    "PYUSD": {
+      "assetCode": "PYUSD",
+      "issuer": "GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+      "issuerName": "Paxos",
+      "contract": "CACZL3MGXXP3O6ROMB4Q36ROFULRWD6QARPE3AKWPSWMYZVF2474CBXP",
+      "decimals": 7,
+      "assetStats": {
+        "endpoint": "https://horizon-testnet.stellar.org/assets?asset_code=PYUSD&asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+        "status": 200,
+        "error": null,
+        "found": true,
+        "contractId": "CACZL3MGXXP3O6ROMB4Q36ROFULRWD6QARPE3AKWPSWMYZVF2474CBXP",
+        "balances": {
+          "authorized": "1014536.4726885",
+          "authorized_to_maintain_liabilities": "0.0000000",
+          "unauthorized": "0.0000000"
+        },
+        "accounts": {
+          "authorized": 3642,
+          "authorized_to_maintain_liabilities": 0,
+          "unauthorized": 0
+        },
+        "numContracts": 4,
+        "numClaimableBalances": 0,
+        "numLiquidityPools": 0,
+        "flags": {
+          "auth_required": false,
+          "auth_revocable": true,
+          "auth_immutable": false,
+          "auth_clawback_enabled": true
+        }
+      },
+      "payerTrustline": false,
+      "payerBalance": null,
+      "payerXlmBalance": "9999.4996778",
+      "payerUsdcBalance": "0.9398956",
+      "payerBalanceLines": [
+        {
+          "asset": "EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "balance": "0.0000450"
+        },
+        {
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "balance": "0.9398956"
+        },
+        {
+          "asset": "USDC:GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+          "balance": "99.9900000"
+        },
+        {
+          "asset": "XLM",
+          "balance": "9999.4996778"
+        }
+      ],
+      "merchantTrustline": false,
+      "merchantBalance": null,
+      "orderbook": {
+        "XLM": {
+          "endpoint": "https://horizon-testnet.stellar.org/order_book?selling_asset_type=native&buying_asset_type=credit_alphanum12&buying_asset_code=PYUSD&buying_asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&limit=200",
+          "status": 200,
+          "error": null,
+          "base": "XLM",
+          "counter": "PYUSD",
+          "bidsCount": 0,
+          "asksCount": 0,
+          "bidsNote": "bids buy base paying target asset = target-asset sellers",
+          "bestBid": null,
+          "bestAsk": null
+        },
+        "USDC": {
+          "endpoint": "https://horizon-testnet.stellar.org/order_book?selling_asset_type=credit_alphanum4&selling_asset_code=USDC&selling_asset_issuer=GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&buying_asset_type=credit_alphanum12&buying_asset_code=PYUSD&buying_asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&limit=200",
+          "status": 200,
+          "error": null,
+          "base": "USDC",
+          "counter": "PYUSD",
+          "bidsCount": 0,
+          "asksCount": 0,
+          "bidsNote": "bids buy base paying target asset = target-asset sellers",
+          "bestBid": null,
+          "bestAsk": null
+        }
+      },
+      "offersSellingAsset": {
+        "forXLM": {
+          "endpoint": "https://horizon-testnet.stellar.org/offers?selling_asset_type=credit_alphanum12&selling_asset_code=PYUSD&selling_asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&buying_asset_type=native&limit=200",
+          "status": 200,
+          "error": null,
+          "selling": "PYUSD",
+          "buying": "XLM",
+          "count": 0,
+          "countCappedAtLimit": false,
+          "first": null
+        },
+        "forUSDC": {
+          "endpoint": "https://horizon-testnet.stellar.org/offers?selling_asset_type=credit_alphanum12&selling_asset_code=PYUSD&selling_asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&buying_asset_type=credit_alphanum4&buying_asset_code=USDC&buying_asset_issuer=GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&limit=200",
+          "status": 200,
+          "error": null,
+          "selling": "PYUSD",
+          "buying": "USDC",
+          "count": 0,
+          "countCappedAtLimit": false,
+          "first": null
+        }
+      },
+      "pathsStrictReceive": {
+        "fromXLMtoPayer": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-receive?source_assets=native&destination_amount=0.01&destination_account=GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V&destination_asset_type=credit_alphanum12&destination_asset_code=PYUSD&destination_asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+          "status": 200,
+          "error": null,
+          "from": "XLM",
+          "destinationAmount": "0.01",
+          "destinationAccount": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+          "count": 0,
+          "paths": []
+        },
+        "fromUSDCtoPayer": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-receive?source_assets=USDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&destination_amount=0.01&destination_account=GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V&destination_asset_type=credit_alphanum12&destination_asset_code=PYUSD&destination_asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+          "status": 200,
+          "error": null,
+          "from": "USDC",
+          "destinationAmount": "0.01",
+          "destinationAccount": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+          "count": 0,
+          "paths": []
+        },
+        "fromXLMDestinationAssetOnly": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-receive?source_assets=native&destination_amount=0.01&destination_asset_type=credit_alphanum12&destination_asset_code=PYUSD&destination_asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+          "status": 200,
+          "error": null,
+          "from": "XLM",
+          "destinationAmount": "0.01",
+          "destinationAccount": null,
+          "count": 0,
+          "paths": []
+        },
+        "fromUSDCDestinationAssetOnly": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-receive?source_assets=USDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&destination_amount=0.01&destination_asset_type=credit_alphanum12&destination_asset_code=PYUSD&destination_asset_issuer=GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+          "status": 200,
+          "error": null,
+          "from": "USDC",
+          "destinationAmount": "0.01",
+          "destinationAccount": null,
+          "count": 0,
+          "paths": []
+        }
+      },
+      "pathsStrictSend": {
+        "fromXLM": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-send?source_account=GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V&source_amount=1&destination_assets=PYUSD%3AGBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&source_asset_type=native",
+          "status": 200,
+          "error": null,
+          "from": "XLM",
+          "sourceAmount": "1",
+          "count": 0,
+          "paths": []
+        },
+        "fromUSDC": {
+          "endpoint": "https://horizon-testnet.stellar.org/paths/strict-send?source_account=GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V&source_amount=0.02&destination_assets=PYUSD%3AGBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&source_asset_type=credit_alphanum4&source_asset_code=USDC&source_asset_issuer=GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "status": 200,
+          "error": null,
+          "from": "USDC",
+          "sourceAmount": "0.02",
+          "count": 0,
+          "paths": []
+        }
+      },
+      "pools": {
+        "withXLM": {
+          "endpoint": "https://horizon-testnet.stellar.org/liquidity_pools?reserves=native%2CPYUSD%3AGBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&limit=200",
+          "status": 200,
+          "error": null,
+          "label": "XLM+PYUSD",
+          "reserves": "native,PYUSD:GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+          "count": 0,
+          "pools": []
+        },
+        "withUSDC": {
+          "endpoint": "https://horizon-testnet.stellar.org/liquidity_pools?reserves=USDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5%2CPYUSD%3AGBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&limit=200",
+          "status": 200,
+          "error": null,
+          "label": "USDC+PYUSD",
+          "reserves": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5,PYUSD:GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+          "count": 0,
+          "pools": []
+        },
+        "assetOnly": {
+          "endpoint": "https://horizon-testnet.stellar.org/liquidity_pools?reserves=PYUSD%3AGBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G&limit=200",
+          "status": 200,
+          "error": null,
+          "label": "PYUSD only",
+          "reserves": "PYUSD:GBT2KJDKUZYZTQPCSR57VZT5NJHI4H7FOB5LT5FPRWSR7I5B4FS3UU7G",
+          "count": 0,
+          "pools": []
+        }
+      },
+      "aggregator": {
+        "name": "Soroswap Aggregator API (testnet)",
+        "quoteEndpoint": "https://api.soroswap.finance/quote?network=testnet",
+        "quoteStatus": 401,
+        "quoteError": null,
+        "quoteBodySnippet": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"code\":\"MISSING_CREDENTIAL\",\"message\":\"Missing credential. Get an API key at https://console.soroswap.finance/register and send it as \\\"Authorization: Bearer sk_...\\\"\",\"registerUrl\":\"https://console.soroswap.finance/register\"}",
+        "executableWithoutApiKey": false
+      },
+      "execution": {
+        "attempted": false
+      },
+      "verdict": {
+        "status": "blocked",
+        "detail": "no executable path to obtain 0.01 PYUSD on testnet without manual faucet/captcha or a registered aggregator API key. payer has no trustline for this asset; strict-receive to payer for 0.01: XLM paths=0 (HTTP 200), USDC paths=0 (HTTP 200); strict-receive destination-asset-only: XLM paths=0, USDC paths=0; orderbook bids (asset sellers): XLM base=0, USDC base=0; asks: XLM=0, USDC=0; SDEX offers selling PYUSD: for XLM=0, for USDC=0; liquidity pools: with XLM=0, with USDC=0, asset-only=0 (HTTP 200); strict-send: 1 XLM paths=0, 0.02 USDC paths=0; Soroswap aggregator testnet quote without API key: HTTP 401, not executable without a registered sk_ key; asset balances={\"authorized\":\"1014536.4726885\",\"authorized_to_maintain_liabilities\":\"0.0000000\",\"unauthorized\":\"0.0000000\"}, accounts={\"authorized\":3642,\"authorized_to_maintain_liabilities\":0,\"unauthorized\":0}, pools in asset stats=0; micro ladder sane-price path: none (see microLadder)"
+      },
+      "checkedAt": "2026-12-24T12:15:14.824Z",
+      "microLadder": {
+        "0.001": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          }
+        },
+        "0.0001": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          }
+        },
+        "0.00009": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          }
+        },
+        "0.00005": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          }
+        },
+        "0.00001": {
+          "fromUSDC": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          },
+          "fromXLM": {
+            "status": 200,
+            "count": 0,
+            "paths": []
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "EURC": {
+      "status": "obtained-micro+settled",
+      "targetAmount": "0.01",
+      "targetAmountObtained": false,
+      "obtainedAmount": "0.00009",
+      "settledAmount": "0.000045",
+      "obtainHash": "36485636dbfb01399c7c7e65ded94f94e002396a13d5362758b7e4b873be8e08",
+      "settlementType": "x402-exact (facilitator SAC transfer)",
+      "settlementHash": "60fccddad5dd4983e8ae7613e362b83fba6705af0ecba8dcc747b163d0cfcdcb",
+      "detail": "0.01 EURC has no sane-price path (see microLadder: larger amounts route into a skewed pool at absurd cost); obtained micro 0.00009 EURC via strict-receive path payment from USDC for 0.0001044 USDC, settled 0.000045 EURC to merchant, confirmed on testnet. This does not claim 0.01 was obtained."
+    },
+    "PYUSD": {
+      "status": "blocked",
+      "detail": "no executable path to obtain 0.01 PYUSD on testnet without manual faucet/captcha or a registered aggregator API key. payer has no trustline for this asset; strict-receive to payer for 0.01: XLM paths=0 (HTTP 200), USDC paths=0 (HTTP 200); strict-receive destination-asset-only: XLM paths=0, USDC paths=0; orderbook bids (asset sellers): XLM base=0, USDC base=0; asks: XLM=0, USDC=0; SDEX offers selling PYUSD: for XLM=0, for USDC=0; liquidity pools: with XLM=0, with USDC=0, asset-only=0 (HTTP 200); strict-send: 1 XLM paths=0, 0.02 USDC paths=0; Soroswap aggregator testnet quote without API key: HTTP 401, not executable without a registered sk_ key; asset balances={\"authorized\":\"1014536.4726885\",\"authorized_to_maintain_liabilities\":\"0.0000000\",\"unauthorized\":\"0.0000000\"}, accounts={\"authorized\":3642,\"authorized_to_maintain_liabilities\":0,\"unauthorized\":0}, pools in asset stats=0; micro ladder sane-price path: none (see microLadder)"
+    }
+  }
+}

@@ -5,6 +5,7 @@
 import { readFile, writeFile, mkdir, chmod } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import * as sdk from "@stellar/stellar-sdk";
+import { fetchWithTimeout } from "../src/verifier.mjs";
 
 const HORIZON = "https://horizon-testnet.stellar.org";
 const PASSPHRASE = sdk.Networks.TESTNET;
@@ -41,7 +42,7 @@ async function accountExists(publicKey) {
 
 async function friendbot(publicKey) {
   if (await accountExists(publicKey)) return "already-funded";
-  const res = await fetch(`https://friendbot.stellar.org/?addr=${publicKey}`);
+  const res = await fetchWithTimeout(`https://friendbot.stellar.org/?addr=${publicKey}`, {}, 30_000);
   if (!res.ok) throw new Error(`Friendbot HTTP ${res.status} for ${publicKey}`);
   return "funded";
 }

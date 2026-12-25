@@ -7,7 +7,6 @@ import * as sdk from "@stellar/stellar-sdk";
 import { x402Client, x402HTTPClient } from "@x402/fetch";
 import { verifyPaymentRequirement, identifySacOrigin, classifyAccepts } from "../src/verifier.mjs";
 
-const RPC_URL = "https://soroban-testnet.stellar.org";
 const rawUrl = process.argv[2];
 
 function fail(verdict, reason, status = null, exitCode = 1) {
@@ -54,14 +53,17 @@ let result;
 try {
   result = await classifyAccepts(accepts, (requirements) =>
     verifyPaymentRequirement(requirements, {
-      identifyOrigin: (id) => identifySacOrigin(id, { rpcUrl: RPC_URL, sdk }),
+      identifyOrigin: (id) => identifySacOrigin(id, { sdk }),
+      sdk,
+      endpoint: url.href,
       strictChallenge: true,
-    }));
+      policy: { expectedContext: { endpoint: url.href } },
+    }), { endpoint: url.href });
 } catch (err) {
   fail("BLOCKED", `provenance check failed, failing closed: ${err.message}`, res.status);
 }
 
 console.log(JSON.stringify({ url: url.href, status: res.status, verdict: result.verdict,
-  paymentAuthorized: result.paymentAuthorized, selectedIndex: result.selectedIndex,
-  evaluated: result.evaluated, limits: "Every accepts entry is evaluated. ALLOWED and paymentAuthorized only for official USDC on stellar:testnet, the settlement-proven asset. Official EURC or PYUSD is REGISTRY_ONLY. payTo format is checked, but no expected recipient allowlist is configured in this checker, so ALLOWED does not prove the recipient is the one you intended. This checker never pays." }, null, 2));
+  paymentAuthorized: result.paymentAuthorized, selectedIndex: result.selectedIndex, payOnlyIndex: result.payOnlyIndex, doNotPayIndices: result.doNotPayIndices, selectedRequirements: result.selectedRequirements, integratorInstruction: result.integratorInstruction,
+  evaluated: result.evaluated, limits: "Every accepts entry is evaluated and bound to this endpoint, amount, payee, and expiry in the verdict context digest. ALLOWED and paymentAuthorized only for official USDC or EURC on stellar:testnet with proven settlement, under two-provider origin quorum, Horizon plus RPC issuer agreement, and a recipient trustline that can receive the amount. Official PYUSD is REGISTRY_ONLY. No expected recipient allowlist is configured in this checker, so ALLOWED does not prove the recipient is the one you intended. This checker never pays." }, null, 2));
 if (result.verdict !== "ALLOWED") process.exitCode = 1;

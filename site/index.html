@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org https://soroban-rpc.testnet.stellar.gateway.fm; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<link rel="icon" href="data:,">
+<title>Fonsara. Two project types, one loop. Borrow only against fresh, proven reserves.</title>
+<meta name="description" content="Fonsara combines an Attested Collateral Guard for repo and lending with an API marketplace agent payment PQ receipt loop. A lending agent buys a fresh attestation, the guard consumes it to decide borrow, and the receipt binds payment, attestation, and decision. Testnet recorded, browser simulated, zero external customers and payers.">
+<style>
+:root{--bg:#070b10;--bg2:#0b1118;--panel:#101823;--panel2:#0c131c;--line:#213144;--line2:#2b405a;--text:#eef4f8;--muted:#9db0c0;--dim:#71869a;--accent:#2dd4bf;--accent2:#f5c451;--bad:#fb7185;--good:#34d399;--blue:#60a5fa;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--radius:18px}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:radial-gradient(1000px 560px at 85% -10%,#12333d 0,transparent 58%),radial-gradient(760px 480px at -10% 30%,#1a1c3d 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}button,input,select{font:inherit}:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;padding:22px 18px;border-right:1px solid var(--line);background:rgba(8,13,19,.88);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:18px;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{width:44px;height:44px;flex:none;border-radius:13px;background:linear-gradient(135deg,var(--accent),#0e7490);display:grid;place-items:center;font-weight:900;font-size:22px;color:#04211d;box-shadow:0 10px 30px rgba(45,212,191,.22)}
+.brand b{font-size:21px;letter-spacing:.01em}.brand small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.rail .tagline{color:var(--muted);font-size:13.5px;margin:0}.rail .tagline b{color:var(--text)}
+nav.tabs{display:grid;gap:8px}
+nav.tabs button{appearance:none;text-align:left;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:13px;padding:12px 14px;font-size:15px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .18s,color .18s,transform .18s}
+nav.tabs button small{font-size:11px;color:var(--dim);font-weight:600}
+nav.tabs button:hover{background:var(--panel);color:var(--text)}
+nav.tabs button[aria-selected="true"]{background:linear-gradient(135deg,rgba(45,212,191,.2),rgba(96,165,250,.12));border-color:var(--line2);color:var(--text)}
+nav.tabs button:active{transform:scale(.985)}
+.railfoot{margin-top:auto;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:13px;font-size:12.5px;color:var(--muted)}
+.railfoot b{color:var(--accent2)}
+main{min-width:0;padding:22px clamp(16px,3.4vw,42px) 54px;max-width:1240px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pill{border:1px solid var(--line);background:rgba(16,24,35,.8);border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--muted)}.pill b{color:var(--accent2);font-weight:700}.pill .live{color:var(--good)}.pill .unknown{color:var(--accent2)}
+section.page{display:none}section.page.active{display:block;animation:pagein .32s ease both}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(34px,5.6vw,62px);line-height:1.03;margin:12px 0 14px;max-width:19ch;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--blue) 55%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:clamp(16.5px,2.2vw,19.5px);max-width:70ch;margin:0 0 18px}.lede b{color:var(--text)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:22px;align-items:start}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0;box-shadow:0 18px 44px rgba(0,0,0,.22)}
+.card h2{margin:0 0 8px;font-size:21px}.card h3{margin:0 0 8px;font-size:16px}
+.card p{color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}.card p b{color:var(--text)}
+.notice{border:1px solid #4a3a12;background:#1c1708;border-radius:14px;padding:14px 16px;color:#f3dfae;font-size:14.5px;margin:14px 0;overflow-wrap:anywhere}.notice b{color:var(--accent2)}
+.btn{appearance:none;border:0;border-radius:12px;padding:12px 17px;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--accent),#14b8a6);color:#04211d;transition:transform .15s,filter .15s,opacity .15s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.975)}
+.btn.secondary{background:transparent;border:1px solid var(--line2);color:var(--text)}
+.btn.danger{background:transparent;border:1px solid #5b2432;color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:wait}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btnrow .btn{flex:1 1 auto}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 8px;vertical-align:2px;white-space:nowrap}
+.tag.sim{background:#2a2107;color:var(--accent2);border:1px solid #4a3a12}
+.tag.rec{background:#0a2a24;color:var(--accent);border:1px solid #14532d}
+.tag.live{background:#0a2418;color:var(--good);border:1px solid #14532d}
+.tag.unknown{background:#241a08;color:var(--accent2);border:1px solid #4a3a12}
+.loopdiagram{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch;margin:18px 0}
+.node{border:1px solid var(--line2);background:var(--panel2);border-radius:15px;padding:14px 12px;min-width:0;position:relative}
+.node b{display:block;font-size:14.5px;line-height:1.3}.node span{color:var(--muted);font-size:12.5px;line-height:1.4;display:block;margin-top:5px}
+.node .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#04211d;font-weight:900;font-size:13px;margin-bottom:8px}
+.arrow{align-self:center;text-align:center;color:var(--accent);font-weight:900;font-size:20px;min-width:26px}
+.diagramwrap{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);align-items:stretch}
+@media(max-width:900px){.diagramwrap{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);padding:3px 0}}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(max-width:820px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metric{border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:15px;min-width:0}
+.metric small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.metric b{font-size:clamp(20px,3vw,28px);display:block;margin:4px 0 2px}.metric span{color:var(--dim);font-size:12.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.consolegrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:16px;align-items:start}
+@media(max-width:980px){.consolegrid{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:16px;min-width:0}.sticky{position:sticky;top:18px}@media(max-width:980px){.sticky{position:static}}
+.statusbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
+@media(max-width:980px){.statusbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:10px 13px}
+.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800}
+.stat b{font-size:15px;overflow-wrap:anywhere}
+.stat.open{border-color:#14532d}.stat.open b{color:var(--good)}
+.stat.closed{border-color:#5b2432}.stat.closed b{color:var(--bad)}
+.stepnum{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#04211d;font-weight:900;font-size:14px;margin-right:8px;vertical-align:-6px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-weight:700}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line2);color:var(--text);border-radius:11px;padding:11px 12px;font-size:15px;min-width:0}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px;margin:10px 0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere;font-family:var(--mono);font-size:13px}
+.out{background:#081018;border:1px solid var(--line);border-radius:13px;padding:14px;font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap;min-height:72px;color:#c7d6e2}
+.out .ok{color:var(--good);font-weight:800}.out .no{color:var(--bad);font-weight:800}.out .warn{color:var(--accent2);font-weight:800}
+.gates{display:grid;gap:8px;margin:10px 0}
+.gate{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 12px;min-width:0}
+.gate .verdict{font-size:12px;font-weight:900;letter-spacing:.06em;padding-top:2px}.gate .verdict.pass{color:var(--good)}.gate .verdict.fail{color:var(--bad)}
+.gate b{font-size:14px;display:block}.gate span{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.decision{border-radius:13px;padding:14px 16px;font-weight:900;font-size:17px;margin-top:12px;border:1px solid var(--line)}
+.decision.open{background:#0a2418;border-color:#14532d;color:var(--good)}
+.decision.closed{background:#2a1018;border-color:#5b2432;color:var(--bad)}
+.decision small{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-top:4px}
+.states{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.state{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted);background:var(--panel2)}
+.state.active-open{border-color:#14532d;color:var(--good);font-weight:800}
+.state.active-closed{border-color:#5b2432;color:var(--bad);font-weight:800}
+.meter{height:10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--blue));transition:width .4s ease}
+ul.plain{margin:8px 0;padding-left:20px;color:var(--muted)}ul.plain b{color:var(--text)}ul.plain li{overflow-wrap:anywhere;margin:6px 0}
+.chain{display:grid;gap:10px}
+.entry{border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:12px 14px;min-width:0}
+.entry .head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:14.5px}
+.entry .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;margin-top:6px;white-space:pre-wrap}
+.entry.failed{border-color:#5b2432}.entry.ok{border-color:#1d3a2e}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,2fr) auto;gap:10px;align-items:center;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 12px;min-width:0}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
+.row .lab{font-weight:700;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.row .hash{font-family:var(--mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.row .st{font-size:12px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.st.verified{color:var(--good)}.st.unknown{color:var(--accent2)}.st.mismatch{color:var(--bad)}
+.grouphead{margin:20px 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px}
+.mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+@media(max-width:860px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .rail{position:sticky;height:auto;padding:14px 16px 10px;border-right:0;border-bottom:1px solid var(--line);gap:10px}
+ .rail .tagline,.railfoot{display:none}
+ nav.tabs{display:flex;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ nav.tabs button{flex:none;padding:10px 14px}nav.tabs button small{display:none}
+ main{padding-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+  <div class="brand"><div class="mark" aria-hidden="true">F</div><div><b>Fonsara</b><small>Two project types, one loop<br>Stellar testnet beta</small></div></div>
+  <p class="tagline">An agent <b>buys a fresh attestation</b>. The guard consumes it to decide borrow. The <b>PQ receipt</b> binds payment, attestation, and decision.</p>
+  <nav class="tabs" role="tablist" aria-label="Fonsara pages">
+    <button type="button" role="tab" id="tab-home" data-page="home" aria-controls="page-home" aria-selected="true">Home <small>loop</small></button>
+    <button type="button" role="tab" id="tab-console" data-page="console" aria-controls="page-console" aria-selected="false">Console <small>click it</small></button>
+    <button type="button" role="tab" id="tab-bridge" data-page="bridge" aria-controls="page-bridge" aria-selected="false">Bridge checkout <small>inside Fonsara</small></button>
+    <button type="button" role="tab" id="tab-record" data-page="record" aria-controls="page-record" aria-selected="false">Record <small>failures kept</small></button>
+    <button type="button" role="tab" id="tab-recorded" data-page="recorded" aria-controls="page-recorded" aria-selected="false">Recorded proof <small>31 hashes</small></button>
+    <button type="button" role="tab" id="tab-limits" data-page="limits" aria-controls="page-limits" aria-selected="false">Limits <small>honest</small></button>
+  </nav>
+  <div class="railfoot"><b>Testnet, published 25 Dec 2026.</b><br>Zero external customers, payers, testers, integrators, revenue, and moat. Mainnet future, not claimed. ZK not claimed.</div>
+</aside>
+
+<main>
+<div class="topbar">
+  <span class="pill"><b>Two types one loop</b> · testnet · simulated clicks labeled</span>
+  <span class="pill">Central data <b id="backend-pill" class="unknown">UNKNOWN</b></span>
+  <span class="pill">Testnet ledger <b id="live-pill" class="unknown">UNKNOWN</b></span>
+</div>
+
+<section class="page active" id="page-home" role="tabpanel" aria-labelledby="tab-home">
+  <div class="hero">
+    <div>
+      <div class="kicker">Attested collateral guard · agent payment · PQ receipt</div>
+      <h1>Borrow only against <span class="grad">fresh, proven reserves.</span></h1>
+      <p class="lede">Two different project types, built as one product. A lending agent <b>buys a reserve and NAV attestation refresh</b> from an attestor seller through the marketplace. Fake payment asset stops before signing. The <b>guard consumes exactly that attestation</b> and decides borrow. The <b>ML-DSA PQ receipt digest</b> binds payment hash, attestation hash, and guard decision together.</p>
+      <div class="btnrow" style="max-width:560px">
+        <button type="button" class="btn" id="btn-home-guided">Run the whole loop</button>
+        <button type="button" class="btn secondary" id="btn-home-proof">See recorded proof</button>
+      </div>
+      <div class="legend" aria-label="Data labels">
+        <span class="tag live">Live</span><span style="color:var(--muted);font-size:13px">read now from central data or testnet providers</span>
+        <span class="tag rec">Recorded</span><span style="color:var(--muted);font-size:13px">testnet hash evidence</span>
+        <span class="tag sim">Simulated</span><span style="color:var(--muted);font-size:13px">deterministic browser loop</span>
+        <span class="tag unknown">Unknown</span><span style="color:var(--muted);font-size:13px">unreadable, never upgraded</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Live data, fail closed <span class="tag live">Live</span> <span class="tag unknown">Unknown</span></h2>
+      <p>Central data is read from the same origin when a backend serves this page. The published static page has no public backend deployment, so central data stays UNKNOWN here. Horizon testnet and two Soroban RPC providers are read directly. Anything unreadable stays UNKNOWN. Recorded and simulated data never borrow a live label.</p>
+      <dl class="kv">
+        <dt>Central backend</dt><dd id="backend-state">UNKNOWN, not checked yet</dd>
+        <dt>Horizon testnet</dt><dd id="live-horizon">UNKNOWN, not checked yet</dd>
+        <dt>Soroban RPC quorum</dt><dd id="live-rpc">UNKNOWN, not checked yet</dd>
+        <dt>Last live check</dt><dd id="live-checked">never in this session</dd>
+      </dl>
+      <div class="btnrow"><button type="button" class="btn secondary" id="btn-live-refresh">Refresh live data</button></div>
+    </div>
+  </div>
+
+  <div class="diagramwrap" aria-label="Two project types one loop diagram">
+    <div class="node"><span class="num">1</span><b>Agent buys attestation API</b><span>0.01 USDC testnet price hypothesis, unvalidated. Seller is the attestor.</span></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><span class="num">2</span><b>Payment provenance gate</b><span>Fake asset blocked before signing, zero merchant signatures.</span></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><span class="num">3</span><b>Guard consumes the bundle</b><span>Fresh 3600s, coverage, oracle 200 bps, credential, provenance, LTV 50 percent.</span></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><span class="num">4</span><b>One borrow decision</b><span>Open, or stopped with the reason named. Repay and add collateral always open.</span></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><span class="num">5</span><b>PQ receipt binds it</b><span>Payment, attestation, and decision in one digest. SLA breach or closed guard, refund component.</span></div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><small>Freshness limit</small><b>3600s</b><span>then new borrows stop</span></div>
+    <div class="metric"><small>Oracle deviation</small><b>200 bps</b><span>against attested NAV</span></div>
+    <div class="metric"><small>Loan to value</small><b>50%</b><span>hard cap while open</span></div>
+    <div class="metric"><small>Customers / payers / moat</small><b>0 / 0 / 0</b><span>stated plainly, beta first</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Type one, Attested Collateral Guard <span class="tag rec">Recorded</span></h2>
+      <p>Repo and lending against a tokenized asset. Guard v2 <span class="mono">CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7</span> on Stellar testnet, spike 16 of 16 plus terminal revocation 4 of 4, 25 recorded hashes. FTEST is a self issued test asset, not a real world asset.</p>
+      <p>Fresh attestation <span class="mono">830c3f81117b19fc64a8771b0f099b42395df286232cc0502525784bc0252482</span><br>Borrow <span class="mono">a8a0e45d1625e62f6ada5bfd6c04f9dd9131bfbc3b0a2f29f171a8ac4522ac47</span></p>
+    </div>
+    <div class="card">
+      <h2>Type two, API marketplace PQ receipt <span class="tag rec">Recorded</span></h2>
+      <p>Agent payment for an API, payout split and refund as components, ML-DSA receipt verified onchain. Purchase <span class="mono">fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e</span>, PQ verify <span class="mono">3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389</span>. Fake asset purchase blocked at zero merchant signatures.</p>
+      <p>Two type digest anchored <span class="mono">ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4</span> ledger 6438548, verify true, tamper false. Anchor proves the digest was recorded, not reserve truth, customers, payer, or moat.</p>
+    </div>
+  </div>
+  <div class="notice"><b>Labels never mix.</b> Console clicks are simulated and say so on every step. Recorded proof is testnet history with hashes. Live panels only turn live when a provider answers now. Combination logic is local code with local tests. Pilot 499 dollars per month and 0.01 USDC per refresh are unvalidated price hypotheses.</div>
+</section>
+
+<section class="page" id="page-console" role="tabpanel" aria-labelledby="tab-console">
+  <div class="kicker">Console</div>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">Run two types as one loop.</h1>
+  <p class="lede">Deposit collateral, buy the attestation refresh, borrow against it, then break every gate and watch new risk stop while repay stays open. <span class="tag sim">Simulated</span> in this browser, mirroring recorded contract rules and reason codes. Nothing signs, pays, borrows, or touches a wallet here.</p>
+
+  <div class="statusbar" aria-live="polite">
+    <div class="stat closed" id="stat-guard"><small>Guard decision, simulated</small><b id="guard-state">NO_ATTESTATION</b></div>
+    <div class="stat"><small>Reason code, contract mirror</small><b id="reason-code">#1 NoAttestation</b></div>
+    <div class="stat"><small>Attestation age / freshness left</small><b id="att-age">none submitted</b></div>
+    <div class="stat"><small>Position, collateral / debt</small><b id="pos-summary">0 units / $0.00</b></div>
+    <div class="stat"><small>Attestor feed provider</small><b id="provider-state">online, simulated</b></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2>The whole loop in one run <span class="tag sim">Simulated</span></h2>
+    <p>Guided run: deposit 10 units, buy a fresh attestation for 0.01 USDC testnet hypothesis with reserves 105 dollars against 100 required, borrow 4 dollars, attestation goes stale, borrow refused, repay and add collateral while closed, fake payment asset blocked at zero merchant signatures, SLA breach refunded with borrow not attempted, tampered bundle rejected, under reserved and oracle deviation each stop borrow, buy renewal, credential and provenance gates each stop borrow, restore, borrow again. Final position collateral 15 units, debt 4 dollars, matching the recorded guard spike position. Every failure stays in the record.</p>
+    <div class="btnrow">
+      <button type="button" class="btn" id="btn-guided" data-mutating>Run guided loop</button>
+      <button type="button" class="btn secondary" id="btn-reset" data-mutating>Reset simulation</button>
+    </div>
+    <div class="states" id="state-machine" aria-label="Guard state machine">
+      <span class="state" data-state="NO_ATTESTATION">No attestation #1</span>
+      <span class="state" data-state="FRESH_OPEN">Fresh, guard open #0</span>
+      <span class="state" data-state="STALE">Stale #2</span>
+      <span class="state" data-state="UNDER_RESERVED">Under-reserved #3</span>
+      <span class="state" data-state="ORACLE_DEVIATION">Oracle deviation #4</span>
+      <span class="state" data-state="RENEWED_OPEN">Renewed, guard open #0</span>
+      <span class="state" data-state="CREDENTIAL_BLOCKED">Credential blocked, simulated gate</span>
+      <span class="state" data-state="PROVENANCE_BLOCKED">Provenance blocked, simulated gate</span>
+    </div>
+  </div>
+
+  <div class="consolegrid">
+    <div class="stack">
+      <div class="card">
+        <h2><span class="stepnum">1</span>Collateral</h2>
+        <p>The guard is bound to one asset contract, <span class="mono">CALVDZGVU2MCZC7Q433UESFSPLSEIX4RSM53GWW5UY7ZJQUEFE36SAU3</span> <span class="tag rec">Recorded</span> test asset FTEST, supply 100 units, not a real world asset. A lookalike contract is a different asset. A symbol never identifies an issuer.</p>
+        <label for="asset">Collateral asset</label>
+        <select id="asset" data-mutating>
+          <option value="official">FTEST, the contract this guard is bound to</option>
+          <option value="fake">FTEST lookalike, different contract</option>
+        </select>
+        <label for="add-amt">Units to deposit or add, max 100</label>
+        <input id="add-amt" type="number" value="10" min="0" max="100" step="1">
+        <div class="btnrow"><button type="button" class="btn" id="btn-add" data-mutating>Deposit / add collateral</button></div>
+        <dl class="kv">
+          <dt>Collateral</dt><dd id="pos-collateral">0 units</dd>
+          <dt>Value at NAV $1.00</dt><dd id="pos-value">$0.00</dd>
+          <dt>Debt</dt><dd id="pos-debt">$0.00</dd>
+          <dt>Max borrow, 50 percent LTV</dt><dd id="pos-max">$0.00</dd>
+          <dt>Headroom left</dt><dd id="pos-headroom">$0.00</dd>
+        </dl>
+        <div class="meter" aria-hidden="true"><i id="ltv-meter"></i></div>
+        <p>Debt against max borrow. Adding collateral is always allowed, guard open or closed.</p>
+        <h3>Borrower credential and asset provenance <span class="tag sim">Simulated gates</span></h3>
+        <p>Recorded guard v2 registered a self issued credential and an origin descriptor on testnet and refused borrow when each was suspended or deactivated. That is a test registry entry and descriptor hash binding, not a compliance provider and not a bridge proof. The clicks here are simulated.</p>
+        <label for="credential">Borrower credential, compliance</label>
+        <select id="credential" data-mutating>
+          <option value="valid">Valid credential, not expired</option>
+          <option value="expired">Expired credential</option>
+          <option value="revoked">Revoked credential</option>
+        </select>
+        <label for="provenance">Cross-chain provenance of the asset</label>
+        <select id="provenance" data-mutating>
+          <option value="verified">Origin verified, issuer and chain match</option>
+          <option value="mismatch">Origin mismatch, bridged copy, issuer does not match</option>
+          <option value="stale-proof">Bridge proof stale, origin not rechecked</option>
+        </select>
+        <div class="btnrow"><button type="button" class="btn secondary" id="btn-credential-renew" data-mutating>Renew borrower credential</button></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="stepnum">2</span>Buy attestation refresh API</h2>
+        <p>The lending agent pays the attestor seller through the marketplace, price 0.01 USDC testnet hypothesis, SLA 2000 ms simulated. Payment asset provenance is checked before signing. The delivered bundle carries reserves, NAV, oracle price, credential status, and origin provenance. The guard consumes that exact bundle. PQ receipt digest binds payment, attestation, and decision. Payout split 80 seller, 20 platform when delivered and open. Refund component when SLA breaches or the delivered bundle keeps borrow closed.</p>
+        <label for="payment-asset">Payment asset for the API purchase</label>
+        <select id="payment-asset" data-mutating>
+          <option value="official">Official USDC, provenance allowed</option>
+          <option value="fake">Fake USDC lookalike, blocked before signing</option>
+        </select>
+        <label for="sla-mode">Attestor seller delivery speed</label>
+        <select id="sla-mode" data-mutating>
+          <option value="fast">Inside SLA, about 180 ms simulated</option>
+          <option value="slow">SLA breach, about 2600 ms simulated</option>
+        </select>
+        <label for="reserves">Attested reserves, dollars, max 1000000</label>
+        <input id="reserves" type="number" value="105" min="0" max="1000000" step="1">
+        <label for="oracle">Oracle price per unit, dollars, max 1000</label>
+        <input id="oracle" type="number" value="1.01" min="0" max="1000" step="0.01">
+        <div class="btnrow">
+          <button type="button" class="btn" id="btn-attest" data-mutating>Buy fresh attestation</button>
+          <button type="button" class="btn secondary" id="btn-renew" data-mutating>Buy renewal attestation</button>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn danger" id="btn-tamper" data-mutating>Tamper reserves after signing</button>
+          <button type="button" class="btn danger" id="btn-wrong" data-mutating>Bundle from wrong attestor</button>
+        </div>
+        <dl class="kv">
+          <dt>Required reserves</dt><dd>$100.00, supply 100 times NAV $1.00</dd>
+          <dt>Stored attestation</dt><dd id="att-stored">none</dd>
+          <dt>Coverage</dt><dd id="att-coverage">unknown</dd>
+          <dt>Oracle deviation</dt><dd id="att-deviation">unknown</dd>
+          <dt>Attestation digest</dt><dd id="att-sig">none</dd>
+          <dt>Last purchase</dt><dd id="purchase-state">none yet, simulated</dd>
+          <dt>Merchant signatures</dt><dd id="merchant-sigs">none yet</dd>
+          <dt>PQ receipt digest, simulated</dt><dd id="receipt-digest">none yet</dd>
+        </dl>
+        <h3>Attestor feed provider <span class="tag sim">Simulated</span></h3>
+        <p>If the provider times out, the purchase does not complete, nothing new is stored, the old attestation keeps aging, and the result is UNKNOWN, never assumed fresh. Fail closed.</p>
+        <div class="btnrow"><button type="button" class="btn secondary" id="btn-provider" data-mutating>Simulate provider timeout</button></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="stepnum">3</span>Borrow, repay, fail safely</h2>
+        <p>Borrow checks payment, SLA and receipt, guard, credential, provenance, mandate, then the 50 percent LTV cap. Repay is never blocked. Try borrowing in every closed state and watch the refusal land in the record with its reason.</p>
+        <label for="borrow-amt">Borrow amount, dollars, max 1000</label>
+        <input id="borrow-amt" type="number" value="4" min="0" max="1000" step="1">
+        <label for="repay-amt">Repay amount, dollars, max 1000</label>
+        <input id="repay-amt" type="number" value="1" min="0" max="1000" step="1">
+        <label for="mandate-cap">Borrower spending mandate cap per borrow, dollars, simulated</label>
+        <input id="mandate-cap" type="number" value="5" min="0" max="1000" step="0.5">
+        <div class="btnrow">
+          <button type="button" class="btn" id="btn-borrow" data-mutating>Borrow</button>
+          <button type="button" class="btn secondary" id="btn-repay" data-mutating>Repay</button>
+        </div>
+        <h3 style="margin-top:18px">Delivered bundle failure shapes</h3>
+        <div class="btnrow">
+          <button type="button" class="btn danger" id="btn-under" data-mutating>Under-reserved, $90</button>
+          <button type="button" class="btn danger" id="btn-deviation" data-mutating>Oracle deviation, $1.10</button>
+        </div>
+        <h3 style="margin-top:18px">Simulated clock</h3>
+        <p>Attestation age ticks in real seconds. Advance the clock past 3600 seconds and watch the guard close by itself.</p>
+        <div class="btnrow">
+          <button type="button" class="btn secondary" id="btn-clock-10m" data-mutating>Advance 10 minutes</button>
+          <button type="button" class="btn secondary" id="btn-clock-61m" data-mutating>Advance 61 minutes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack sticky">
+      <div class="card">
+        <h2>One borrow decision, eight gates</h2>
+        <p>Not separate features and not two products side by side. Payment and receipt gates come from type two, guard gates from type one, all feeding the same borrow, repay, and renewal decision. ZK is not claimed. The PQ receipt here is a simulated digest binding, the recorded ML-DSA verify hash is under Recorded proof.</p>
+        <div class="gates" id="decision-gates"></div>
+        <div class="decision closed" id="decision-verdict">DECISION: NEW BORROWS STOPPED<small>blocked by: NoAttestation · repay and add collateral: always open</small></div>
+      </div>
+      <div class="card">
+        <h2>Last result <span class="tag sim">Simulated</span></h2>
+        <div class="out" id="out-main" aria-live="polite">Nothing yet. Run the guided loop, or deposit collateral and buy a fresh attestation.</div>
+        <h3 style="margin-top:18px">Why this loop, not a listing decision</h3>
+        <ul class="plain">
+          <li><b>Reserves move.</b> Backed at listing is not backed forever, and nobody re-checks by hand every hour.</li>
+          <li><b>Proof is bought fresh.</b> The agent pays for the refresh it consumes, fake payment stops at zero signatures.</li>
+          <li><b>Stopping borrows is not freezing users.</b> Only new risk stops. Repay and add collateral stay open.</li>
+          <li><b>Failures are kept.</b> Refused borrows, blocked payments, SLA breaches, and rejected bundles stay in the hash chained record.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-bridge" role="tabpanel" aria-labelledby="tab-bridge">
+  <div class="kicker">Bridge checkout, inside Fonsara</div>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">Quote, fee, slippage, expiry, record. No outside platform page.</h1>
+  <p class="lede">Four routes into a Stellar testnet stablecoin, checked out <b>inside this Fonsara web surface</b>: rupiah through an anchor onramp descriptor, and Solana, BNB Chain, and Ethereum USDC with cross chain provenance descriptors. A deterministic testnet adapter prices the quote so every number can be tested and repeated.</p>
+  <div class="notice"><b>Simulated testnet adapter, not a real bridge.</b> Anchor partner, bridge operator, live rate, KYC, source chain finality, and settlement are UNKNOWN. Wallet connection is non custody with a deterministic mock signer, simulated, no secret is ever asked for. The fixture rate moves no funds, bridge signatures stay 0, and mainnet is a future matter, not claimed. Anything unknown, mismatched, expired, or tampered fails closed as BLOCKED_UNKNOWN and stays in the record.</div>
+  <div class="statusbar" aria-label="Bridge checkout status">
+    <div class="stat closed" id="bridge-stat-status"><small>Checkout status</small><b id="bridge-status">NO_QUOTE</b></div>
+    <div class="stat"><small>Net to Stellar testnet USDC</small><b id="bridge-net">none yet</b></div>
+    <div class="stat"><small>Minimum received</small><b id="bridge-min">none yet</b></div>
+    <div class="stat"><small>Quote expiry</small><b id="bridge-expiry">none yet</b></div>
+    <div class="stat"><small>Bridge signatures</small><b id="bridge-sigs">0</b></div>
+  </div>
+  <div class="consolegrid">
+    <div class="stack">
+      <div class="card">
+        <h2><span class="stepnum">1</span>Route and amount</h2>
+        <label for="bridge-route">Route, all end at USDC on Stellar testnet</label>
+        <select id="bridge-route" data-bridge-mutating>
+          <option value="idr_anchor_onramp">Rupiah anchor onramp, IDR to USDC</option>
+          <option value="solana_usdc_bridge">Solana USDC cross chain provenance to USDC</option>
+          <option value="bnb_usdc_bridge">BNB Chain USDC cross chain provenance to USDC</option>
+          <option value="eth_usdc_bridge">Ethereum USDC cross chain provenance to USDC</option>
+        </select>
+        <label for="bridge-amount" id="bridge-amount-label">Amount in, rupiah</label>
+        <input id="bridge-amount" type="number" value="1600000" min="0" step="any">
+        <label for="bridge-slippage">Your maximum slippage, basis points</label>
+        <input id="bridge-slippage" type="number" value="100" min="0" max="1000" step="1">
+        <label for="bridge-adapter">Adapter state</label>
+        <select id="bridge-adapter" data-bridge-mutating>
+          <option value="simulated_ready">Deterministic testnet adapter, simulated ready</option>
+          <option value="UNKNOWN">Adapter UNKNOWN, must fail closed</option>
+        </select>
+        <div id="bridge-provenance-fields" hidden>
+          <label for="bridge-operator">Provenance bridge descriptor</label>
+          <select id="bridge-operator" data-bridge-mutating>
+            <option value="fonsara-testnet-bridge-descriptor-1">Allowlisted testnet descriptor</option>
+            <option value="unknown-bridge">Unknown bridge, must fail closed</option>
+          </select>
+          <label for="bridge-source-tx" id="bridge-source-tx-label">Source transaction descriptor, simulated fixture, not a real transaction</label>
+          <input id="bridge-source-tx" type="text" value="55555555555555555555555555555555555555555555555555555555555555555555555555555555555555" autocomplete="off" spellcheck="false">
+          <p id="bridge-origin-note">Origin chain solana:devnet, origin asset USDC. Descriptor shape and allowlist are checked here. Whether a source transaction exists or finalized on the source chain is UNKNOWN, this page reads no source chain.</p>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn" id="btn-bridge-quote" data-bridge-mutating>Get quote</button>
+          <button type="button" class="btn secondary" id="btn-bridge-confirm" data-bridge-mutating>Confirm checkout</button>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn danger" id="btn-bridge-expire" data-bridge-mutating>Simulate quote expiry</button>
+          <button type="button" class="btn secondary" id="btn-bridge-verify">Verify record chain</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="stepnum">2</span>Wallet, non custody mock signer</h2>
+        <p>Fonsara holds no key and never asks for a secret, seed, or private key. This page uses a deterministic mock signer, labeled not cryptographic, so the user signature step can be tested. A real wallet flow is future and not claimed.</p>
+        <dl class="kv">
+          <dt>Wallet status</dt><dd id="bridge-wallet-status">not connected</dd>
+          <dt>Address descriptor</dt><dd id="bridge-wallet-address">none yet</dd>
+          <dt>Intent signature</dt><dd id="bridge-wallet-intent">unsigned</dd>
+        </dl>
+        <div class="btnrow">
+          <button type="button" class="btn secondary" id="btn-bridge-wallet" data-bridge-mutating>Connect mock wallet</button>
+          <button type="button" class="btn secondary" id="btn-bridge-sign" data-bridge-mutating>Sign checkout intent</button>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn" id="btn-bridge-pay-refresh" data-bridge-mutating>Pay attestation refresh API, 0.01 USDC</button>
+        </div>
+        <p>After a completed simulated checkout, the net USDC can pay the attestation refresh API price as a simulated payment record binding the checkout record hash. Price is an unvalidated hypothesis.</p>
+      </div>
+      <div class="card">
+        <h2><span class="stepnum">3</span>Quote, exactly as priced</h2>
+        <dl class="kv">
+          <dt>Route</dt><dd id="bridge-q-route">none yet</dd>
+          <dt>Fixture rate</dt><dd id="bridge-q-rate">none yet, real rate UNKNOWN</dd>
+          <dt>Gross</dt><dd id="bridge-q-gross">none yet</dd>
+          <dt>Fee</dt><dd id="bridge-q-fee">none yet</dd>
+          <dt>Slippage expected / your max</dt><dd id="bridge-q-slippage">none yet</dd>
+          <dt>Net / minimum received</dt><dd id="bridge-q-net">none yet</dd>
+          <dt>Issued / expires</dt><dd id="bridge-q-expiry">none yet</dd>
+          <dt>Quote hash</dt><dd id="bridge-q-hash">none yet</dd>
+          <dt>Unknowns kept open</dt><dd id="bridge-q-unknowns">anchor partner, bridge operator, live rate, settlement</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="stack sticky">
+      <div class="card">
+        <h2>Checkout result</h2>
+        <div class="out" id="bridge-out" aria-live="polite">Nothing yet. Get a quote, then confirm. A completed checkout here is a simulated testnet record only.</div>
+        <dl class="kv">
+          <dt>Record entries</dt><dd id="bridge-chain-count">0</dd>
+          <dt>Blocked entries kept</dt><dd id="bridge-chain-blocked">0</dd>
+          <dt>Chain head</dt><dd id="bridge-chain-head">none</dd>
+          <dt>Chain verification</dt><dd id="bridge-chain-verify">not run yet</dd>
+          <dt>Backend mirror, local backend only, not called from this published static page</dt><dd>POST /v1/bridge/wallet/connect, /v1/bridge/quotes, /v1/bridge/checkouts, /v1/bridge/records/{hash}/pay-refresh, same adapter, indexer hash chain</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Record hash chain</h3>
+        <p>Every quote and confirmation, including BLOCKED_UNKNOWN, appends one hash linked entry. Editing an entry breaks verification.</p>
+        <div class="chain" id="bridge-chain-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-record" role="tabpanel" aria-labelledby="tab-record">
+  <div class="kicker">Record</div>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">Failures stay in the record.</h1>
+  <p class="lede">Every console action, success or failure, appends one entry chained to the previous entry hash. Edit or drop an entry and verification breaks. <span class="tag sim">Simulated</span> local browser record, not an onchain record. Recorded testnet history is on the next page.</p>
+  <div class="card">
+    <dl class="kv">
+      <dt>Entries</dt><dd id="chain-count">0</dd>
+      <dt>Failed entries kept</dt><dd id="chain-failed">0</dd>
+      <dt>Chain head</dt><dd id="chain-head">none</dd>
+      <dt>Verification</dt><dd id="chain-verify-state">not run yet</dd>
+    </dl>
+    <div class="btnrow">
+      <button type="button" class="btn" id="btn-verify-chain">Verify chain</button>
+      <button type="button" class="btn secondary" id="btn-export-chain">Export record JSON</button>
+    </div>
+    <div class="chain" id="chain-list" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="page" id="page-recorded" role="tabpanel" aria-labelledby="tab-recorded">
+  <div class="kicker">Recorded proof</div>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">31 testnet hashes, both types, one anchor.</h1>
+  <p class="lede">Real Stellar testnet transactions. Type one guard v2, 25 hashes. Type two API marketplace PQ receipt, 5 hashes. Two type digest anchor, 1 hash. Refused borrows and the blocked fake purchase were proven by simulation and verdict records returning the exact error, so they have no transaction hash and none is invented.</p>
+  <div class="card">
+    <h2>Verify with provider quorum <span class="tag live">Live</span> <span class="tag rec">Recorded</span></h2>
+    <p>Each hash is read back from Horizon testnet and two Soroban RPC providers, read only, no login, no signing, no mainnet. A row turns VERIFIED only when at least two providers agree on hash, successful status, and recorded ledger, and the transaction envelope XDR is present with a valid envelope discriminant. One provider alone is UNKNOWN. Disagreement is MISMATCH. Timeout stays UNKNOWN. Fail closed, never assumed.</p>
+    <div class="btnrow"><button type="button" class="btn" id="btn-verify-recorded">Verify 31 recorded hashes, quorum</button></div>
+    <dl class="kv">
+      <dt>Verification</dt><dd id="recorded-summary">not run yet in this browser session</dd>
+      <dt>Guard terminal check</dt><dd>node scripts/verify-recorded-hashes.mjs</dd>
+      <dt>Central backend</dt><dd id="backend-state-2">UNKNOWN, not checked yet</dd>
+    </dl>
+    <div id="recorded-groups"></div>
+    <h3 style="margin-top:20px">What this proves, and what it does not</h3>
+    <ul class="plain">
+      <li><b>Proves:</b> each type ran on Stellar testnet with hashes, the guard enforces signature, freshness, coverage, deviation, credential, and origin before borrow, the marketplace settled, split payout, refunded on SLA breach, blocked fake at zero signatures, and verified an ML-DSA receipt onchain, and the two type digest was anchored with verify true and tamper false.</li>
+      <li><b>Does not prove:</b> a real world asset, real offchain reserves, a production attestor, API quality, signer recognition, custody, debt transfer, market liquidation, redemption against real reserves, an oracle network, ZK, mainnet, a customer, a payer, or a moat. Positions are a guard ledger. Agent, merchant, seller, attestor, and PQ signer were staging accounts.</li>
+      <li><b>An attestation is only as good as its signer.</b> The guard checks signature, math, and clock. It cannot prove reserves sit in a bank account.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page" id="page-limits" role="tabpanel" aria-labelledby="tab-limits">
+  <div class="kicker">Limits</div>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">Honest limits, stated plainly.</h1>
+  <div class="grid">
+    <div class="card">
+      <h2>What is zero, and what is not claimed</h2>
+      <ul class="plain">
+        <li><b>Zero external customers, payers, testers, integrators, and revenue.</b> No moat yet. Pilot 499 dollars per month and 0.01 USDC per attestation refresh are unvalidated hypotheses, not market prices.</li>
+        <li><b>No real world asset.</b> FTEST is a self issued testnet token backed by nothing. The pattern is proven, the asset is not real.</li>
+        <li><b>Testnet and local only.</b> Mainnet is a future matter and is not claimed. No custody, no wallet, no login is asked for anywhere on this site.</li>
+        <li><b>No zero knowledge proof</b> is claimed or used. A hash is not ZK, ed25519 is not post quantum, and the PQ receipt gives no privacy. Payer, payee, asset, and amount stay public. Stellar transaction signatures remain Ed25519.</li>
+        <li><b>Credential and provenance on this site are simulated gates.</b> Recorded guard v2 used a self issued credential registry and origin descriptor binding. No compliance provider, bridge proof, or other chain verification is claimed. In the recorded guard the oracle price is signed inside the attestation, not read from an independent oracle network.</li>
+        <li><b>Bridge checkout is a deterministic testnet adapter inside this site.</b> Rupiah anchor onramp and Solana, BNB Chain, and Ethereum provenance routes quote fee, slippage, and expiry, take a non custody mock wallet signature, seal a simulated record hash chain, and can pay the attestation refresh API simulated. Anchor partner, bridge operator, live rate, source finality, and settlement are UNKNOWN, bridge signatures stay 0, no secret is asked for, and no real bridge or mainnet is claimed.</li>
+        <li><b>Combination logic is local code</b> with local tests. Both type hashes are recorded, the anchored digest binds them, and website clicks are simulated. Do not read the anchor as proof of reserve truth or API quality.</li>
+        <li><b>Authority and exit, bounded:</b> a recorded testnet exit run, 19 of 19 checks and 30 transaction contents verified separately in evidence, named mint, freeze, and clawback PRESENT for the test asset, seized 4.2 guard ledger units in liquidation, and ran redeem, freeze, unfreeze, and clawback. That is a guard ledger on a self issued test asset, not market liquidation, redemption against real reserves, custody, or debt transfer. Authority of any real issuer beyond supplied evidence stays UNKNOWN, never SAFE. Admin is trusted, no multisig, no timelock. No audit is claimed.</li>
+        <li><b>Innovation is composition.</b> Marketplace, refund, PQ receipt, attestation, and collateral guard each exist elsewhere. The candidate is the enforcement loop joining them on Stellar, and composition alone is not a moat.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h3>Who would pay, honestly untested</h3>
+        <p>The payer hypothesis is a lending, repo, or vault protocol accepting tokenized collateral, or a borrower agent paying per attestation refresh, then a small RWA issuer that wants its asset accepted. Stellar direction for 2027 is putting assets to work, including tokenized fund shares posted as collateral and financed in repo. Still a hypothesis until one outside protocol, issuer, or agent runs it and pays.</p>
+      </div>
+      <div class="card">
+        <h3>What would make it real</h3>
+        <ul class="plain">
+          <li>One small RWA issuer, lending protocol, or borrower agent in beta, outside the builder.</li>
+          <li>A real signed attestation feed bought and checked by someone who did not build it.</li>
+          <li>The guard closing on a real stale attestation in public, with the failed record kept.</li>
+          <li>One payer signal with a price accepted, countered, or rejected with a reason. No signal, market claim dropped.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Fonsara, two project types one loop, published 25 Dec 2026 night WIB, testnet only. Simulated steps run in your browser and are labeled simulated. Recorded proof is Stellar testnet history with hashes. Live panels read central data when a backend serves this page and testnet providers now, or stay UNKNOWN. Zero external customers, payers, and moat so far.</footer>
+</main>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const PARAMS={supply:100,nav:1,maxAgeSecs:3600,maxDeviationBps:200,ltv:0.5,priceUsdc:"0.01",slaMs:2000,sellerShareBps:8000};
+const REASONS={0:"Open",1:"NoAttestation",2:"StaleAttestation",3:"UnderReserved",4:"OracleDeviation"};
+const PAGES=new Set(["home","console","bridge","record","recorded","limits"]);
+const HASH_RE=/^[0-9a-f]{64}$/;
+const RECORDED_GROUPS=[
+ ["Type one, Attested Collateral Guard, 25 hashes",[
+  ["Test asset upload","55e586a320c0f583a46f19be8e3af9c2395f89f330324a8aab414e920861c121",6436469],
+  ["Test asset create","f4a8db15092645e876e76938b95623a217082d1e457a96b54a7645446d3d1d3c",6436470],
+  ["Mint supply 100 FTEST","bab51f2376e295d95eada072fb0cb93b8f3f38460ecf26ea1d5fdbf5d87aab33",6436471],
+  ["Guard v2 upload","56c4bde0e5c68585bafdd128888e68393c4594dad664070a517e483b72616f9e",6436472],
+  ["Guard v2 create","133214b157affbf1bd79e9c785f69468b76f4cbb93e9b9384884b44d46cb1558",6436473],
+  ["Register credential, self issued","e487c39d40f80b907af8e20f6f919cb9ff025f3efc710a39a48cb06de763b14e",6436474],
+  ["Register origin descriptor","8a6df2dc3fdeb6d138466b9d8d4d9e060dcda5bbb3316358a1b712dbb7117cf3",6436475],
+  ["Deposit collateral 10 units","017539ced236b6aeb19ec421f6eb4d477a02123d8deab5478d306f10b32e661f",6436476],
+  ["Fresh attestation, reserves $105","830c3f81117b19fc64a8771b0f099b42395df286232cc0502525784bc0252482",6436477],
+  ["Borrow $4 while fresh","a8a0e45d1625e62f6ada5bfd6c04f9dd9131bfbc3b0a2f29f171a8ac4522ac47",6436478],
+  ["Stale attestation stored","e77e51071391a1b201dae6c33033ada6285951a37c2fa061e80e240a31cf011f",6436479],
+  ["Repay $1 while stale","e26afa7cd7ddef7160605b472f39216549dfc71b3d1287151a1b50d882ce4141",6436481],
+  ["Add 5 units while stale","27a1e4d540e02868c8b02d5f30a5c822eb7dbe896ccce09e85c35222ce9b19a0",6436482],
+  ["Under-reserved attestation, $90","83efd02762686b1ac6ab6ba27ac106da09d4e8e9c1956fd3b03d66f536927a22",6436483],
+  ["Oracle deviation attestation, $1.10","5ab8524f15cbbf8ee9137aec5dbd2a4180de446f176b0fbff265d565068264c7",6436484],
+  ["Renewal attestation","232300aba80422aab078270ad599e12890939dae780f00e91d1cfcdf13cbc662",6436485],
+  ["Borrow $1 after renewal","4d5c6a277ff95748bda180b480f385ebc9318e65ddf7993408de3b6259b7f7e1",6436486],
+  ["Suspend credential","7d8c05922c25dc956a599a96498c91717ccba0bcb1e0c0720ceefaf1c5fb50f2",6436487],
+  ["Reinstate credential","a2af12ac1d8b6f89f03a82933339eda61778db58dd97ae4cd56a9e205dc14537",6436488],
+  ["Attestation after credential renewal","a75952e31f0aa4e79b65210725e42375598296ad6c3f285f3144d96f2a2b416c",6436489],
+  ["Deactivate origin","081b3fab9376863b61d022f06a0fd68f51f112cf26fffb699efcafb73582ded7",6436490],
+  ["Reactivate origin","b1aa28a10dcd3fa571c05458fb33a2af855d559345b32b9993720d0815a92786",6436491],
+  ["Attestation after origin renewal","7266872831d88ca166eb937c02e2f99472d2c49897d1c2e253374dc2d230a188",6436492],
+  ["Revoke credential, terminal","1046810e5926be25e7650ab6762a3b889bbea143556ab13050cd81193ff5c9e0",6436496],
+  ["Repay after revoke","100b8b901a41587cecb57c9e0ef1f9a9335372ed15d98d316a611637d4c76449",6436497]
+ ]],
+ ["Type two, API marketplace agent payment PQ receipt, 5 hashes",[
+  ["API purchase, official USDC settles","fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e",6422550],
+  ["Seller payout split, 80 percent","9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015",6422551],
+  ["PQ receipt ML-DSA verify onchain","3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389",6422552],
+  ["Slow API purchase, SLA breach","8688c55330b9fa6070deaee8afd1818224f9343958f09c1586638467a0112f1b",6422554],
+  ["SLA breach refund component","3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e",6422555]
+ ]],
+ ["Two types one loop anchor, 1 hash",[
+  ["Two type digest anchored, verify true tamper false","ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4",6438548]
+ ]]
+];
+const RECORDED=RECORDED_GROUPS.flatMap(g=>g[1]);
+let S;
+function freshState(){return{collateral:0,debt:0,att:null,providerTimeout:false,offsetSecs:0,startReal:Date.now(),chain:[],queue:Promise.resolve(),renewed:false,prevReason:1,guidedRunning:false,credential:"valid",provenance:"verified",purchase:null,nonce:0};}
+S=freshState();
+const simNow=()=>Math.floor((Date.now()-S.startReal)/1000)+S.offsetSecs;
+const money=n=>"$"+Number(n).toFixed(2);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const bounded=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+async function digest(text){
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+  let h1=0x811c9dc5,h2=0x01000193;for(let i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),16777619);h2=Math.imul(h2+text.charCodeAt(i),31);}
+  return ((h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0")).repeat(4).slice(0,64);
+}
+// Operation lock. Every mutating click is serialized, so a fast double
+// click, a select change, the stale ticker, and the guided loop can
+// never interleave halfway through an async digest or record append.
+let opQueue=Promise.resolve();
+function runOp(fn){
+  const job=()=>fn();
+  opQueue=opQueue.then(job,job);
+  return opQueue;
+}
+function setMutatingEnabled(on){
+  document.querySelectorAll("[data-mutating]").forEach(el=>{el.disabled=!on;});
+}
+function evaluate(){
+  if(!S.att)return{state:"NO_ATTESTATION",reasonCode:1,open:false,age:null,coverage:null,devBps:null,required:PARAMS.supply*PARAMS.nav};
+  const age=Math.max(0,simNow()-S.att.issuedAt);
+  const required=PARAMS.supply*S.att.nav;
+  const coverage=S.att.reserves/required*100;
+  const devBps=Math.round(Math.abs(S.att.oracle-S.att.nav)/S.att.nav*10000);
+  let reasonCode=0,state=S.renewed?"RENEWED_OPEN":"FRESH_OPEN";
+  if(age>PARAMS.maxAgeSecs){reasonCode=2;state="STALE";}
+  else if(S.att.reserves<required){reasonCode=3;state="UNDER_RESERVED";}
+  else if(devBps>PARAMS.maxDeviationBps){reasonCode=4;state="ORACLE_DEVIATION";}
+  return{state,reasonCode,open:reasonCode===0,age,coverage,devBps,required};
+}
+function gates(){
+  const ev=evaluate();
+  const assetOk=$("asset")?$("asset").value==="official":true;
+  const purchase=S.att&&S.att.purchase?S.att.purchase:null;
+  const borrowAmt=parseFloat(($("borrow-amt")||{}).value);
+  const mandateCap=parseFloat(($("mandate-cap")||{}).value);
+  return[
+    {name:"Payment asset provenance, type two",pass:!!purchase&&purchase.merchantSignatures>=1,note:purchase?("official USDC allowed, merchant signatures "+purchase.merchantSignatures+", simulated"):"no attestation purchase consumed yet, fake asset stops at 0 signatures",kind:"simulated, recorded type two"},
+    {name:"Attestation API SLA and PQ receipt",pass:!!purchase&&purchase.elapsedMs<=PARAMS.slaMs&&HASH_RE.test(purchase.receiptDigest||""),note:purchase?("delivered in "+purchase.elapsedMs+" ms of "+PARAMS.slaMs+" ms SLA, receipt digest bound, simulated"):"no delivered bundle yet, SLA breach refunds and borrow is not attempted",kind:"simulated, recorded type two"},
+    {name:"RWA collateral, guard bound asset",pass:assetOk&&S.collateral>0,note:assetOk?(S.collateral>0?S.collateral+" units deposited":"no collateral yet"):"lookalike asset refused",kind:"contract mirror"},
+    {name:"Reserve attestation fresh and covering",pass:!!S.att&&ev.age<=PARAMS.maxAgeSecs&&S.att.reserves>=ev.required,note:S.att?("age "+ev.age+"s of "+PARAMS.maxAgeSecs+"s, coverage "+ev.coverage.toFixed(1)+" percent"):"no attestation stored",kind:"contract mirror"},
+    {name:"Oracle price against NAV",pass:!!S.att&&ev.devBps<=PARAMS.maxDeviationBps,note:S.att?(ev.devBps+" bps, limit "+PARAMS.maxDeviationBps+" bps"):"no attestation stored",kind:"contract mirror"},
+    {name:"Borrower credential, compliance",pass:S.credential==="valid",note:S.credential,kind:"simulated gate"},
+    {name:"Cross-chain provenance",pass:S.provenance==="verified",note:S.provenance,kind:"simulated gate"},
+    {name:"Borrower spending mandate",pass:bounded(mandateCap,0,1000)&&(!Number.isFinite(borrowAmt)||borrowAmt<=mandateCap),note:"cap "+money(bounded(mandateCap,0,1000)?mandateCap:0)+" per borrow, checked against the amount",kind:"simulated component"}
+  ];
+}
+function overall(){
+  const ev=evaluate();
+  if(!S.att||!S.att.purchase)return{open:false,state:ev.state,reasonCode:ev.reasonCode,blockedBy:REASONS[ev.reasonCode]};
+  if(!ev.open)return{open:false,state:ev.state,reasonCode:ev.reasonCode,blockedBy:REASONS[ev.reasonCode]};
+  if(S.credential!=="valid")return{open:false,state:"CREDENTIAL_BLOCKED",reasonCode:ev.reasonCode,blockedBy:"borrower credential "+S.credential+" (simulated gate)"};
+  if(S.provenance!=="verified")return{open:false,state:"PROVENANCE_BLOCKED",reasonCode:ev.reasonCode,blockedBy:"cross-chain provenance "+S.provenance+" (simulated gate)"};
+  return{open:true,state:ev.state,reasonCode:0,blockedBy:null};
+}
+// XSS discipline. No innerHTML anywhere in this page. Every dynamic
+// string reaches the DOM through textContent, so a value coming from
+// an input, a select, a provider, or the central backend can never
+// become markup.
+function show(text,tone){
+  const out=$("out-main");out.textContent="";
+  const lines=String(text).split("\n");
+  lines.forEach((line,i)=>{
+    if(i===0&&tone){const s=document.createElement("span");s.className=tone;s.textContent=line;out.append(s);}
+    else out.append(document.createTextNode(line));
+    if(i<lines.length-1)out.append(document.createTextNode("\n"));
+  });
+}
+function record(action,result,detail){
+  const job=async()=>{
+    const seq=S.chain.length;
+    const prev=seq===0?"0".repeat(64):S.chain[seq-1].hash;
+    const ev=overall();
+    const entry={seq,simT:simNow(),action,result,detail,stateAfter:ev.state,reasonCode:ev.reasonCode,prev};
+    entry.hash=await digest([prev,seq,entry.simT,action,result,detail,ev.state,ev.reasonCode].join("|"));
+    S.chain.push(entry);renderChain();return entry;
+  };
+  S.queue=S.queue.then(job,job);
+  return S.queue;
+}
+function renderChain(){
+  $("chain-count").textContent=String(S.chain.length);
+  $("chain-failed").textContent=String(S.chain.filter(e=>e.result==="FAILED").length);
+  $("chain-head").textContent=S.chain.length?S.chain[S.chain.length-1].hash:"none";
+  const list=$("chain-list");list.textContent="";
+  for(const e of S.chain){
+    const div=document.createElement("div");
+    div.className="entry "+(e.result==="FAILED"?"failed":"ok");
+    const head=document.createElement("div");head.className="head";
+    const title=document.createElement("span");title.textContent="#"+e.seq+" "+e.action;
+    const tag=document.createElement("span");tag.className="tag sim";tag.textContent=e.result;
+    const st=document.createElement("span");st.textContent="state after: "+e.stateAfter+" (reason #"+e.reasonCode+")";
+    head.append(title,tag,st);
+    const meta=document.createElement("div");meta.className="meta";
+    meta.textContent=e.detail+"\nsim time T+"+e.simT+"s\nprev "+e.prev+"\nhash "+e.hash;
+    div.append(head,meta);list.append(div);
+  }
+}
+function render(){
+  const ev=evaluate();const ov=overall();
+  $("guard-state").textContent=ov.state+(ov.open?", borrowing allowed":", new borrows stopped");
+  $("stat-guard").className="stat "+(ov.open?"open":"closed");
+  const gatesEl=$("decision-gates");gatesEl.textContent="";
+  for(const g of gates()){
+    const row=document.createElement("div");row.className="gate";
+    const verdict=document.createElement("span");verdict.className="verdict "+(g.pass?"pass":"fail");verdict.textContent=g.pass?"PASS":"FAIL";
+    const mid=document.createElement("div");
+    const name=document.createElement("b");name.textContent=g.name;
+    const note=document.createElement("span");note.textContent=g.note;
+    mid.append(name,note);
+    const kind=document.createElement("span");kind.className="tag sim";kind.textContent=g.kind;
+    row.append(verdict,mid,kind);gatesEl.append(row);
+  }
+  const verdictEl=$("decision-verdict");
+  verdictEl.className="decision "+(ov.open?"open":"closed");
+  verdictEl.textContent="";
+  verdictEl.append(document.createTextNode(ov.open?"DECISION: BORROW OPEN":"DECISION: NEW BORROWS STOPPED"));
+  const small=document.createElement("small");
+  small.textContent="blocked by: "+(ov.blockedBy||"nothing")+" · repay and add collateral: always open";
+  verdictEl.append(small);
+  $("reason-code").textContent="#"+ev.reasonCode+" "+REASONS[ev.reasonCode];
+  $("att-age").textContent=S.att?(ev.age+"s old, "+Math.max(0,PARAMS.maxAgeSecs-ev.age)+"s of freshness left"):"none submitted";
+  $("pos-summary").textContent=S.collateral+" units / "+money(S.debt)+" debt";
+  $("provider-state").textContent=S.providerTimeout?"timeout, simulated, fail closed":"online, simulated";
+  $("btn-provider").textContent=S.providerTimeout?"Restore provider":"Simulate provider timeout";
+  const value=S.collateral*PARAMS.nav,max=value*PARAMS.ltv;
+  $("pos-collateral").textContent=S.collateral+" units";
+  $("pos-value").textContent=money(value);
+  $("pos-debt").textContent=money(S.debt);
+  $("pos-max").textContent=money(max);
+  $("pos-headroom").textContent=money(Math.max(0,max-S.debt));
+  $("ltv-meter").style.width=(max>0?Math.min(100,S.debt/max*100):0)+"%";
+  $("att-stored").textContent=S.att?("reserves "+money(S.att.reserves)+", NAV "+money(S.att.nav)+", oracle "+money(S.att.oracle)+", issued T+"+S.att.issuedAt+"s"):"none";
+  $("att-coverage").textContent=S.att?ev.coverage.toFixed(1)+" percent of required "+money(ev.required):"unknown";
+  $("att-deviation").textContent=S.att?ev.devBps+" bps, limit "+PARAMS.maxDeviationBps+" bps":"unknown";
+  $("att-sig").textContent=S.att?S.att.sig:"none";
+  $("purchase-state").textContent=S.purchase?S.purchase.outcome+", "+S.purchase.elapsedMs+" ms, payment "+(S.purchase.paymentHash||"none, blocked before signing"):"none yet, simulated";
+  $("merchant-sigs").textContent=S.purchase?String(S.purchase.merchantSignatures):"none yet";
+  $("receipt-digest").textContent=S.purchase&&S.purchase.receiptDigest?S.purchase.receiptDigest:"none yet";
+  document.querySelectorAll("#state-machine .state").forEach(chip=>{
+    chip.className="state"+(chip.dataset.state===ov.state?(ov.open?" active-open":" active-closed"):"");
+  });
+  return ev;
+}
+async function addCollateral(units,asset){
+  if(asset!=="official"){
+    await record("ADD_COLLATERAL","FAILED","Lookalike asset refused. This guard is bound to CALVDZGVU2MCZC7Q433UESFSPLSEIX4RSM53GWW5UY7ZJQUEFE36SAU3, a lookalike contract is a different asset.");
+    show("REFUSED, ASSET MISMATCH, simulated\nlookalike contract is not the asset this guard is bound to\ncollateral unchanged: "+S.collateral+" units","no");render();return false;
+  }
+  if(!bounded(units,0.000001,100)||S.collateral+units>100){
+    await record("ADD_COLLATERAL","FAILED","Invalid amount or above supply 100, contract error #7 InvalidAmount mirror.");
+    show("REFUSED, units must be above zero and total at most supply 100, Contract #7 mirror","no");render();return false;
+  }
+  S.collateral+=units;
+  await record("ADD_COLLATERAL","OK","Added "+units+" units. Collateral now "+S.collateral+" units, debt "+money(S.debt)+". Allowed in every guard state.");
+  show("COLLATERAL ADDED, simulated, always open\nadded: "+units+" units\ncollateral now: "+S.collateral+" units\nmax borrow at 50 percent LTV: "+money(S.collateral*PARAMS.nav*PARAMS.ltv),"ok");
+  render();return true;
+}
+async function buyAttestation(opts){
+  const label=opts.label||"BUY_ATTESTATION";
+  const paymentAsset=opts.paymentAsset||$("payment-asset").value;
+  const slaMode=opts.slaMode||$("sla-mode").value;
+  if(opts.source==="feed"&&S.providerTimeout){
+    await sleep(900);
+    S.purchase={outcome:"provider_timeout_unknown",elapsedMs:0,merchantSignatures:0,paymentHash:null,receiptDigest:null};
+    await record(label,"FAILED","Attestor feed provider timeout. Purchase did not complete, result UNKNOWN, nothing stored, previous attestation keeps aging. Fail closed.");
+    show("PROVIDER TIMEOUT, UNKNOWN, simulated\npurchase did not complete, no new attestation stored, nothing assumed fresh\nstored attestation: "+(S.att?"previous one, still aging":"none")+"\nguard state: "+evaluate().state,"warn");
+    render();return false;
+  }
+  if(paymentAsset!=="official"){
+    S.purchase={outcome:"payment_blocked",elapsedMs:0,merchantSignatures:0,paymentHash:null,receiptDigest:null};
+    await record(label,"FAILED","Fake payment asset blocked before signing, merchant signatures 0. No payment hash, no attestation consumed, borrow not attempted. Repay and add collateral stay open.");
+    show("PAYMENT BLOCKED, simulated\nfake USDC lookalike stopped before signing\nmerchant signatures: 0\nattestation consumed: none\nborrow attempted: no\nrepay and add collateral: still open","no");
+    render();return false;
+  }
+  if(!bounded(opts.reserves,0,1000000)||!bounded(opts.oracle,0.000001,1000)){
+    await record(label,"FAILED","Invalid attestation values, contract error #8 InvalidAttestationValues mirror. Purchase refunded as a component, nothing stored.");
+    show("REFUSED, reserves and oracle must be valid and bounded, Contract #8 mirror","no");render();return false;
+  }
+  S.nonce+=1;
+  const elapsedMs=slaMode==="slow"?2600:180;
+  const paymentHash=await digest(["fonsara:simulated-payment",S.nonce,PARAMS.priceUsdc,opts.reserves.toFixed(2),opts.oracle.toFixed(2),simNow()].join("|"));
+  const issuedAt=simNow();
+  const signer=opts.wrongAttestor?"wrong-attestor":"recognized-attestor";
+  const signedDigest=await digest(["fonsara:attested-collateral:v1:simulated",signer,opts.reserves.toFixed(2),PARAMS.nav.toFixed(2),opts.oracle.toFixed(2),issuedAt].join("|"));
+  if(elapsedMs>PARAMS.slaMs){
+    const receiptDigest=await digest(["fonsara:pq-receipt:simulated",paymentHash,signedDigest,"sla_breach_refund",S.nonce].join("|"));
+    S.purchase={outcome:"sla_breach_refund",elapsedMs,merchantSignatures:1,paymentHash,receiptDigest};
+    await record(label,"FAILED","Attestation API SLA breach, delivered in "+elapsedMs+" ms over "+PARAMS.slaMs+" ms SLA. Refund component, bundle not consumed, borrow not attempted. PQ receipt digest "+receiptDigest+" binds payment and refund outcome, simulated.");
+    show("SLA BREACH, REFUND COMPONENT, simulated\ndelivered in "+elapsedMs+" ms, SLA "+PARAMS.slaMs+" ms\nbundle consumed: no\nborrow attempted: no\nmerchant signatures: 1\nPQ receipt digest: "+receiptDigest,"warn");
+    render();return false;
+  }
+  const submittedReserves=opts.tamper?opts.reserves+900:opts.reserves;
+  const verifyDigest=await digest(["fonsara:attested-collateral:v1:simulated","recognized-attestor",submittedReserves.toFixed(2),PARAMS.nav.toFixed(2),opts.oracle.toFixed(2),issuedAt].join("|"));
+  if(signedDigest!==verifyDigest){
+    const why=opts.tamper?"reserves changed after signing, from "+money(opts.reserves)+" to "+money(submittedReserves):"signed by an attestor this guard does not recognize";
+    const receiptDigest=await digest(["fonsara:pq-receipt:simulated",paymentHash,signedDigest,"bundle_rejected_refund",S.nonce].join("|"));
+    S.purchase={outcome:"bundle_rejected_refund",elapsedMs,merchantSignatures:1,paymentHash,receiptDigest};
+    await record(label,"FAILED","Signature verification failed, Crypto InvalidInput mirror: "+why+". Bundle rejected before storage, previous attestation unchanged, refund component. PQ receipt digest "+receiptDigest+", simulated.");
+    show("ATTESTATION REJECTED, simulated, Crypto InvalidInput mirror\nreason: "+why+"\nstored attestation: unchanged\nrefund component: yes\nPQ receipt digest: "+receiptDigest+"\nguard state: "+evaluate().state,"no");
+    render();return false;
+  }
+  const purchase={outcome:"delivered",elapsedMs,merchantSignatures:1,paymentHash,receiptDigest:null};
+  S.att={reserves:opts.reserves,nav:PARAMS.nav,oracle:opts.oracle,issuedAt,sig:signedDigest,purchase};
+  if(opts.renewal)S.renewed=true;else if(evaluate().open)S.renewed=false;
+  const ev=evaluate();S.prevReason=ev.reasonCode;
+  const outcome=ev.open?"delivered_payout":"delivered_borrow_closed_refund_component";
+  purchase.outcome=outcome;
+  purchase.receiptDigest=await digest(["fonsara:pq-receipt:simulated",paymentHash,signedDigest,ev.state,ev.reasonCode,outcome,S.nonce].join("|"));
+  S.purchase=purchase;
+  const split=ev.open?"seller payout split 80 percent, platform 20 percent, simulated":"refund component because the delivered bundle keeps borrow closed, simulated";
+  await record(label,ev.open?"OK":"FAILED","Bought attestation refresh for "+PARAMS.priceUsdc+" USDC testnet hypothesis, delivered in "+elapsedMs+" ms inside SLA, merchant signatures 1. Guard consumed the bundle: reserves "+money(opts.reserves)+", oracle "+money(opts.oracle)+", coverage "+ev.coverage.toFixed(1)+" percent, deviation "+ev.devBps+" bps, state "+ev.state+". "+split+". PQ receipt digest "+purchase.receiptDigest+" binds payment, attestation, and decision, simulated.");
+  show((ev.open?"ATTESTATION BOUGHT, GUARD OPEN":"ATTESTATION BOUGHT, GUARD CLOSED")+", simulated\nprice: "+PARAMS.priceUsdc+" USDC testnet hypothesis, unvalidated\ndelivered in "+elapsedMs+" ms, SLA "+PARAMS.slaMs+" ms, merchant signatures 1\nreserves: "+money(opts.reserves)+" against required "+money(ev.required)+"\ncoverage: "+ev.coverage.toFixed(1)+" percent\noracle deviation: "+ev.devBps+" bps, limit "+PARAMS.maxDeviationBps+"\nage: "+ev.age+"s, limit "+PARAMS.maxAgeSecs+"s\nstate: "+ev.state+", reason #"+ev.reasonCode+" "+REASONS[ev.reasonCode]+"\n"+split+"\nPQ receipt digest: "+purchase.receiptDigest,ev.open?"ok":"no");
+  render();return ev.open;
+}
+async function borrow(amount){
+  if(!bounded(amount,0.000001,1000)){
+    await record("BORROW","FAILED","Invalid amount, contract error #7 InvalidAmount mirror.");
+    show("REFUSED, amount must be above zero and bounded, Contract #7 mirror","no");render();return false;
+  }
+  const ev=evaluate();
+  if(!S.att||!S.att.purchase||!ev.open){
+    await record("BORROW","FAILED","Borrow "+money(amount)+" refused, guard closed, Contract #"+ev.reasonCode+" "+REASONS[ev.reasonCode]+" mirror. Repay and add collateral stay open.");
+    show("BORROW STOPPED, simulated, Contract #"+ev.reasonCode+" mirror\nstate: "+ev.state+"\nreason: "+REASONS[ev.reasonCode]+"\ndebt unchanged: "+money(S.debt)+"\nrepay and add collateral: still open","no");
+    render();return false;
+  }
+  if(S.credential!=="valid"){
+    await record("BORROW","FAILED","Borrow "+money(amount)+" refused, borrower credential "+S.credential+", simulated compliance gate. Guard contract itself is open. Repay and add collateral stay open.");
+    show("BORROW STOPPED, CREDENTIAL, simulated compliance gate\ncredential: "+S.credential+"\ndebt unchanged: "+money(S.debt)+"\nrenew the credential to reopen this gate","no");
+    render();return false;
+  }
+  if(S.provenance!=="verified"){
+    await record("BORROW","FAILED","Borrow "+money(amount)+" refused, cross-chain provenance "+S.provenance+", simulated gate. Guard contract itself is open. Repay and add collateral stay open.");
+    show("BORROW STOPPED, PROVENANCE, simulated cross-chain gate\nprovenance: "+S.provenance+"\ndebt unchanged: "+money(S.debt)+"\nrestore verified origin to reopen this gate","no");
+    render();return false;
+  }
+  const mandateCap=parseFloat(($("mandate-cap")||{}).value);
+  if(!bounded(mandateCap,0,1000)||amount>mandateCap){
+    await record("BORROW","FAILED","Borrow "+money(amount)+" refused, above borrower spending mandate cap "+money(bounded(mandateCap,0,1000)?mandateCap:0)+" per borrow, simulated component.");
+    show("REFUSED, BORROWER MANDATE CAP, simulated component\nmandate cap per borrow: "+money(bounded(mandateCap,0,1000)?mandateCap:0)+"\nattempted: "+money(amount),"no");
+    render();return false;
+  }
+  const max=S.collateral*PARAMS.nav*PARAMS.ltv;
+  if(S.debt+amount>max){
+    await record("BORROW","FAILED","Borrow "+money(amount)+" refused, above 50 percent LTV cap "+money(max)+", Contract #6 InsufficientCollateral mirror.");
+    show("REFUSED, ABOVE LTV CAP, simulated, Contract #6 mirror\nmax borrow: "+money(max)+"\ncurrent debt: "+money(S.debt)+"\nattempted: "+money(amount),"no");
+    render();return false;
+  }
+  S.debt+=amount;
+  await record("BORROW","OK","Borrowed "+money(amount)+" while guard open on a purchased attestation. Debt now "+money(S.debt)+" of max "+money(max)+". PQ receipt digest "+S.att.purchase.receiptDigest+", simulated.");
+  show("BORROW ALLOWED, simulated\nborrowed: "+money(amount)+"\ntotal debt: "+money(S.debt)+" of max "+money(max)+"\ncollateral: "+S.collateral+" units at NAV "+money(PARAMS.nav)+"\nPQ receipt digest: "+S.att.purchase.receiptDigest,"ok");
+  render();return true;
+}
+async function repay(amount){
+  if(!bounded(amount,0.000001,1000)){
+    await record("REPAY","FAILED","Invalid amount, contract error #7 InvalidAmount mirror.");
+    show("REFUSED, amount must be above zero and bounded, Contract #7 mirror","no");render();return false;
+  }
+  if(S.debt<=0){
+    await record("REPAY","FAILED","Nothing to repay, debt is $0.00.");
+    show("REFUSED, nothing to repay, debt is $0.00","no");render();return false;
+  }
+  const paid=Math.min(amount,S.debt);S.debt-=paid;
+  await record("REPAY","OK","Repaid "+money(paid)+" in state "+evaluate().state+". Debt now "+money(S.debt)+". Repay is never blocked by the guard.");
+  show("REPAY ALLOWED, simulated, always open\nrepaid: "+money(paid)+"\ntotal debt: "+money(S.debt)+"\nguard state: "+evaluate().state,"ok");
+  render();return true;
+}
+async function advanceClock(secs){
+  S.offsetSecs+=secs;
+  const ev=evaluate();S.prevReason=ev.reasonCode;
+  await record("CLOCK_ADVANCE","OK","Simulated clock advanced "+secs+"s. Attestation age "+(S.att?ev.age+"s":"none")+", state "+ev.state+".");
+  show("CLOCK ADVANCED, simulated\nadvanced: "+secs+"s\nattestation age: "+(S.att?ev.age+"s, limit "+PARAMS.maxAgeSecs+"s":"none submitted")+"\nguard state: "+ev.state+", reason #"+ev.reasonCode+" "+REASONS[ev.reasonCode],"warn");
+  render();return ev;
+}
+async function resetSim(announce){
+  const guided=S.guidedRunning;
+  S=freshState();S.guidedRunning=guided;
+  $("asset").value="official";$("add-amt").value=10;$("reserves").value=105;$("oracle").value="1.01";$("borrow-amt").value=4;$("repay-amt").value=1;$("credential").value="valid";$("provenance").value="verified";$("mandate-cap").value=5;$("payment-asset").value="official";$("sla-mode").value="fast";
+  $("chain-verify-state").textContent="not run yet";
+  await record("GENESIS","OK","Simulation reset. No collateral, no attestation purchase, guard closed reason #1. Simulated record, not onchain.");
+  if(announce)show("Simulation reset. No collateral, no attestation purchase, guard closed.\nRun the guided loop, or deposit collateral and buy a fresh attestation.");
+  render();
+}
+async function guidedLoop(){
+  if(S.guidedRunning)return;
+  S.guidedRunning=true;setMutatingEnabled(false);
+  $("btn-guided").disabled=true;$("btn-guided").textContent="Guided loop running";
+  try{
+    await resetSim(false);
+    await record("GUIDED_LOOP_START","OK","Guided two types one loop. Simulated in this browser, recorded hashes on the proof page.");
+    const step=async fn=>{await fn();await sleep(200);};
+    await step(()=>addCollateral(10,"official"));
+    await step(()=>buyAttestation({source:"feed",reserves:105,oracle:1.01,label:"BUY_ATTEST_FRESH",paymentAsset:"official",slaMode:"fast"}));
+    await step(()=>borrow(4));
+    await step(()=>advanceClock(7206));
+    await step(()=>borrow(1));
+    await step(()=>repay(1));
+    await step(()=>addCollateral(5,"official"));
+    await step(async()=>{$("payment-asset").value="fake";await buyAttestation({source:"feed",reserves:105,oracle:1.01,label:"BUY_FAKE_PAYMENT",paymentAsset:"fake",slaMode:"fast"});$("payment-asset").value="official";});
+    await step(async()=>{$("sla-mode").value="slow";await buyAttestation({source:"feed",reserves:105,oracle:1.01,label:"BUY_SLA_BREACH",paymentAsset:"official",slaMode:"slow"});$("sla-mode").value="fast";});
+    await step(()=>buyAttestation({source:"direct",reserves:105,oracle:1.01,tamper:true,label:"BUY_TAMPER_BUNDLE",paymentAsset:"official",slaMode:"fast"}));
+    await step(()=>buyAttestation({source:"direct",reserves:90,oracle:1.01,label:"BUY_UNDER_RESERVED",paymentAsset:"official",slaMode:"fast"}));
+    await step(()=>borrow(1));
+    await step(()=>buyAttestation({source:"direct",reserves:105,oracle:1.10,label:"BUY_ORACLE_DEVIATION",paymentAsset:"official",slaMode:"fast"}));
+    await step(()=>borrow(1));
+    await step(()=>buyAttestation({source:"feed",reserves:105,oracle:1.01,renewal:true,label:"BUY_ATTEST_RENEWAL",paymentAsset:"official",slaMode:"fast"}));
+    await step(async()=>{S.credential="expired";$("credential").value="expired";await record("CREDENTIAL_CHECK","FAILED","Borrower credential expired, simulated compliance gate. Same borrow decision now blocked even though the guard contract is open.");show("CREDENTIAL EXPIRED, simulated compliance gate\nguard contract: open\nborrow decision: stopped until credential renewal","no");render();});
+    await step(()=>borrow(1));
+    await step(async()=>{S.credential="valid";$("credential").value="valid";await record("CREDENTIAL_RENEWAL","OK","Borrower credential renewed, simulated compliance gate reopened.");show("CREDENTIAL RENEWED, simulated","ok");render();});
+    await step(async()=>{S.provenance="mismatch";$("provenance").value="mismatch";await record("PROVENANCE_CHECK","FAILED","Cross-chain provenance mismatch, bridged copy issuer does not match, simulated gate. Same borrow decision blocked.");show("PROVENANCE MISMATCH, simulated cross-chain gate\nguard contract: open\nborrow decision: stopped until origin is verified","no");render();});
+    await step(()=>borrow(1));
+    await step(async()=>{S.provenance="verified";$("provenance").value="verified";await record("PROVENANCE_RESTORED","OK","Cross-chain provenance verified again, issuer and chain match, simulated gate reopened.");show("PROVENANCE VERIFIED, simulated","ok");render();});
+    await step(()=>borrow(1));
+    await record("GUIDED_LOOP_END","OK","Final simulated position collateral "+S.collateral+" units, debt "+money(S.debt)+", matching the recorded guard spike position. Failures kept in this record: "+S.chain.filter(e=>e.result==="FAILED").length+".");
+    show("GUIDED LOOP COMPLETE, simulated\nfinal position: collateral "+S.collateral+" units, debt "+money(S.debt)+"\nrecorded guard final position: collateral 15 units, debt $4.00\nfailed entries kept in record: "+S.chain.filter(e=>e.result==="FAILED").length+" of "+S.chain.length+"\nopen Record to verify the hash chain, or Recorded proof to verify 31 real testnet hashes with quorum.","ok");
+    render();
+  }finally{
+    S.guidedRunning=false;setMutatingEnabled(true);
+    $("btn-guided").disabled=false;$("btn-guided").textContent="Run guided loop";
+  }
+}
+
+// ---------- live data, central backend adapter, provider quorum ----------
+// Central data contract, same origin only. The staging backend
+// (backend/src, npm run backend) serves public GET /healthz with
+// {status ok or degraded, version, network stellar:testnet, store,
+// guardConfigured, authConfigured, indexer records and head,
+// customers, payerMoat}. Reader endpoints need an API key and are
+// never called from this public page, no key is embedded here.
+// Every field is type checked and bounded. A backend that is absent,
+// slow, malformed, or on another network is UNKNOWN and changes
+// nothing on this page. Degraded is reported as degraded, fail
+// closed for protected data.
+const PROVIDERS={
+  horizon:"https://horizon-testnet.stellar.org",
+  rpcA:"https://soroban-testnet.stellar.org",
+  rpcB:"https://soroban-rpc.testnet.stellar.gateway.fm"
+};
+async function fetchJsonTimeout(url,options,timeoutMs,maxBytes){
+  const ctl=new AbortController();
+  let timer=null;
+  const timeout=new Promise((_,reject)=>{
+    timer=setTimeout(()=>{ctl.abort();reject(new Error("timeout after "+timeoutMs+"ms"));},timeoutMs);
+  });
+  try{
+    const res=await Promise.race([fetch(url,{...options,signal:ctl.signal,credentials:"omit",referrerPolicy:"no-referrer"}),timeout]);
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const declared=Number(res.headers.get("content-length")||0);
+    if(declared>maxBytes)throw new Error("response too large");
+    const text=await Promise.race([res.text(),timeout]);
+    if(text.length>maxBytes)throw new Error("response too large");
+    return JSON.parse(text);
+  }finally{
+    if(timer)clearTimeout(timer);
+  }
+}
+function xdrEnvelopeOk(b64){
+  // Strict base64 shape, bounded length, and the TransactionEnvelope
+  // union discriminant in the first four big endian bytes. This page
+  // ships no Stellar SDK, so it does not pretend to parse the full
+  // envelope. Hash, status, and ledger agreement carry the verdict,
+  // a missing or malformed envelope can only downgrade to UNKNOWN.
+  if(typeof b64!=="string"||b64.length<16||b64.length>200000)return false;
+  if(!/^[A-Za-z0-9+/]+={0,2}$/.test(b64))return false;
+  try{
+    const bin=atob(b64.slice(0,8));
+    if(bin.length<4)return false;
+    const disc=(bin.charCodeAt(0)<<24)|(bin.charCodeAt(1)<<16)|(bin.charCodeAt(2)<<8)|bin.charCodeAt(3);
+    return disc===0||disc===2||disc===5; // TX_V0, TX, TX_FEE_BUMP. The x402 purchases are fee bump envelopes, discriminant 5, verified live 25 Dec 2026.
+  }catch{return false;}
+}
+async function horizonTx(hash,ledger){
+  const body=await fetchJsonTimeout(PROVIDERS.horizon+"/transactions/"+encodeURIComponent(hash),{headers:{accept:"application/json"}},6000,262144);
+  if(body.hash!==hash)return{provider:"horizon",verdict:"mismatch"};
+  if(body.successful!==true||body.ledger!==ledger)return{provider:"horizon",verdict:"mismatch"};
+  if(!xdrEnvelopeOk(body.envelope_xdr))return{provider:"horizon",verdict:"unknown",note:"envelope XDR missing or malformed"};
+  return{provider:"horizon",verdict:"match"};
+}
+async function rpcTx(base,name,hash,ledger){
+  const body=await fetchJsonTimeout(base,{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getTransaction",params:{hash}})},6000,524288);
+  const r=body&&body.result;
+  if(!r||typeof r!=="object")return{provider:name,verdict:"unknown"};
+  if(r.status==="NOT_FOUND")return{provider:name,verdict:"unknown",note:"not in RPC retention"};
+  if(r.txHash!==hash||r.status!=="SUCCESS"||r.ledger!==ledger)return{provider:name,verdict:"mismatch"};
+  if(!xdrEnvelopeOk(r.envelopeXdr))return{provider:name,verdict:"unknown",note:"envelope XDR missing or malformed"};
+  return{provider:name,verdict:"match"};
+}
+function renderRecorded(){
+  const wrap=$("recorded-groups");wrap.textContent="";
+  for(const [group,rows] of RECORDED_GROUPS){
+    const h=document.createElement("h3");h.className="grouphead";h.textContent=group;wrap.append(h);
+    const list=document.createElement("div");list.className="rows";
+    for(const [label,hash,ledger] of rows){
+      const row=document.createElement("div");row.className="row";row.dataset.hash=hash;row.dataset.ledger=String(ledger);
+      const lab=document.createElement("div");lab.className="lab";lab.textContent=label+" · ledger "+ledger;
+      const hd=document.createElement("div");hd.className="hash";
+      const a=document.createElement("a");
+      a.href="https://stellar.expert/explorer/testnet/tx/"+encodeURIComponent(hash);
+      a.target="_blank";a.rel="noopener noreferrer";a.textContent=hash;
+      hd.append(a);
+      const st=document.createElement("div");st.className="st unknown";st.textContent="NOT CHECKED";
+      row.append(lab,hd,st);list.append(row);
+    }
+    wrap.append(list);
+  }
+}
+let verifyGeneration=0;
+async function verifyRecorded(){
+  const generation=++verifyGeneration;
+  const btn=$("btn-verify-recorded");btn.disabled=true;btn.textContent="Verifying with quorum, read only";
+  const rows=[...document.querySelectorAll("#recorded-groups .row")];
+  let verified=0,unknown=0,mismatch=0,next=0;
+  async function one(row){
+    const st=row.querySelector(".st");st.className="st unknown";st.textContent="CHECKING";
+    const hash=row.dataset.hash,ledger=Number(row.dataset.ledger);
+    if(!HASH_RE.test(hash)||!Number.isSafeInteger(ledger)||ledger<=0){
+      if(generation===verifyGeneration){st.className="st mismatch";st.textContent="MISMATCH";mismatch++;}
+      return;
+    }
+    const settled=await Promise.allSettled([
+      horizonTx(hash,ledger),
+      rpcTx(PROVIDERS.rpcA,"rpc-a",hash,ledger),
+      rpcTx(PROVIDERS.rpcB,"rpc-b",hash,ledger)
+    ]);
+    if(generation!==verifyGeneration)return;
+    const answers=settled.map(s=>s.status==="fulfilled"?s.value:{verdict:"unknown"});
+    const matches=answers.filter(a=>a.verdict==="match").length;
+    const mismatches=answers.filter(a=>a.verdict==="mismatch").length;
+    st.title=matches+" of 3 providers agree, "+mismatches+" mismatch, rest unknown";
+    if(mismatches>0){st.className="st mismatch";st.textContent="MISMATCH";mismatch++;}
+    else if(matches>=2){st.className="st verified";st.textContent="VERIFIED";verified++;}
+    else{st.className="st unknown";st.textContent="UNKNOWN";unknown++;}
+  }
+  async function worker(){while(next<rows.length&&generation===verifyGeneration)await one(rows[next++]);}
+  await Promise.all([worker(),worker(),worker()]);
+  if(generation!==verifyGeneration)return;
+  $("recorded-summary").textContent=verified+" of "+rows.length+" verified by at least two providers agreeing on hash, success, ledger, and envelope XDR shape, "+unknown+" unknown, "+mismatch+" mismatch. Unknown is never upgraded to verified.";
+  btn.disabled=false;btn.textContent="Verify 31 recorded hashes, quorum";
+}
+function validateCentral(body){
+  if(!body||typeof body!=="object"||Array.isArray(body))return null;
+  if(body.status!=="ok"&&body.status!=="degraded")return null;
+  if(body.network!=="stellar:testnet")return null;
+  if(typeof body.version!=="string"||body.version.length>32)return null;
+  if(typeof body.store!=="string"||body.store.length>32)return null;
+  if(typeof body.guardConfigured!=="boolean"||typeof body.authConfigured!=="boolean")return null;
+  if(!body.indexer||typeof body.indexer!=="object")return null;
+  if(!Number.isSafeInteger(body.indexer.records)||body.indexer.records<0)return null;
+  if(body.indexer.head!==null&&!HASH_RE.test(body.indexer.head||""))return null;
+  if(!Number.isSafeInteger(body.customers)||body.customers<0)return null;
+  if(typeof body.payerMoat!=="string"||body.payerMoat.length>128)return null;
+  return body;
+}
+let liveGeneration=0;
+async function refreshLive(){
+  const generation=++liveGeneration;
+  const btn=$("btn-live-refresh");btn.disabled=true;btn.textContent="Reading live data";
+  const setBackend=text=>{
+    $("backend-state").textContent=text;
+    $("backend-state-2").textContent=text;
+    const pill=$("backend-pill");
+    pill.textContent=text.startsWith("LIVE")?(text.includes(" degraded")?"DEGRADED":"LIVE"):"UNKNOWN";
+    pill.className=text.startsWith("LIVE")?"live":"unknown";
+  };
+  try{
+    if(location.protocol==="http:"||location.protocol==="https:"){
+      try{
+        const body=validateCentral(await fetchJsonTimeout("/healthz",{headers:{accept:"application/json"}},3500,262144));
+        if(generation!==liveGeneration)return;
+        if(body)setBackend("LIVE central staging "+body.status+", store "+body.store+", guard configured "+body.guardConfigured+", auth configured "+body.authConfigured+", indexer records "+body.indexer.records+", customers "+body.customers+", "+body.payerMoat);
+        else setBackend("UNKNOWN, central backend answered with an invalid or disagreeing schema, fail closed");
+      }catch{
+        if(generation!==liveGeneration)return;
+        setBackend("UNKNOWN, central backend unavailable or timed out, fail closed");
+      }
+    }else{
+      setBackend("UNKNOWN, local file preview has no central backend, fail closed");
+    }
+    const [horizon,rpcA,rpcB]=await Promise.allSettled([
+      fetchJsonTimeout(PROVIDERS.horizon+"/",{headers:{accept:"application/json"}},6000,262144),
+      fetchJsonTimeout(PROVIDERS.rpcA,{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getLatestLedger"})},6000,262144),
+      fetchJsonTimeout(PROVIDERS.rpcB,{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getLatestLedger"})},6000,262144)
+    ]);
+    if(generation!==liveGeneration)return;
+    const horizonLedger=horizon.status==="fulfilled"&&Number.isSafeInteger(horizon.value.core_latest_ledger)?horizon.value.core_latest_ledger:null;
+    const rpcLedgers=[rpcA,rpcB].map(r=>r.status==="fulfilled"&&r.value&&r.value.result&&Number.isSafeInteger(r.value.result.sequence)?r.value.result.sequence:null);
+    $("live-horizon").textContent=horizonLedger?"LIVE, latest ledger "+horizonLedger:"UNKNOWN, Horizon unreadable or timed out";
+    const rpcOk=rpcLedgers.filter(v=>v!==null);
+    $("live-rpc").textContent=rpcOk.length===2?("LIVE quorum, latest ledgers "+rpcLedgers.join(" and ")):(rpcOk.length===1?("UNKNOWN quorum, one RPC answered ledger "+rpcOk[0]+", one unreadable"):"UNKNOWN, both RPC providers unreadable or timed out");
+    const pill=$("live-pill");
+    const liveLedger=horizonLedger||rpcOk[0]||null;
+    pill.textContent=liveLedger?String(liveLedger):"UNKNOWN";
+    pill.className=liveLedger?"live":"unknown";
+    $("live-checked").textContent=new Date().toISOString();
+  }finally{
+    if(generation===liveGeneration){btn.disabled=false;btn.textContent="Refresh live data";}
+  }
+}
+// ---------- page to page routing ----------
+function showPage(page,push){
+  if(!PAGES.has(page))page="home";
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.page===page?"true":"false"));
+  document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id==="page-"+page));
+  if(push&&location.hash!=="#"+page)history.pushState({page},"","#"+page);
+  window.scrollTo({top:0,behavior:"auto"});
+  return page;
+}
+document.querySelectorAll("nav.tabs button").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.page,true));
+  btn.addEventListener("keydown",event=>{
+    if(event.key!=="ArrowRight"&&event.key!=="ArrowLeft"&&event.key!=="ArrowDown"&&event.key!=="ArrowUp")return;
+    event.preventDefault();
+    const buttons=[...document.querySelectorAll("nav.tabs button")];
+    const index=buttons.indexOf(btn);
+    const delta=(event.key==="ArrowRight"||event.key==="ArrowDown")?1:-1;
+    const next=buttons[(index+delta+buttons.length)%buttons.length];
+    next.focus();showPage(next.dataset.page,true);
+  });
+});
+window.addEventListener("popstate",()=>showPage(location.hash.slice(1),false));
+window.addEventListener("hashchange",()=>showPage(location.hash.slice(1),false));
+showPage(location.hash.slice(1)||"home",false);
+// ---------- bridge checkout inside Fonsara, deterministic testnet adapter ----------
+// Browser mirror of src/bridge-checkout.mjs. Same routes, same fixture
+// math, same canonical JSON, so the same inputs hash the same way as
+// the backend. Simulated only: no funds move, no chain is read for
+// Solana, anchor partner and bridge operator stay UNKNOWN, mainnet
+// is future and not claimed.
+const BRIDGE_ROUTES={
+ idr_anchor_onramp:{routeId:"idr_anchor_onramp",label:"Rupiah anchor onramp to Stellar stablecoin",source:{chain:"fiat:idr",asset:"IDR",descriptor:"stellar-anchor-onramp-descriptor",partnerStatus:"UNKNOWN"},destination:{chain:"stellar:testnet",asset:"USDC",descriptor:"stellar-testnet-usdc"},fixtureRateSourcePerDest:16000,feeBps:50,fixedFeeDest:0.05,expectedSlippageBps:25,minAmountIn:10000,maxAmountIn:100000000,provenanceRequired:false,unknowns:["anchor_partner_UNKNOWN","live_rate_UNKNOWN","kyc_and_payment_rail_UNKNOWN","settlement_UNKNOWN"]},
+ solana_usdc_bridge:{routeId:"solana_usdc_bridge",label:"Solana USDC cross chain provenance to Stellar stablecoin",source:{chain:"solana:devnet",asset:"USDC",descriptor:"solana-devnet-usdc-descriptor",partnerStatus:"UNKNOWN"},destination:{chain:"stellar:testnet",asset:"USDC",descriptor:"stellar-testnet-usdc"},fixtureRateSourcePerDest:1,feeBps:30,fixedFeeDest:0.01,expectedSlippageBps:10,minAmountIn:1,maxAmountIn:10000,provenanceRequired:true,allowedBridgeIds:["fonsara-testnet-bridge-descriptor-1"],sourceTxPattern:"solana_base58",unknowns:["bridge_operator_UNKNOWN","source_chain_finality_UNKNOWN","live_rate_UNKNOWN","settlement_UNKNOWN"]},
+ bnb_usdc_bridge:{routeId:"bnb_usdc_bridge",label:"BNB Chain USDC cross chain provenance to Stellar stablecoin",source:{chain:"bnb:testnet",asset:"USDC",descriptor:"bnb-testnet-usdc-descriptor",partnerStatus:"UNKNOWN"},destination:{chain:"stellar:testnet",asset:"USDC",descriptor:"stellar-testnet-usdc"},fixtureRateSourcePerDest:1,feeBps:35,fixedFeeDest:0.01,expectedSlippageBps:12,minAmountIn:1,maxAmountIn:10000,provenanceRequired:true,allowedBridgeIds:["fonsara-testnet-bridge-descriptor-1"],sourceTxPattern:"evm_hex",unknowns:["bridge_operator_UNKNOWN","source_chain_finality_UNKNOWN","live_rate_UNKNOWN","settlement_UNKNOWN"]},
+ eth_usdc_bridge:{routeId:"eth_usdc_bridge",label:"Ethereum USDC cross chain provenance to Stellar stablecoin",source:{chain:"ethereum:sepolia",asset:"USDC",descriptor:"ethereum-sepolia-usdc-descriptor",partnerStatus:"UNKNOWN"},destination:{chain:"stellar:testnet",asset:"USDC",descriptor:"stellar-testnet-usdc"},fixtureRateSourcePerDest:1,feeBps:40,fixedFeeDest:0.02,expectedSlippageBps:15,minAmountIn:1,maxAmountIn:10000,provenanceRequired:true,allowedBridgeIds:["fonsara-testnet-bridge-descriptor-1"],sourceTxPattern:"evm_hex",unknowns:["bridge_operator_UNKNOWN","source_chain_finality_UNKNOWN","live_rate_UNKNOWN","settlement_UNKNOWN"]}
+};
+const BRIDGE={quote:null,entries:[],head:"0".repeat(64),clockOffset:0,nonce:0,queue:Promise.resolve(),wallet:null,walletIntent:null,record:null};
+const bridgeNow=()=>Math.floor(Date.now()/1000)+BRIDGE.clockOffset;
+const canonicalJson=v=>Array.isArray(v)?"["+v.map(canonicalJson).join(",")+"]":(v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonicalJson(v[k])).join(",")+"}":(JSON.stringify(v)??"null"));
+const round6=v=>Math.round(v*1e6)/1e6;
+function bridgeShow(text,tone){
+  const out=$("bridge-out");out.textContent="";
+  String(text).split("\n").forEach((line,i)=>{
+    if(i===0&&tone){const s=document.createElement("span");s.className=tone;s.textContent=line;out.append(s);}
+    else out.append(document.createTextNode(line));
+    if(i<String(text).split("\n").length-1)out.append(document.createTextNode("\n"));
+  });
+}
+async function bridgeAppend(type,outcome,detail){
+  const entry={seq:BRIDGE.entries.length+1,prevHash:BRIDGE.head,type,outcome,detail,at:bridgeNow()};
+  entry.hash=await digest(canonicalJson(entry));
+  BRIDGE.entries.push(entry);BRIDGE.head=entry.hash;renderBridgeChain();return entry;
+}
+function renderBridgeChain(){
+  $("bridge-chain-count").textContent=String(BRIDGE.entries.length);
+  $("bridge-chain-blocked").textContent=String(BRIDGE.entries.filter(e=>e.outcome==="blocked_unknown").length);
+  $("bridge-chain-head").textContent=BRIDGE.entries.length?BRIDGE.head:"none";
+  const list=$("bridge-chain-list");list.textContent="";
+  for(const e of BRIDGE.entries){
+    const div=document.createElement("div");
+    div.className="entry "+(e.outcome==="blocked_unknown"?"failed":"ok");
+    const head=document.createElement("div");head.className="head";
+    const title=document.createElement("span");title.textContent="#"+e.seq+" "+e.type;
+    const tag=document.createElement("span");tag.className="tag "+(e.outcome==="blocked_unknown"?"unknown":"sim");tag.textContent=e.outcome;
+    head.append(title,tag);
+    const meta=document.createElement("div");meta.className="meta";
+    meta.textContent=canonicalJson(e.detail)+"\nprev "+e.prevHash+"\nhash "+e.hash;
+    div.append(head,meta);list.append(div);
+  }
+}
+function bridgeSetStatus(status,open){
+  $("bridge-status").textContent=status;
+  $("bridge-stat-status").className="stat "+(open?"open":"closed");
+}
+function bridgeBlocked(reasons){
+  bridgeSetStatus("BLOCKED_UNKNOWN",false);
+  $("bridge-sigs").textContent="0";
+  bridgeShow("BLOCKED_UNKNOWN, fail closed\nreasons: "+reasons.join(", ")+"\nno quote settled, no funds moved, bridge signatures 0\nreal bridge and mainnet are not claimed","no");
+}
+async function bridgeQuote(){
+  const routeId=$("bridge-route").value;
+  const route=BRIDGE_ROUTES[routeId];
+  const amountIn=parseFloat($("bridge-amount").value);
+  const maxSlippageBps=parseInt($("bridge-slippage").value,10);
+  const adapterState=$("bridge-adapter").value;
+  const now=bridgeNow();
+  let reasons=null;
+  if(adapterState!=="simulated_ready")reasons=["adapter_state_UNKNOWN_fail_closed"];
+  else if(!route)reasons=["route_UNKNOWN"];
+  else if(!Number.isFinite(amountIn)||amountIn<=0)reasons=["amount_invalid"];
+  else if(amountIn<route.minAmountIn)reasons=["amount_below_route_minimum"];
+  else if(amountIn>route.maxAmountIn)reasons=["amount_above_testnet_cap"];
+  else if(!Number.isInteger(maxSlippageBps)||maxSlippageBps<0||maxSlippageBps>1000)reasons=["max_slippage_invalid"];
+  else if(route.expectedSlippageBps>maxSlippageBps)reasons=["expected_slippage_above_user_tolerance"];
+  if(reasons){
+    BRIDGE.quote=null;
+    await bridgeAppend("bridge_quote","blocked_unknown",{routeId,reasons});
+    bridgeBlocked(reasons);return;
+  }
+  const grossDest=amountIn/route.fixtureRateSourcePerDest;
+  const feeDest=grossDest*(route.feeBps/10000)+route.fixedFeeDest;
+  const netDest=grossDest-feeDest;
+  if(netDest<=0){
+    BRIDGE.quote=null;
+    await bridgeAppend("bridge_quote","blocked_unknown",{routeId,reasons:["fee_consumes_amount"]});
+    bridgeBlocked(["fee_consumes_amount"]);return;
+  }
+  const quote={adapterId:"fonsara-deterministic-testnet-adapter-v1",adapterMode:"deterministic_testnet_fixture",routeId:route.routeId,label:route.label,source:{...route.source},destination:{...route.destination},amountIn,amountInAsset:route.source.asset,fixtureRateSourcePerDest:route.fixtureRateSourcePerDest,rateStatus:"FIXTURE_NOT_LIVE_UNKNOWN_REAL_RATE",grossDest:round6(grossDest),feeBps:route.feeBps,fixedFeeDest:route.fixedFeeDest,feeDest:round6(feeDest),netDest:round6(netDest),expectedSlippageBps:route.expectedSlippageBps,maxSlippageBps,minReceivedDest:round6(netDest*(1-maxSlippageBps/10000)),issuedAt:now,expiresAt:now+120,nonce:String(++BRIDGE.nonce),provenanceRequired:route.provenanceRequired,unknowns:[...route.unknowns],realBridgeExecuted:false,mainnetClaimed:false,bridgeSignatures:0};
+  quote.quoteHash=await digest(canonicalJson(quote));
+  BRIDGE.quote=quote;BRIDGE.walletIntent=null;$("bridge-wallet-intent").textContent="unsigned, new quote needs a new signature";
+  await bridgeAppend("bridge_quote","quoted_simulated_testnet",{routeId:quote.routeId,quoteHash:quote.quoteHash,amountIn:quote.amountIn,netDest:quote.netDest,expiresAt:quote.expiresAt});
+  bridgeSetStatus("QUOTED_SIMULATED_TESTNET",true);
+  $("bridge-net").textContent=quote.netDest+" USDC";
+  $("bridge-min").textContent=quote.minReceivedDest+" USDC";
+  $("bridge-expiry").textContent="expires in 120s";
+  $("bridge-sigs").textContent="0";
+  $("bridge-q-route").textContent=quote.label+" ("+quote.source.chain+" "+quote.amountInAsset+" to stellar:testnet USDC)";
+  $("bridge-q-rate").textContent=quote.fixtureRateSourcePerDest+" "+quote.amountInAsset+" per USDC, fixture not live, real rate UNKNOWN";
+  $("bridge-q-gross").textContent=quote.grossDest+" USDC for "+quote.amountIn+" "+quote.amountInAsset;
+  $("bridge-q-fee").textContent=quote.feeDest+" USDC ("+quote.feeBps+" bps plus "+quote.fixedFeeDest+" USDC fixed)";
+  $("bridge-q-slippage").textContent=quote.expectedSlippageBps+" bps expected / "+quote.maxSlippageBps+" bps your max";
+  $("bridge-q-net").textContent=quote.netDest+" USDC net / "+quote.minReceivedDest+" USDC minimum";
+  $("bridge-q-expiry").textContent=new Date(quote.issuedAt*1000).toISOString()+" / "+new Date(quote.expiresAt*1000).toISOString();
+  $("bridge-q-hash").textContent=quote.quoteHash;
+  $("bridge-q-unknowns").textContent=quote.unknowns.join(", ");
+  bridgeShow("QUOTED_SIMULATED_TESTNET\n"+quote.amountIn+" "+quote.amountInAsset+" to "+quote.netDest+" USDC on Stellar testnet, minimum "+quote.minReceivedDest+" USDC\nfee "+quote.feeDest+" USDC, slippage "+quote.expectedSlippageBps+" of "+quote.maxSlippageBps+" bps, expires in 120s\nfixture rate only, partner and settlement UNKNOWN, confirm seals a simulated record","ok");
+}
+async function bridgeConfirm(){
+  const quote=BRIDGE.quote;
+  if(!quote){
+    await bridgeAppend("bridge_confirm","blocked_unknown",{reasons:["no_active_quote_UNKNOWN"]});
+    bridgeBlocked(["no_active_quote_UNKNOWN"]);return;
+  }
+  const route=BRIDGE_ROUTES[quote.routeId];
+  const now=bridgeNow();
+  let reasons=null,provenance=null,provenanceStatus="ANCHOR_PARTNER_UNKNOWN_SIMULATED_ONLY";
+  if($("bridge-adapter").value!=="simulated_ready")reasons=["adapter_state_UNKNOWN_fail_closed"];
+  else if(now>quote.expiresAt)reasons=["quote_expired"];
+  else if(!BRIDGE.walletIntent||BRIDGE.walletIntent.quoteHash!==quote.quoteHash)reasons=["wallet_intent_unsigned_UNKNOWN"];
+  else if(route.provenanceRequired){
+    provenance={originChain:route.source.chain,originAsset:"USDC",bridgeId:$("bridge-operator").value,sourceTxDescriptor:$("bridge-source-tx").value.trim(),amountIn:quote.amountIn};
+    reasons=[];
+    if(!route.allowedBridgeIds.includes(provenance.bridgeId))reasons.push("provenance_bridge_not_allowlisted_UNKNOWN");
+    const txRe=route.sourceTxPattern==="evm_hex"?/^0x[0-9a-fA-F]{64}$/:/^[1-9A-HJ-NP-Za-km-z]{43,88}$/;
+    if(!txRe.test(provenance.sourceTxDescriptor))reasons.push("provenance_source_tx_descriptor_invalid_UNKNOWN");
+    if(!reasons.length){reasons=null;provenanceStatus="DESCRIPTOR_OK_SOURCE_FINALITY_UNKNOWN";}
+  }
+  if(reasons){
+    await bridgeAppend("bridge_confirm","blocked_unknown",{routeId:quote.routeId,quoteHash:quote.quoteHash,reasons});
+    bridgeBlocked(reasons);return;
+  }
+  const provenanceHash=route.provenanceRequired?await digest(canonicalJson({originChain:provenance.originChain,originAsset:provenance.originAsset,bridgeId:provenance.bridgeId,sourceTxDescriptor:provenance.sourceTxDescriptor,amountIn:provenance.amountIn})):null;
+  const record={adapterId:"fonsara-deterministic-testnet-adapter-v1",routeId:quote.routeId,quoteHash:quote.quoteHash,provenanceHash,provenanceStatus,walletStatus:"MOCK_INTENT_OK_NOT_CRYPTOGRAPHIC",walletAddressDescriptor:BRIDGE.walletIntent.addressDescriptor,amountIn:quote.amountIn,amountInAsset:quote.amountInAsset,netDest:quote.netDest,minReceivedDest:quote.minReceivedDest,destination:{...quote.destination},confirmedAt:now,status:"COMPLETED_SIMULATED_TESTNET",settlementStatus:"UNKNOWN_NO_REAL_SETTLEMENT",realBridgeExecuted:false,mainnetClaimed:false,bridgeSignatures:0,unknowns:[...quote.unknowns]};
+  record.recordHash=await digest(canonicalJson(record));BRIDGE.record=record;
+  await bridgeAppend("bridge_confirm","completed_simulated_testnet",{routeId:record.routeId,quoteHash:record.quoteHash,recordHash:record.recordHash,provenanceHash:record.provenanceHash,provenanceStatus:record.provenanceStatus});
+  bridgeSetStatus("COMPLETED_SIMULATED_TESTNET",true);
+  $("bridge-expiry").textContent="sealed before expiry";
+  bridgeShow("COMPLETED_SIMULATED_TESTNET\nrecord hash "+record.recordHash+"\nprovenance "+provenanceStatus+(provenanceHash?"\nprovenance hash "+provenanceHash:"")+"\nsettlement UNKNOWN_NO_REAL_SETTLEMENT, no funds moved, bridge signatures 0\nmainnet is future and not claimed","ok");
+}
+function bridgeRun(fn){const job=()=>fn();BRIDGE.queue=BRIDGE.queue.then(job,job);return BRIDGE.queue;}
+function bridgeRouteChanged(){
+  const route=BRIDGE_ROUTES[$("bridge-route").value];
+  const cross=route.provenanceRequired;
+  $("bridge-provenance-fields").hidden=!cross;
+  $("bridge-amount-label").textContent=cross?("Amount in, "+route.source.chain+" USDC"):"Amount in, rupiah";
+  $("bridge-amount").value=cross?"100":"1600000";
+  $("bridge-slippage").value=cross?"50":"100";
+  if(cross){
+    $("bridge-source-tx").value=route.sourceTxPattern==="evm_hex"?("0x"+"11".repeat(32)):"5".repeat(88);
+    $("bridge-origin-note").textContent="Origin chain "+route.source.chain+", origin asset USDC. Descriptor shape and allowlist are checked here. Whether a source transaction exists or finalized on the source chain is UNKNOWN, this page reads no source chain.";
+  }
+}
+async function bridgeWalletConnect(){
+  const addressDescriptor="mock-wallet-"+(await digest(canonicalJson({signer:"fonsara-staging-mock-signer-v1",label:"staging-user"}))).slice(0,40);
+  BRIDGE.wallet={status:"CONNECTED_MOCK_NON_CUSTODY",signerId:"fonsara-staging-mock-signer-v1",label:"staging-user",addressDescriptor,custody:"non_custody_fonsara_holds_no_key",secretRequested:false,realWalletConnected:false,mainnetClaimed:false};
+  await bridgeAppend("wallet_connect","connected_mock_non_custody",{addressDescriptor,noCredentialAsked:true});
+  $("bridge-wallet-status").textContent="CONNECTED_MOCK_NON_CUSTODY, no secret asked, Fonsara holds no key";
+  $("bridge-wallet-address").textContent=addressDescriptor;
+  bridgeShow("CONNECTED_MOCK_NON_CUSTODY\naddress descriptor "+addressDescriptor+"\nno secret, seed, or private key was asked for\nreal wallet connection is future and not claimed","ok");
+}
+async function bridgeSignIntent(){
+  if(!BRIDGE.wallet||!BRIDGE.quote){
+    const reasons=[!BRIDGE.wallet?"wallet_not_connected_UNKNOWN":"quote_missing_UNKNOWN"];
+    await bridgeAppend("wallet_sign_intent","blocked_unknown",{reasons});
+    bridgeBlocked(reasons);return;
+  }
+  const now=bridgeNow();
+  if(now>BRIDGE.quote.expiresAt){
+    await bridgeAppend("wallet_sign_intent","blocked_unknown",{reasons:["quote_expired"]});
+    bridgeBlocked(["quote_expired"]);return;
+  }
+  const intent={signerId:"fonsara-staging-mock-signer-v1",addressDescriptor:BRIDGE.wallet.addressDescriptor,quoteHash:BRIDGE.quote.quoteHash,routeId:BRIDGE.quote.routeId,amountIn:BRIDGE.quote.amountIn,netDest:BRIDGE.quote.netDest,signedAt:now,signatureKind:"MOCK_SIGNATURE_NOT_CRYPTOGRAPHIC",custody:"non_custody_fonsara_holds_no_key",secretRequested:false};
+  intent.mockSignature=await digest(canonicalJson(intent));
+  BRIDGE.walletIntent=intent;
+  await bridgeAppend("wallet_sign_intent","intent_signed_mock",{quoteHash:intent.quoteHash,addressDescriptor:intent.addressDescriptor,signatureKind:intent.signatureKind});
+  $("bridge-wallet-intent").textContent="INTENT_SIGNED_MOCK, not cryptographic, quote "+intent.quoteHash.slice(0,16)+"...";
+  bridgeShow("INTENT_SIGNED_MOCK\nmock signature "+intent.mockSignature+"\nnot cryptographic, authorizes nothing, no secret was asked for\nconfirm the checkout to seal the simulated record","ok");
+}
+async function bridgePayRefresh(){
+  const record=BRIDGE.record;
+  if(!record||record.status!=="COMPLETED_SIMULATED_TESTNET"){
+    await bridgeAppend("refresh_api_payment","blocked_unknown",{reasons:["checkout_not_completed_UNKNOWN"]});
+    bridgeBlocked(["checkout_not_completed_UNKNOWN"]);return;
+  }
+  const priceUsdc=0.01;
+  if(record.netDest<priceUsdc){
+    await bridgeAppend("refresh_api_payment","blocked_unknown",{reasons:["insufficient_net_dest_for_refresh"]});
+    bridgeBlocked(["insufficient_net_dest_for_refresh"]);return;
+  }
+  const payment={adapterId:"fonsara-deterministic-testnet-adapter-v1",purpose:"attestation_refresh_api",checkoutRecordHash:record.recordHash,routeId:record.routeId,priceUsdc,priceStatus:"UNVALIDATED_HYPOTHESIS",netDestBefore:record.netDest,remainingDest:round6(record.netDest-priceUsdc),destination:{...record.destination},paidAt:bridgeNow(),status:"PAID_SIMULATED_TESTNET",settlementStatus:"UNKNOWN_NO_REAL_SETTLEMENT",realBridgeExecuted:false,mainnetClaimed:false,bridgeSignatures:0};
+  payment.paymentHash=await digest(canonicalJson(payment));
+  await bridgeAppend("refresh_api_payment","paid_simulated_testnet",{checkoutRecordHash:payment.checkoutRecordHash,paymentHash:payment.paymentHash,priceUsdc:payment.priceUsdc,remainingDest:payment.remainingDest});
+  bridgeSetStatus("PAID_SIMULATED_TESTNET",true);
+  bridgeShow("PAID_SIMULATED_TESTNET, attestation refresh API\nprice 0.01 USDC, remaining "+payment.remainingDest+" USDC\npayment hash "+payment.paymentHash+" binds checkout record "+payment.checkoutRecordHash+"\nsettlement UNKNOWN, price unvalidated, mainnet not claimed","ok");
+}
+$("bridge-route").addEventListener("change",bridgeRouteChanged);
+$("btn-bridge-wallet").addEventListener("click",()=>bridgeRun(bridgeWalletConnect));
+$("btn-bridge-sign").addEventListener("click",()=>bridgeRun(bridgeSignIntent));
+$("btn-bridge-pay-refresh").addEventListener("click",()=>bridgeRun(bridgePayRefresh));
+$("btn-bridge-quote").addEventListener("click",()=>bridgeRun(bridgeQuote));
+$("btn-bridge-confirm").addEventListener("click",()=>bridgeRun(bridgeConfirm));
+$("btn-bridge-expire").addEventListener("click",()=>bridgeRun(async()=>{
+  BRIDGE.clockOffset+=121;
+  $("bridge-expiry").textContent="expired, simulated clock advanced";
+  bridgeShow("QUOTE EXPIRY SIMULATED\nclock advanced 121s past the 120s quote life\nconfirm now and the checkout must fail closed as BLOCKED_UNKNOWN","warn");
+}));
+$("btn-bridge-verify").addEventListener("click",async()=>{
+  let prev="0".repeat(64),ok=true,badSeq=null;
+  for(const e of BRIDGE.entries){
+    const {hash,...unsigned}=e;
+    const recomputed=await digest(canonicalJson(unsigned));
+    if(e.prevHash!==prev||recomputed!==hash){ok=false;badSeq=e.seq;break;}
+    prev=hash;
+  }
+  $("bridge-chain-verify").textContent=ok?("chain intact, "+BRIDGE.entries.length+" entries recomputed and linked, simulated record"):("chain broken at entry #"+badSeq);
+});
+renderBridgeChain();
+// ---------- wiring, every mutation through the operation lock ----------
+$("btn-home-guided").addEventListener("click",()=>{showPage("console",true);runOp(guidedLoop);});
+$("btn-home-proof").addEventListener("click",()=>showPage("recorded",true));
+$("btn-live-refresh").addEventListener("click",()=>refreshLive());
+$("btn-guided").addEventListener("click",()=>runOp(guidedLoop));
+$("btn-reset").addEventListener("click",()=>runOp(()=>resetSim(true)));
+$("btn-add").addEventListener("click",()=>runOp(()=>addCollateral(parseFloat($("add-amt").value),$("asset").value)));
+$("btn-attest").addEventListener("click",()=>runOp(()=>buyAttestation({source:"feed",reserves:parseFloat($("reserves").value),oracle:parseFloat($("oracle").value),label:"BUY_ATTEST_FRESH"})));
+$("btn-renew").addEventListener("click",()=>runOp(()=>buyAttestation({source:"feed",reserves:105,oracle:1.01,renewal:true,label:"BUY_ATTEST_RENEWAL"})));
+$("btn-tamper").addEventListener("click",()=>runOp(()=>buyAttestation({source:"direct",reserves:bounded(parseFloat($("reserves").value),0,1000000)?parseFloat($("reserves").value):105,oracle:bounded(parseFloat($("oracle").value),0.000001,1000)?parseFloat($("oracle").value):1.01,tamper:true,label:"BUY_TAMPER_BUNDLE"})));
+$("btn-wrong").addEventListener("click",()=>runOp(()=>buyAttestation({source:"direct",reserves:bounded(parseFloat($("reserves").value),0,1000000)?parseFloat($("reserves").value):105,oracle:bounded(parseFloat($("oracle").value),0.000001,1000)?parseFloat($("oracle").value):1.01,wrongAttestor:true,label:"BUY_WRONG_ATTESTOR"})));
+$("btn-under").addEventListener("click",()=>runOp(()=>buyAttestation({source:"direct",reserves:90,oracle:1.01,label:"BUY_UNDER_RESERVED"})));
+$("btn-deviation").addEventListener("click",()=>runOp(()=>buyAttestation({source:"direct",reserves:105,oracle:1.10,label:"BUY_ORACLE_DEVIATION"})));
+$("btn-borrow").addEventListener("click",()=>runOp(()=>borrow(parseFloat($("borrow-amt").value))));
+$("btn-repay").addEventListener("click",()=>runOp(()=>repay(parseFloat($("repay-amt").value))));
+$("btn-clock-10m").addEventListener("click",()=>runOp(()=>advanceClock(600)));
+$("btn-clock-61m").addEventListener("click",()=>runOp(()=>advanceClock(3660)));
+$("btn-provider").addEventListener("click",()=>runOp(async()=>{
+  S.providerTimeout=!S.providerTimeout;
+  await record("PROVIDER_STATUS","OK","Attestor feed provider "+(S.providerTimeout?"set to timeout, simulated. Attestation purchase and renewal will fail closed as UNKNOWN.":"restored to online, simulated."));
+  show(S.providerTimeout?"PROVIDER TIMEOUT SIMULATED\ntry Buy fresh attestation or Buy renewal attestation\nresult will be UNKNOWN, nothing stored, fail closed":"PROVIDER RESTORED\nfresh attestation purchase and renewal can be fetched again",S.providerTimeout?"warn":"ok");
+  render();
+}));
+$("btn-verify-chain").addEventListener("click",async()=>{
+  let prev="0".repeat(64),ok=true,badSeq=null;
+  for(const e of S.chain){
+    const recomputed=await digest([e.prev,e.seq,e.simT,e.action,e.result,e.detail,e.stateAfter,e.reasonCode].join("|"));
+    if(e.prev!==prev||recomputed!==e.hash){ok=false;badSeq=e.seq;break;}
+    prev=e.hash;
+  }
+  $("chain-verify-state").textContent=ok?("chain intact, "+S.chain.length+" entries recomputed and linked, simulated record"):("chain broken at entry #"+badSeq);
+});
+$("btn-export-chain").addEventListener("click",()=>{
+  const payload={product:"Fonsara two project types one loop simulated record",label:"simulated, local browser record, not onchain",exportedAt:new Date().toISOString(),parameters:PARAMS,finalPosition:{collateralUnits:S.collateral,debt:S.debt},entries:S.chain};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fonsara-two-type-simulated-record.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$("btn-verify-recorded").addEventListener("click",()=>verifyRecorded());
+$("credential").addEventListener("change",()=>runOp(async()=>{S.credential=$("credential").value;await record("CREDENTIAL_CHECK",S.credential==="valid"?"OK":"FAILED","Borrower credential set to "+S.credential+", simulated compliance gate in the same borrow decision.");show((S.credential==="valid"?"CREDENTIAL VALID":"CREDENTIAL "+S.credential.toUpperCase())+", simulated gate\nborrow decision: "+overall().state,S.credential==="valid"?"ok":"no");render();}));
+$("provenance").addEventListener("change",()=>runOp(async()=>{S.provenance=$("provenance").value;await record("PROVENANCE_CHECK",S.provenance==="verified"?"OK":"FAILED","Cross-chain provenance set to "+S.provenance+", simulated gate in the same borrow decision.");show((S.provenance==="verified"?"PROVENANCE VERIFIED":"PROVENANCE "+S.provenance.toUpperCase())+", simulated gate\nborrow decision: "+overall().state,S.provenance==="verified"?"ok":"no");render();}));
+$("btn-credential-renew").addEventListener("click",()=>runOp(async()=>{S.credential="valid";$("credential").value="valid";await record("CREDENTIAL_RENEWAL","OK","Borrower credential renewed, simulated compliance gate reopened.");show("CREDENTIAL RENEWED, simulated\nborrow decision: "+overall().state,"ok");render();}));
+$("mandate-cap").addEventListener("change",()=>render());
+$("borrow-amt").addEventListener("change",()=>render());
+setInterval(()=>{
+  const ev=render();
+  if(S.att&&ev.reasonCode===2&&S.prevReason===0&&!S.guidedRunning){
+    S.prevReason=2;
+    runOp(async()=>{
+      if(!S.att||evaluate().reasonCode!==2)return;
+      await record("STATE_TRANSITION","FAILED","Attestation crossed the 3600s freshness limit on its own. Guard closed reason #2 StaleAttestation. New borrows stopped, repay and add collateral stay open.");
+      show("ATTESTATION WENT STALE, simulated\nage crossed 3600s, guard closed reason #2\nnew borrows: stopped\nrepay and add collateral: still open\nbuy a renewal attestation to reopen","no");
+      render();
+    });
+  }else if(ev.reasonCode!==2){S.prevReason=ev.reasonCode;}
+},1000);
+renderRecorded();
+runOp(()=>resetSim(false));
+refreshLive();
+</script>
+</body>
+</html>

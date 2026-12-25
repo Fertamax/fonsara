@@ -1,163 +1,268 @@
-# Fonsara
+# Fonsara Attested Collateral Guard
 
-Built for Stellar Hacks: Full Orbit. Live demo: https://fonsara.pages.dev/#guided
+Borrow only against fresh, proven reserves.
 
-Fonsara traces every asset back to its source.
+Fonsara combines two different project types into one product, not
+two products side by side. Type one is an Attested Collateral Guard
+for repo and lending against a tokenized asset on Stellar. Type two
+is an API marketplace with agent payment and an ML-DSA post quantum
+receipt. One loop joins them: a lending agent buys a fresh reserve
+and NAV attestation refresh from an attestor seller through the
+marketplace, fake payment asset stops before signing at zero merchant
+signatures, the guard consumes exactly that attestation to decide
+borrow, and the PQ receipt digest binds payment hash, attestation
+hash, and guard decision together. Stale attestation or SLA breach
+keeps borrow closed, repay and add collateral stay open, refund and
+seller payout split are components. Vault basket treasury was the
+other candidate type and lost, lower score, no capital, no build.
 
-Provenance inside the x402 challenge, before a payload exists. Not a paywall and not a symbol check. Whatever asset a standard x402 challenge names, Fonsara traces that contract to its issuer before signing. The registry covers Circle USDC and EURC and Paxos PYUSD, with Tether USDT0, MoneyGram MGUSD, Figure YLDS, Franklin Templeton BENJI, AllUnity EURAU, and Ondo USDY verified read only on mainnet. On Stellar testnet, fake and impostor USDC settled without the guard, stopped at 0 merchant signatures with it, and official USDC settled.
+Status, stated plainly: testnet and local tests only, published
+25 Dec 2026 night WIB at https://fonsara.pages.dev and
+https://github.com/Fertamax/fonsara. Zero
+external customers, zero external payers, zero external testers, zero
+external integrators, zero revenue, and no moat yet. The pilot price
+hypothesis is 499 dollars per month per protocol or asset. It is not
+validated by any payer. Mainnet is a future matter and is not claimed.
+No real world asset, real offchain reserves, production attestor,
+independent oracle feed, real bridge, real credential provider,
+market liquidation, redemption against real reserves, custody, or
+debt asset transfer is claimed. A guard ledger liquidation and
+test asset redeem, freeze, and clawback exit run is recorded
+below, bounded as testnet evidence.
+Zero knowledge proof is not claimed. The post quantum receipt is
+type two of the loop, verified on testnet below. It gives no privacy:
+payer, payee, asset, and amount stay public, Stellar transaction
+signatures remain Ed25519, and the PQ signer was a staging account.
 
-**0 merchant signatures to fake or impostor USDC. Calibrated attack suite 16/16. Official USDC settled live on Stellar testnet.**
+Built for Stellar Hacks: Full Orbit. Publication is not a
+DoraHacks submission. Nothing here has been submitted yet.
 
-Scope, stated at the top: The official registry holds Circle USDC and EURC plus Paxos PYUSD on Stellar testnet, and nine entries verified read only on mainnet: Circle USDC and EURC, Paxos PYUSD, Tether USDT0, MoneyGram MGUSD, Figure YLDS, Franklin Templeton BENJI, AllUnity EURAU, and Ondo USDY. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC on testnet. Settlement for every other asset, and mainnet settlement, are not claimed.
+## Parameters, same on every surface
 
-Website: https://fonsara.pages.dev (backup: https://fertamax.github.io/fonsara/)
+- Attestation freshness limit: 3600 seconds.
+- Oracle deviation limit: 200 basis points against NAV.
+- Loan to value cap: 50 percent.
+- Reserve coverage: reserves must cover supply times NAV.
+- Example recorded position: supply 100 FTEST, NAV 1 dollar, required
+  reserves 100 dollars, fresh attestation reserves 105 dollars.
 
-Guided demo, about 90 seconds, no install, wallet, or login: https://fonsara.pages.dev/#guided
+## What is proven with testnet hashes
 
-Provenance lookup, live and read only: https://fonsara.pages.dev/#lookup
+Guard v2 on Stellar testnet, 25 Dec 2026, spike checks 16 of 16. This supersedes the v1 core recorded on 24 Dec 2026.
+FTEST is a self issued test asset, not a real world asset, backed by
+nothing. Positions are a guard ledger.
 
-## Provenance lookup and the official registry
-
-Lookup traces any Stellar testnet contract address back to its source, read only, with no wallet and no payment. Verdicts are official, foreign-sac, contract-token, native, and unknown. Unknown or unreadable origin fails closed.
+- Test asset FTEST: CALVDZGVU2MCZC7Q433UESFSPLSEIX4RSM53GWW5UY7ZJQUEFE36SAU3
+- Guard v2: CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7
+- Fresh attestation, reserves 105 dollars, oracle 1.01 dollars:
+  830c3f81117b19fc64a8771b0f099b42395df286232cc0502525784bc0252482
+- Borrow 4 dollars while fresh:
+  a8a0e45d1625e62f6ada5bfd6c04f9dd9131bfbc3b0a2f29f171a8ac4522ac47
+- Stale attestation stored, borrow refused with Contract error 2.
+  Repay while stale:
+  e26afa7cd7ddef7160605b472f39216549dfc71b3d1287151a1b50d882ce4141
+  Add collateral while stale:
+  27a1e4d540e02868c8b02d5f30a5c822eb7dbe896ccce09e85c35222ce9b19a0
+- Under reserved and oracle deviation attestations each refused borrow
+  with Contract errors 3 and 4. Tampered values and a wrong attestor
+  were refused by signature verification. Refusals were proven by RPC
+  simulation returning the exact contract error, so they have no
+  transaction hash and none is invented for them.
+- Renewal attestation:
+  232300aba80422aab078270ad599e12890939dae780f00e91d1cfcdf13cbc662
+- Borrow again after renewal:
+  4d5c6a277ff95748bda180b480f385ebc9318e65ddf7993408de3b6259b7f7e1
+- Final recorded position: collateral 15 units, debt 4 dollars.
+- Credential registry entry registered e487c39d40f80b907af8e20f6f919cb9ff025f3efc710a39a48cb06de763b14e, suspended 7d8c05922c25dc956a599a96498c91717ccba0bcb1e0c0720ceefaf1c5fb50f2 with borrow refused Contract error 27, reinstated a2af12ac1d8b6f89f03a82933339eda61778db58dd97ae4cd56a9e205dc14537. It is a self issued test registry entry, not a compliance provider check.
+- Origin descriptor registered 8a6df2dc3fdeb6d138466b9d8d4d9e060dcda5bbb3316358a1b712dbb7117cf3, deactivated 081b3fab9376863b61d022f06a0fd68f51f112cf26fffb699efcafb73582ded7 with borrow refused Contract error 31, reactivated b1aa28a10dcd3fa571c05458fb33a2af855d559345b32b9993720d0815a92786. It binds descriptor hashes. It is not a bridge proof and verifies nothing on another chain.
+- Terminal revocation, after the 16 check spike: revoke credential 1046810e5926be25e7650ab6762a3b889bbea143556ab13050cd81193ff5c9e0, borrow and reinstate each refused Contract error 27, repay after revoke 100b8b901a41587cecb57c9e0ef1f9a9335372ed15d98d316a611637d4c76449. Revoked is terminal for that credential id and the guard ends closed by design. Checks 4 of 4. Evidence in evidence/attested-collateral-revocation-v2.json.
+- Recorded hashes: 23 transactions in the main spike plus 2 revocation transactions, 25 total, ledgers 6436469 to 6436497. The demo command re verifies the 23 main spike hashes.
+  Read only verification against Horizon testnet, fail closed:
 
 ```bash
-npm run lookup
-node scripts/lookup.mjs CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ
+npm run verify-recorded
 ```
 
-With no address, the lookup command runs seven labeled examples live on testnet: official USDC, official EURC, official PYUSD, fake USDC, impostor SEP-41 token, native XLM, and an unknown contract.
+A hash counts as verified only when Horizon returns the same hash,
+successful true, and the recorded ledger. Any timeout or network
+failure stays UNKNOWN and the command exits nonzero. UNKNOWN is never
+upgraded to verified.
 
-Registry and settlement are separate claims, kept apart on purpose. Testnet registry: Circle USDC, Circle EURC, Paxos PYUSD. Mainnet registry, read only, nine entries: Circle USDC, Circle EURC, Paxos PYUSD, Tether USDT0 via LayerZero, MoneyGram MGUSD, Figure YLDS, Franklin Templeton BENJI, AllUnity EURAU, and Ondo USDY, verified live against issuer stellar.toml, Stellar developer docs for USDT0, and Horizon on 23 and 24 Dec 2026. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC on testnet. The other eight are verified live in the registry, and their settlement is not claimed. XLM is recognized as native in lookup, not a payment hero asset. Registry membership alone never means an asset is allowed to settle a payment.
+In the recorded guard the oracle price is a value inside the attestation signed by
+the attestor, compared against NAV. It is not a read from an
+independent oracle network. An attestor lying about reserves, NAV,
+and oracle price together is not caught by this check. An attestation
+is only as good as its signer. The guard checks the signature, the
+math, and the clock. It cannot prove reserves sit in a bank account.
 
-## Why this check is missing
+## What is local only
 
-598 different issuers use the code USDC on Stellar mainnet, counted live from Horizon on 24 Dec 2026, with 113 issuers using the code EURC, 124 using PYUSD, 10 using USDT0, 15 using USDE, 13 using MGUSD, 5 using YLDS, and 54 using USDY the same day. Every major asset code is copied. An earlier Horizon scan reported by StellarScan on 14 Dec 2026 found 582: https://stellarscan.org/guides/usdc-on-stellar
+The combination and two type logic is local code with local tests
+only. It is not deployed as one contract and has no single contract
+id. Guard v2 above is the deployed testnet contract, the marketplace
+and PQ hashes below are recorded testnet runs, and the anchored two
+type digest binds them. Do not claim the local logic as onchain
+proof beyond those hashes.
 
-Same code is not the same asset, and no count means proven scams. A symbol cannot tell an agent which one the real issuer issued. Stellar's x402 seller and agent guide warns that discovery listings are untrusted seller data and tells agents to check price, network, and recipient: https://developers.stellar.org/docs/build/agentic-payments/x402/seller-and-agent-guide
+- Guard v2 Soroban code, deployed on testnet as above: attestation v2 binding reserves, NAV, oracle,
+  provenance, credential, and origin, credential registry with active,
+  suspended, revoked, expiry, and version, origin registry, attestor
+  add, remove, and rotate with expiry, version, and audit events,
+  config validation, pause borrow, two step admin, anti replay
+  sequence, thin health and liquidation guard ledger, errors 1 to 36.
+  Cargo tests 18 of 18 at build time. Deployed wasm sha256
+  7a3960f51622b4912e725273951f28ec19eac91bab76f66a5d278a2901da8db1,
+  matching the local build file hash.
+- Combination loop in src/combination-loop.mjs and two type loop in
+  src/two-type-loop.mjs: one borrow decision with separate attestor
+  and oracle signer, credential and revocation, cross chain
+  provenance binding, attestation purchase, SLA and refund component,
+  PQ receipt digest binding, hash chained record including failures.
+  Local tests, agent payment inside the loop as the attestation
+  purchase, never as a standalone marketplace claim.
+- Website site/index.html: page to page product application,
+  Home, Console, Bridge checkout, Record, Recorded proof, Limits.
+  Console runs the two type loop with eight gates and one verdict.
+  Clicks are a deterministic simulation labeled simulated. Live panels
+  read central data when a backend serves the page and testnet
+  providers now or stay UNKNOWN
+  fail closed. Recorded proof is labeled recorded, 31 main loop hashes plus
+  30 exit transaction contents verified separately in evidence, and
+  verifies by Horizon plus two RPC provider quorum. Website clicks
+  stay simulated.
 
-Asset origin is not on that list. Fonsara fills that missing check before a payment payload is created.
+Authority graph and exit, recorded testnet 25 Dec 2026: a fresh guard
+CBKXM5PCMDCOD5NJC7B5JFJK3RFB7QYBBU54MZU7JQ6REZ5EQG3JKZU2 and test asset
+CCFEGQSXKMBBIGQNJQ3ALW5YJ3WQKPUPLE2D6P3MEXKFQCY555UJDKVW ran the exit
+end to end, evidence/exit-governance-run.json, 19 of 19 checks, 30 of
+30 transaction contents verified by decoded envelope, not by success
+flag alone. NAV halved, liquidation guard seized 4.2 ledger units to
+the liquidator, hash
+a57222f901a575f7bfdd2491b7ddb2b10d41f2dc4c2c31e8be3a06260a1b89ad
+ledger 6438664, borrower repaid and withdrew, attestor rotated and
+the old key was rejected, a short lived credential expired and closed
+borrow while repay and withdraw stayed open, credential revoke stayed
+terminal, and the asset layer ran redeem, freeze blocking redeem and
+transfer, unfreeze, redeem, and admin clawback. The authority graph
+names mint, freeze, and clawback PRESENT for this test asset, upgrade
+ABSENT_IN_EVIDENCE within the complete source function lists, verdict
+AUTHORITY_PRESENT_NAMED, never SAFE. Strict flags rejecting mint,
+freeze, or clawback reject this asset. That is the honest result.
 
-## Defense in depth: spendControls plus provenance, tested together
+Known gaps, not claimed as solved: NAV deviation against issued
+value, authority of any real issuer beyond the evidence supplied to
+the graph, real custody and debt transfer, market liquidation or
+auction, and a recognized production trust root. UNKNOWN must never
+become SAFE. Admin is trusted, with no multisig and no timelock. No
+audit is claimed.
 
-Combined spike, 23 Dec 2026, selection and pre-payment hook only. The hook always aborted before payload creation, the dummy signer could not sign, and the merchant received 0 payment signatures in every case. No new signature, settlement, key, or capital.
+## Type two, API marketplace agent payment PQ receipt, recorded
 
-- Default spendControls plus Fonsara, fake USDC: rejected by spendControls as a non-default asset before the Fonsara hook ran.
-- Default spendControls plus Fonsara, impostor token: rejected the same way.
-- Default spendControls plus Fonsara, official USDC: passed selection, Fonsara verdict ALLOWED, spike stopped before payload creation.
-- Opt-in to any asset (`allowedAssets: true`) plus Fonsara, fake and impostor: passed spendControls, Fonsara verdict BLOCKED before a payload existed, merchant signatures 0.
-- Opt-in to any asset plus Fonsara, official USDC: passed both layers, spike stopped before payload creation.
-- Tight USD cap plus Fonsara, official USDC: rejected by spendControls before the hook ran.
+Recorded on Stellar testnet, agent, merchant, seller, and PQ signer
+all staging accounts, zero external sellers or payers. API purchase
+in official USDC
+fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e
+ledger 6422550, seller payout split
+9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015
+ledger 6422551, ML-DSA PQ receipt verify onchain
+3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389
+ledger 6422552, slow purchase
+8688c55330b9fa6070deaee8afd1818224f9343958f09c1586638467a0112f1b
+ledger 6422554, SLA breach refund
+3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e
+ledger 6422555. Fake asset purchase blocked before signing at zero
+merchant signatures, no transaction hash invented for it. PQ contract
+CCTRTIWHTFQC2LH7DXKM4RTBP76RDMCLKKTGNIS3SPMF3SGDOIBT4AGS. The receipt
+proves the registered ML-DSA signer signed the payment binding and
+Soroban verified it. It does not prove API delivery quality or signer
+recognition. Zero knowledge proof is not claimed.
 
-So the honest claim is narrower. Default spendControls already bound non-default assets and amounts, and Fonsara does not claim that layer. When an agent opts into non-default assets, the case discovery creates, Fonsara names the source inside the challenge and blocks fake or impostor origin before signing. The recorded arena baseline relaxed `allowedAssets` so the guard was the only variable. Use both layers, and know which one stopped what.
+Two type digest
+0ace2f3ecfde89426289ed2d19fef75697a07dfd28398a3d977ed95b949d665f
+anchored on testnet
+ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4
+ledger 6438548, verify true, tamper false. Anchor proves digest and
+payment hash recorded together, not reserve truth, API quality,
+customers, payer, or moat. Attestation refresh price 0.01 USDC
+testnet is an unvalidated hypothesis, same as the pilot price.
 
-## Proof in one command
+## Run it from a clean copy
+
+Node 20 or newer. No wallet, no login, no secret for these commands.
 
 ```bash
-npm install
+npm ci --ignore-scripts
+npm test
 npm run demo
+npm run example
 ```
 
-No API key, no wallet, no faucet. An earlier public clone run on 22 Dec 2026 passed the demo in 2.680 seconds and the suite 16/16 from the then 27 public files. The published repo has 29 files including scripts/check-mpp.mjs. A fresh clone run from the published repo is still pending, so clone proof is not claimed for the current code yet. Recorded versus live is labeled in the output. The demo re-verifies the recorded 21 Dec 2026 settlement hashes on Horizon at run time and runs the provenance verifier live against official USDC, a real issued fake USDC, and a SEP-41 impostor token with symbol USDC. The 0 signature outcomes, the replay rejection, and the 16/16 suite score are recorded outcomes read from evidence, not re-run inside the demo. If Horizon cannot be reached, the demo says so and exits nonzero instead of claiming the recorded proof was checked.
+npm run demo re verifies the 23 main guard spike hashes read only
+against Horizon testnet and fails closed as UNKNOWN when Horizon
+cannot be reached. The website proof page verifies all 31 recorded
+hashes by Horizon plus two RPC provider quorum. npm run example runs
+the local combination loop example offline with simulated parties and
+four chained decisions. Open site/index.html as a local file to click
+the simulated two type loop. Nothing on that page signs, pays,
+borrows, or touches a wallet. Central data is read from the same origin at /healthz when a
+backend serves the page,
+schema validated, UNKNOWN fail closed when absent or disagreeing.
 
-## Hero result, baseline versus Fonsara
-
-Same inputs, Stellar testnet, standard x402 through the x402.org facilitator with no API key.
-
-Without Fonsara, an agent paid real issued fake USDC and settlement succeeded. With Fonsara, the same payment was blocked before a payload was created and the merchant received 0 payment signatures.
-
-Without Fonsara, an agent paid a SEP-41 impostor token reporting symbol USDC and settlement succeeded. With Fonsara, that payment was also blocked before a payload was created, merchant signatures 0.
-
-With Fonsara, official USDC settled live. Replaying the same payment signature was rejected with status 402. When Horizon was made unreachable in the full x402 flow, Fonsara failed closed and no payload was created.
-
-Calibrated attack suite score: 16/16, with expected labels written before the run. The suite includes cases that must stay allowed, so it does not pass by blocking everything.
-
-## What the evidence shows, and does not show
-
-Shows: fake and impostor USDC settled without the guard on testnet; with Fonsara on the same inputs both blocked before a payload existed with 0 merchant signatures; official USDC settled through standard x402 on testnet; default spendControls already reject non-default assets, and after opt-in Fonsara blocked fake and impostor in the combined spike; lookup traces testnet contracts live across USDC, EURC, and PYUSD, batch lookup traces up to 10 pairs with an exportable receipt digest, the endpoint checker evaluates every x402 accepts entry, an MPP charge challenge checker runs the same verifier, CCTP preflight blocks a lookalike spender, and the website verifies nine mainnet registry entries read only; calibrated suite 16/16 including legitimate cases.
-
-Does not show: mainnet settlement, custody, or an EURC, PYUSD, USDT0, or USDY settlement hash; a fresh settlement on every demo run; receipt anchoring onchain or bought-resource origin; replay to a different endpoint; clone proof for the current published code; users, or who pays. Those stay stated as limits or UNKNOWN.
-
-Evidence a judge can open:
-
-- Hero run official USDC settlement, the hash bound by the receipt digest below: https://stellar.expert/explorer/testnet/tx/a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1
-- Arena run official USDC settlement, the separate recorded run whose signature was replayed and rejected: https://stellar.expert/explorer/testnet/tx/ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789
-- Fake USDC baseline settlement without Fonsara: https://stellar.expert/explorer/testnet/tx/d3b8d03b68488a73caf241d74340465bd7c8e4db8170aa25ebb8577ccf74cdbc
-- Impostor USDC baseline settlement without Fonsara: https://stellar.expert/explorer/testnet/tx/d49f046bb022bfac3912baadf6b5325e330d47fef933b3f6e5fc76e7ae20f612
-- Impostor token contract CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N, created in https://stellar.expert/explorer/testnet/tx/2b9c5f2a288851eed7517440cfd53c61213ca72ed7987f070309f3cf88069520
-- Raw runs: evidence/hero-run.json, evidence/arena-run.json, evidence/attack-suite.json, evidence/impostor.json
-- Hero run receipt digest binding that run challenge, decision, and settlement hash a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1: 680674b32ff864b156f8492b9ba29a899be0dea54478f8d19b08a6eb78beda5d
-
-## How it works
-
-An x402 challenge names an asset contract. A symbol proves nothing. Official USDC must match the verified registry SAC exactly, with issuer flags read live on Horizon. For any other contract, Fonsara reads the contract instance through Soroban RPC. For a Stellar Asset Contract it reads the asset name in CODE:ISSUER form, then derives the canonical SAC address from code, issuer, and network passphrase and compares it exactly with the challenged contract. A contract token that is not the official USDC SAC is blocked by origin, whatever symbol it reports. The payment policy still allows only the settlement-proven asset, official USDC, while lookup and the registry also recognize EURC and PYUSD on testnet and USDY on mainnet without claiming their settlement. Policy checks run in the same hook before payment creation: network, scheme, amount limits, challenge expiry when present, and an optional payTo allowlist. Unknown upstream data fails closed.
-
-The verifier is src/verifier.mjs, also the package entry point. A short integration example that runs read only against live testnet is examples/integrate.mjs, run it with npm run example. The merchant arena is src/merchant.mjs. The agent manual is AGENT.md.
-
-## Check an endpoint without paying
+Guard contract tests, local only:
 
 ```bash
-node scripts/check-endpoint.mjs <paid-endpoint-url>
+npm run test:guard
 ```
 
-This fetches the x402 challenge, verifies asset provenance, prints a machine readable verdict, and never pays.
+## Backend central data and bridge checkout, simulated where stated
 
-## Rebuild the live arena
+Backend code is in backend, 11 modules, no new dependency, run
+locally with npm run backend on 127.0.0.1:8787. It serves the
+attestation refresh API, guard decision service, two type loop
+records, governance registry with rotate, revoke, expiry, and
+audit, an indexer hash chain that keeps failures, testnet RPC
+quorum with timeout fail closed, API key hash auth with roles and
+rate limit, health, readiness, metrics, structured logs, SQLite
+persistence through node:sqlite when available with atomic file
+fallback, and OpenAPI 3.1 in backend/openapi.json. The backend
+signs nothing, holds no private keys, sends no transactions, and
+rejects mainnet RPC URLs. Purchase outcomes on the loop endpoint
+are caller recorded, not settlement verified by the backend. No
+public backend deployment is claimed, so the published website
+shows central data as UNKNOWN unless a backend serves it same
+origin. Details in backend/README.md.
 
-Builders who want fresh testnet accounts and fresh settlements can run:
+Bridge checkout lives inside the website, Bridge checkout page,
+four routes into Stellar testnet USDC: rupiah anchor onramp, and
+Solana, BNB Chain, and Ethereum USDC with cross chain provenance
+descriptors. It is a deterministic simulated testnet adapter, not
+a real bridge. Quote shows fee, slippage, minimum received, and
+120 second expiry, wallet connection is non custody with a
+deterministic mock signer labeled not cryptographic, no secret is
+ever asked for, bridge signatures stay 0, and a completed
+simulated checkout can pay the attestation refresh price as a
+simulated record. Anchor partner, bridge operator, live rate, KYC,
+source chain finality, and settlement are UNKNOWN. Mainnet is a
+future matter and is not claimed.
 
-```bash
-npm run setup
-npm run hero
-npm run arena
-npm run suite
-```
+## Market, payer, and maturity, without decoration
 
-Setup creates testnet accounts, funds them with Friendbot, creates trustlines, issues the fake USDC, and buys official testnet USDC by path payment. Secrets stay in .secrets/accounts.json, which is gitignored. Never commit that file. The impostor token source is contracts/impostor-token, built with stellar contract build, deployed by npm run deploy-impostor.
+Who pays is UNKNOWN. The hypothesis, untested, is a lending, repo, or
+vault protocol accepting tokenized collateral, a borrower agent
+paying 0.01 USDC per attestation refresh, then a small RWA issuer
+that wants its asset accepted. Pilot price hypothesis is 499 dollars
+per month, not validated, and neither is the per refresh price. Beta comes before market claims. If beta produces no
+external payer or integrator, the market claim is dropped, not
+polished. Proof of reserves and oracle guards are known market
+patterns. The candidate value here is the composition and the
+fail closed asymmetric stop on Stellar, not the invention of
+attestation, and composition alone is not a moat.
 
-## Limits, stated plainly
-
-Settlement proof is Stellar testnet. The website mainnet panel is read-only registry and lookup only. No mainnet settlement, no custody, and no wallet is asked for. The receipt digest proves agreement with the recorded challenge, decision, and settlement hash. It does not prove the origin of the resource being bought, and the receipt is not anchored onchain yet. Replay rejection was proven for resending the same payment signature to the same endpoint. The attack suite mixes live testnet cases with injected upstream failure and non-canonical contract cases, and each case is labeled in evidence/attack-suite.json. The official registry holds Circle USDC and EURC plus Paxos PYUSD on Stellar testnet, and nine entries verified read only on mainnet. Lookup can trace any contract address to its source. The x402 settlement proven with a hash is official USDC on testnet. Settlement for the other eight registry assets is not claimed.
+There is no SLA, no support commitment, no operating entity, and no
+insurance. One maintainer, bus factor one, 0.x maturity. MIT license,
+no warranty. Do not put mainnet funds behind this code on the strength
+of testnet hashes. Mainnet is future work and is not claimed here.
 
 ## License
 
 MIT. See LICENSE.
-
-## Seven new dollars, mapped honestly
-
-The official mixtape list is USDC, EURC, PYUSD, USDT0, USDE, MGUSD, YLDS.
-Fonsara does not treat them as equal. USDC, EURC, and PYUSD are registry
-verified from primary issuer sources. USDT0 is registry verified read only
-on mainnet from Stellar developer docs, bridged unified supply via
-LayerZero, clawback enabled, mainnet only. MGUSD is permissioned and registry verified from the
-mgusd.moneygram.com stellar.toml. YLDS is yield-bearing, permissioned,
-and registry verified from the ylds.com stellar.toml. USDE is synthetic
-and bridged and stays classified, not a registry entry. None is
-authorized to pay. BENJI and EURAU join the mainnet registry as a fund
-share and an official SEP-41 contract, labeled as what they are. USDY is a
-separate RWA yield row. Same-code issuer counts move daily and are dated
-wherever shown.
-
-## More pairs, more surfaces, same gate
-
-Batch lookup traces up to 10 unique contract addresses live and exports a
-receipt JSON whose digest binds verdicts, network, source, and claim
-boundary: `node scripts/lookup.mjs --receipt <addr> <addr>`. The endpoint
-checker evaluates every x402 accepts entry and classes each ALLOWED,
-REGISTRY_ONLY, or BLOCKED: `npm run check-endpoint -- <url>`. The MPP
-charge checker parses the official draft challenge and runs the same
-verifier before signing: `npm run check-mpp -- <url>`. CCTP preflight
-blocks an approve to a lookalike spender before any allowance signature.
-None of these pays, signs, bridges, or claims settlement beyond official
-USDC on testnet.
-
-## Stellar themes, claimed only where proven
-
-Agent payments: x402 gate proven with a hash, MPP charge checker read
-only, MPP settlement not claimed. Stablecoins: registry pairs above,
-settlement only USDC testnet. Cross-chain: USDT0 LayerZero provenance and
-CCTP preflight, no bridge transfer claimed. Post-quantum: ML-DSA contract
-accounts are live on mainnet since Protocol 30 and the provenance verdict
-does not depend on signer type, but Fonsara claims no post-quantum signer
-or ML-DSA hash. ZK: BN254 and Poseidon host functions are live, official
-private payments are still developer preview, Fonsara verdicts stay public
-and auditable, no privacy or ZK proof is claimed.

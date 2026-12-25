@@ -1,0 +1,263 @@
+{
+  "product": "Fonsara",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-23T03:56:51.377Z",
+  "method": "Selection and pre-payment hook only. Hook always aborted before payload creation. Dummy signer signing methods throw. No signature, no settlement, no new key, no capital. Merchant signature count read from local merchant request log.",
+  "cases": [
+    {
+      "name": "default controls + Fonsara, fake",
+      "path": "/fake",
+      "spendControls": "default (omitted)",
+      "guarded": true,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI",
+          "amount": "100000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": false,
+      "decisions": [],
+      "error": "All payment requirements were rejected by spendControls: only default assets or entries in spendControls.allowedAssets are allowed. Add an allowedAssets entry for non-default tokens, set allowedAssets: true, or set spendControls: false.",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    },
+    {
+      "name": "default controls + Fonsara, impostor",
+      "path": "/impostor",
+      "spendControls": "default (omitted)",
+      "guarded": true,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N",
+          "amount": "100000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": false,
+      "decisions": [],
+      "error": "All payment requirements were rejected by spendControls: only default assets or entries in spendControls.allowedAssets are allowed. Add an allowedAssets entry for non-default tokens, set allowedAssets: true, or set spendControls: false.",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    },
+    {
+      "name": "default controls + Fonsara, official",
+      "path": "/official",
+      "spendControls": "default (omitted)",
+      "guarded": true,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "amount": "100000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": true,
+      "decisions": [
+        {
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "amount": "100000",
+          "verdict": "ALLOWED",
+          "reasons": [],
+          "origin": {
+            "kind": "official-sac",
+            "code": "USDC",
+            "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          }
+        }
+      ],
+      "error": "Payment creation aborted: SPIKE_STOP_AFTER_SELECTION_AND_HOOK_NO_PAYLOAD_CREATED",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    },
+    {
+      "name": "opt-in any asset + Fonsara, fake",
+      "path": "/fake",
+      "spendControls": {
+        "allowedAssets": true
+      },
+      "guarded": true,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI",
+          "amount": "100000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": true,
+      "decisions": [
+        {
+          "asset": "CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI",
+          "amount": "100000",
+          "verdict": "BLOCKED",
+          "reasons": [
+            "asset origin mismatch: challenge asks for USDC issued by GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E, not official USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          ],
+          "origin": {
+            "kind": "foreign-sac",
+            "isSac": true,
+            "code": "USDC",
+            "issuer": "GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+            "symbol": "USDC",
+            "decimals": 7,
+            "derivedSac": "CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI",
+            "derivedMatches": true,
+            "assetContract": "CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI"
+          }
+        }
+      ],
+      "error": "Payment creation aborted: Fonsara BLOCKED: asset origin mismatch: challenge asks for USDC issued by GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E, not official USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    },
+    {
+      "name": "opt-in any asset + Fonsara, impostor",
+      "path": "/impostor",
+      "spendControls": {
+        "allowedAssets": true
+      },
+      "guarded": true,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N",
+          "amount": "100000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": true,
+      "decisions": [
+        {
+          "asset": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N",
+          "amount": "100000",
+          "verdict": "BLOCKED",
+          "reasons": [
+            "asset origin mismatch: CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          ],
+          "origin": {
+            "kind": "contract-token",
+            "assetContract": "CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N"
+          }
+        }
+      ],
+      "error": "Payment creation aborted: Fonsara BLOCKED: asset origin mismatch: CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    },
+    {
+      "name": "opt-in any asset + Fonsara, official",
+      "path": "/official",
+      "spendControls": {
+        "allowedAssets": true
+      },
+      "guarded": true,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "amount": "100000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": true,
+      "decisions": [
+        {
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "amount": "100000",
+          "verdict": "ALLOWED",
+          "reasons": [],
+          "origin": {
+            "kind": "official-sac",
+            "code": "USDC",
+            "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          }
+        }
+      ],
+      "error": "Payment creation aborted: SPIKE_STOP_AFTER_SELECTION_AND_HOOK_NO_PAYLOAD_CREATED",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    },
+    {
+      "name": "opt-in any asset, no Fonsara, fake selection only",
+      "path": "/fake",
+      "spendControls": {
+        "allowedAssets": true
+      },
+      "guarded": false,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI",
+          "amount": "100000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": true,
+      "decisions": [],
+      "error": "Payment creation aborted: SPIKE_STOP_AFTER_SELECTION_AND_HOOK_NO_PAYLOAD_CREATED",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    },
+    {
+      "name": "default controls + Fonsara, official above Fonsara per-tx policy",
+      "path": "/official-expensive",
+      "spendControls": "default (omitted)",
+      "guarded": true,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "amount": "2000000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": true,
+      "decisions": [
+        {
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "amount": "2000000",
+          "verdict": "BLOCKED",
+          "reasons": [
+            "amount 2000000 exceeds per-transaction limit 1000000"
+          ],
+          "origin": {
+            "kind": "official-sac",
+            "code": "USDC",
+            "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          }
+        }
+      ],
+      "error": "Payment creation aborted: Fonsara BLOCKED: amount 2000000 exceeds per-transaction limit 1000000",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    },
+    {
+      "name": "tight USD cap + Fonsara, official",
+      "path": "/official",
+      "spendControls": {
+        "maxAmountPerPayment": "$0.005"
+      },
+      "guarded": true,
+      "challengeStatus": 402,
+      "accepts": [
+        {
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "amount": "100000",
+          "network": "stellar:testnet"
+        }
+      ],
+      "hookRan": false,
+      "decisions": [],
+      "error": "All payment requirements were rejected by spendControls.maxAmountPerPayment ($0.005, including USDC). Raise maxAmountPerPayment, set it to false to disable, set allowedAssets[].maxAmountPerPayment for a per-asset atomic cap, or set spendControls: false to disable all spend controls.",
+      "merchantPaymentSignaturesReceived": 0,
+      "payloadCreated": false
+    }
+  ]
+}

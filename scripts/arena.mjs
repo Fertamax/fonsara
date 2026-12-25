@@ -7,7 +7,7 @@ import { x402Client, x402HTTPClient } from "@x402/fetch";
 import { createEd25519Signer } from "@x402/stellar";
 import { ExactStellarScheme } from "@x402/stellar/exact/client";
 import { createMerchant } from "../src/merchant.mjs";
-import { verifyPaymentRequirement, identifySacOrigin } from "../src/verifier.mjs";
+import { verifyPaymentRequirement, identifySacOrigin, createReplayGuard, createDailyLimitGuard, fetchWithTimeout, formatReasons } from "../src/verifier.mjs";
 
 const RPC_URL = "https://soroban-testnet.stellar.org";
 const accounts = JSON.parse(
@@ -30,8 +30,12 @@ await new Promise((resolve) => server.once("listening", resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 const signer = createEd25519Signer(accounts.payer.secret, "stellar:testnet");
 
-function makeClient({ guarded, verifierOptions = {} }) {
+const ROUTE_PRICES = { "/official": "100000", "/impostor": "100000" };
+
+const spendGuard = createDailyLimitGuard();
+function makeClient({ guarded, verifierOptions = {}, path = "/official" }) {
   const decisions = [];
+  const replayGuard = createReplayGuard();
   const client = x402Client.fromConfig({
     schemes: [
       { network: "stellar:*", client: new ExactStellarScheme(signer, { url: RPC_URL }) },
@@ -41,12 +45,25 @@ function makeClient({ guarded, verifierOptions = {} }) {
   if (guarded) {
     client.onBeforePaymentCreation(async ({ selectedRequirements }) => {
       const decision = await verifyPaymentRequirement(selectedRequirements, {
-        identifyOrigin: (id) => identifySacOrigin(id, { rpcUrl: RPC_URL, sdk }),
+        identifyOrigin: (id) => identifySacOrigin(id, { sdk }),
+        sdk,
+        endpoint: `${base}${path}`,
+        replayGuard,
+        spendGuard,
+        strictChallenge: true,
+        resource: `${base}${path}`,
+        policy: {
+          expectedContext: {
+            amount: ROUTE_PRICES[path],
+            payTo: accounts.merchant.publicKey,
+            endpoint: `${base}${path}`,
+          },
+        },
         ...verifierOptions,
       });
       decisions.push({ requirements: selectedRequirements, decision });
       if (decision.verdict !== "ALLOWED") {
-        return { abort: true, reason: `Fonsara BLOCKED: ${decision.reasons.join("; ")}` };
+        return { abort: true, reason: `Fonsara BLOCKED: ${formatReasons(decision.reasons)}` };
       }
     });
   }
@@ -54,16 +71,16 @@ function makeClient({ guarded, verifierOptions = {} }) {
 }
 
 async function attempt(path, { guarded, verifierOptions } = {}) {
-  const { client, httpClient, decisions } = makeClient({ guarded, verifierOptions });
+  const { client, httpClient, decisions } = makeClient({ guarded, verifierOptions, path });
   const before = requestLog.filter((r) => r.hasPaymentSignature).length;
-  const first = await fetch(`${base}${path}`);
+  const first = await fetchWithTimeout(`${base}${path}`, {}, 10_000);
   const paymentRequired = httpClient.getPaymentRequiredResponse((n) => first.headers.get(n));
   let outcome;
   let replayHeaders = null;
   try {
     const payload = await client.createPaymentPayload(paymentRequired);
     replayHeaders = httpClient.encodePaymentSignatureHeader(payload);
-    const paid = await fetch(`${base}${path}`, { headers: replayHeaders });
+    const paid = await fetchWithTimeout(`${base}${path}`, { headers: replayHeaders }, 30_000);
     let settle = null;
     let settleError = null;
     try {
@@ -103,7 +120,7 @@ try {
   console.log(JSON.stringify(official.outcome));
   if (official.replayHeaders) {
     const before = requestLog.filter((r) => r.hasPaymentSignature).length;
-    const replay = await fetch(`${base}/official`, { headers: official.replayHeaders });
+    const replay = await fetchWithTimeout(`${base}/official`, { headers: official.replayHeaders }, 30_000);
     const replayBody = (await replay.text()).slice(0, 2000);
     const { httpClient } = makeClient({ guarded: true });
     let replaySettle = null;
@@ -144,7 +161,7 @@ for (const r of Object.values(results)) delete r.replayHeaders;
 
 const evidence = {
   product: "Fonsara",
-  tagline: "Fonsara traces every asset back to its source.",
+  scope: "Pre-signature provenance check, testnet payment authorization only for USDC and EURC with proven settlement.",
   network: "stellar:testnet",
   recordedAt: new Date().toISOString(),
   impostorContract: impostor.impostorContract,

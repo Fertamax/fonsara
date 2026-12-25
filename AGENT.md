@@ -1,38 +1,135 @@
 # Fonsara agent manual
 
-Fonsara traces every asset back to its source.
+Fonsara Attested Collateral Guard. Borrow only against fresh, proven
+reserves.
 
-Use this manual when an AI agent is about to pay an x402 endpoint on Stellar and must know whether the asset is genuine before signing.
+Use this manual when an agent or integrator is about to open a new
+borrow against a tokenized asset in a repo or lending protocol on
+Stellar. Fonsara is two project types in one loop: the agent buys a
+fresh attestation refresh through the API marketplace, the Attested
+Collateral Guard consumes exactly that attestation to decide borrow,
+and the ML-DSA PQ receipt digest binds payment, attestation, and
+decision. Fake payment asset stops before signing at zero merchant
+signatures. SLA breach refunds as a component and borrow is not
+attempted.
 
 ## The one rule
 
-Never trust a symbol. A token can report symbol USDC and still be an impostor. Trust only asset origin: the asset contract in the challenge, read back from Soroban RPC, matched against the canonical Stellar Asset Contract for the expected code and issuer.
+Never trust a listing. A tokenized asset listed once is not proven
+forever. Reserves move, NAV moves, credentials get revoked, origin
+descriptors get deactivated. New borrows open only while every gate
+passes at the moment of the borrow decision.
 
-## Check before paying
+## The gates, same parameters on every surface
 
-Run the endpoint checker first. It never pays.
+1. Payment asset provenance allowed before signing. Fake asset means
+   zero merchant signatures, no attestation consumed, no borrow.
+2. Attestation API delivered inside SLA, PQ receipt digest bound to
+   payment, attestation, and decision. SLA breach means refund
+   component and borrow not attempted.
+3. Fresh signed reserve and NAV attestation, age at most 3600
+   seconds, signature verified against a recognized attestor.
+4. Reserve coverage, reserves cover supply times NAV.
+5. Oracle deviation within 200 basis points against NAV.
+6. Loan to value within the 50 percent cap.
+7. Credential status active, not suspended, not revoked, not expired.
+   Revoked is terminal for that credential id.
+8. Cross chain origin provenance descriptor active and bound.
 
-```bash
-node scripts/check-endpoint.mjs https://example.com/paid
-```
+Any gate fails, is stale, is unreadable, or disagrees, and new
+borrows stop fail closed with the reason named. Repay and add
+collateral always stay open. Stopping new risk must not freeze users.
+A valid renewal attestation opens the guard again.
 
-Read the verdict field. ALLOWED means provenance and policy passed. BLOCKED means do not create a payment payload. Report the reasons exactly as printed. Do not retry a blocked payment with a different asset unless the human asks.
+## Never trust open by itself
 
-## Embed the guard
+Guard open is not a trust label. It means one decision, at one
+moment, against one attestation, did not find a reason to stop.
+Before borrowing, independently confirm the asset, the attestor,
+the reserves, NAV, oracle price, credential, origin, amount, and
+expiry against what the human intended. Recheck immediately before
+signing. An attestation older than the decision it supports is
+stale evidence, not permission.
 
-Import verifyPaymentRequirement and identifySacOrigin from src/verifier.mjs. Call the verifier inside the x402 client hook that runs before payment creation. If the verdict is not ALLOWED, abort creation. That ordering is the product: a blocked payment must leave the merchant with zero payment signatures.
-
-Set policy limits for the task: per transaction limit, daily limit and spent today, and an allowed payTo when the merchant is known in advance. Unknown upstream data must fail closed.
+The guard checks the signature, the math, and the clock. It cannot
+prove reserves sit in a bank account. An attestor lying about
+reserves, NAV, and oracle price together is not caught. In the
+recorded testnet guard the oracle price is a value inside the
+attestation signed by the attestor, not a read from an independent
+oracle network.
 
 ## Prove it
 
 ```bash
-npm run demo
-npm run suite
+npm test
+npm run example
+npm run verify-recorded
+npm run test:guard
 ```
 
-The demo needs no wallet and no API key. It verifies recorded settlement hashes on Horizon and re-runs live provenance checks. The suite score and every case label are in evidence/attack-suite.json.
+Guard v2 on Stellar testnet:
+CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7
+Spike checks 16 of 16 plus terminal revocation 4 of 4, 25 recorded
+hashes, ledgers 6436469 to 6436497. FTEST is a self issued test
+asset, not a real world asset. The credential registry entry and
+origin descriptor in the recorded run are self issued test entries,
+not a compliance provider and not a bridge proof.
+Type two recorded hashes: API purchase
+fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e,
+payout 9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015,
+PQ receipt verify
+3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389,
+SLA refund 3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e.
+Two type digest anchored
+ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4
+ledger 6438548, verify true, tamper false. Anchor proves the digest
+was recorded, not reserve truth, API quality, customers, payer, or
+moat. Combination and two type logic is local code with local tests.
+Website clicks are a deterministic simulation labeled simulated,
+recorded proof is labeled recorded, live panels read central
+data when a backend serves the page and testnet providers or
+stay UNKNOWN. The published static website has no public backend
+deployment, so central data stays UNKNOWN there.
 
-## Limits
 
-Testnet proof only. No custody. The current policy allows exactly one asset, Circle issued USDC on Stellar testnet. The hero run receipt digest 680674b32ff864b156f8492b9ba29a899be0dea54478f8d19b08a6eb78beda5d binds that run challenge, decision, and settlement hash a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1, and is not anchored onchain yet. If Horizon or Soroban RPC cannot be read, Fonsara blocks. That is intended behavior, not an error to bypass.
+## Backend, bridge, authority, exit
+
+Backend code in backend is central data for the loop, run locally
+with npm run backend. It signs nothing, holds no private keys,
+sends no transactions, rejects mainnet RPC, and purchase outcomes
+are caller recorded. No public backend deployment is claimed.
+
+Bridge checkout inside the website is a deterministic simulated
+testnet adapter for rupiah and Solana and BNB Chain and Ethereum
+routes into Stellar testnet USDC. It is not a real bridge.
+Anchor partner, operator, live rate, KYC, finality, and
+settlement are UNKNOWN, mock signer is not cryptographic, bridge
+signatures stay 0, no secret is ever asked for.
+
+Authority graph names mint, freeze, clawback, and upgrade from
+explicit evidence as PRESENT, ABSENT_IN_EVIDENCE, or UNKNOWN.
+UNKNOWN never becomes SAFE. A recorded testnet exit run seized
+guard ledger units and ran redeem, freeze, unfreeze, and
+clawback on a self issued test asset. That is not market
+liquidation, redemption against real reserves, custody, or debt
+transfer.
+
+## Limits, plain
+
+Testnet and local tests only, published 25 Dec 2026 night WIB.
+Zero external customers,
+zero external payers, zero external testers, zero external
+integrators, zero revenue, no moat yet. Pilot price 499 dollars
+per month per protocol or asset and 0.01 USDC per attestation refresh
+are unvalidated hypotheses. Mainnet is a future matter and is not
+claimed. No real world asset, real offchain reserves, production
+attestor, independent oracle, real bridge, real credential provider,
+market liquidation, redemption against real reserves, custody, or
+debt asset transfer is claimed.
+Zero knowledge proof is not claimed. The PQ receipt gives no privacy
+and its signer was a staging account.
+
+Legacy provenance code remains in the repo as recorded history and a
+component of the payment gate. A standalone marketplace, refund, or
+provenance claim is not the product. The product is the two type
+loop above.

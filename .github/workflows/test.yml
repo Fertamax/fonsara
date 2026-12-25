@@ -1,0 +1,52 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Syntax of every site and bridge script
+        run: |
+          for f in $(find site bridge backend -name '*.js' -o -name '*.mjs'); do
+            node --check "$f"
+          done
+      - name: Backend contract and secret scan
+        run: |
+          node -e "const d=JSON.parse(require('fs').readFileSync('backend/openapi.json','utf8')); if(d.openapi!=='3.1.0') process.exit(1)"
+          if grep -R "sk_live_\|AKIA\|-----BEGIN" backend site bridge README.md; then
+            echo "possible secret in tracked files"
+            exit 1
+          fi
+      - name: Package contents
+        run: npm pack --dry-run
+
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - name: Collateral guard tests and wasm
+        working-directory: contracts/collateral-guard
+        run: |
+          cargo test --locked
+          cargo build --locked --target wasm32v1-none --release
+          ls -lh target/wasm32v1-none/release/fonsara_collateral_guard.wasm

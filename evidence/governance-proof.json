@@ -1,0 +1,226 @@
+{
+  "product": "Fonsara",
+  "proof": "spend governance, idempotency anti double-charge, payment indexer",
+  "generatedAt": "2026-12-24T12:41:29.524Z",
+  "scope": {
+    "local": "All governance, idempotency, audit chain, and indexer checks in this file ran locally and deterministically with a fixed clock. Settlement hashes in the local checks are deterministic stand-ins, not transactions.",
+    "onchain": "No new payment was run. The only onchain reference is the earlier Stellar testnet arena run in evidence/arena-run.json, where replaying the same x402 payment signature after the first settlement was rejected with status 402.",
+    "mainnet": "No mainnet funds, keys, or signatures were used or claimed."
+  },
+  "parameters": {
+    "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "assetNote": "official Stellar testnet USDC contract, used as the asset identifier only",
+    "decimals": 7,
+    "amountPerPayment": "1000000",
+    "amountPerPaymentDisplay": "0.1",
+    "dailyLimitPerCombination": "5000000",
+    "dailyLimitPerCombinationDisplay": "0.5",
+    "payeeA": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+    "payeeB": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V"
+  },
+  "results": {
+    "governance": {
+      "attempts": 10,
+      "settled": 5,
+      "governanceRejected": 5,
+      "committedAfterLimit": "5000000",
+      "otherPayeeSettled": true,
+      "otherResourceSettled": true
+    },
+    "idempotency": {
+      "sameEndpointReplayRejected": true,
+      "crossEndpointSameNonceRejected": true,
+      "pendingDuplicateRejected": true,
+      "firstSettlementHashReturned": true,
+      "committedForTwoSettledClaims": "2000000"
+    },
+    "merchantSummary": {
+      "version": "2026-12-24.1",
+      "payee": null,
+      "eventCount": 32,
+      "totalSettledByAsset": {
+        "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA": "10000000"
+      },
+      "settledCountByAsset": {
+        "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA": 10
+      },
+      "settledCount": 10,
+      "verdictCounts": {
+        "ALLOWED": 11,
+        "BLOCKED": 1
+      },
+      "blockedCount": 10,
+      "replayRejectedCount": 3,
+      "governanceRejectedCount": 6,
+      "anchorCount": 1,
+      "onchainAnchorCount": 0,
+      "chainHead": "c5a305695297843405c011e36481ea31893c4aef630538ba37caf88406f5c6a5",
+      "chainVerify": {
+        "ok": true,
+        "events": 32,
+        "head": "c5a305695297843405c011e36481ea31893c4aef630538ba37caf88406f5c6a5"
+      }
+    },
+    "merchantSummaryPayeeA": {
+      "version": "2026-12-24.1",
+      "payee": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+      "eventCount": 25,
+      "totalSettledByAsset": {
+        "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA": "8000000"
+      },
+      "settledCountByAsset": {
+        "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA": 8
+      },
+      "settledCount": 8,
+      "verdictCounts": {
+        "ALLOWED": 8,
+        "BLOCKED": 1
+      },
+      "blockedCount": 9,
+      "replayRejectedCount": 3,
+      "governanceRejectedCount": 5,
+      "anchorCount": 0,
+      "onchainAnchorCount": 0,
+      "chainHead": "c5a305695297843405c011e36481ea31893c4aef630538ba37caf88406f5c6a5",
+      "chainVerify": {
+        "ok": true,
+        "events": 32,
+        "head": "c5a305695297843405c011e36481ea31893c4aef630538ba37caf88406f5c6a5"
+      }
+    },
+    "audit": {
+      "gateAEntries": 51,
+      "gateAHead": "d0dc7f31ef540fe6c8ff799bf497d51a3563da9a904b7cbe9fab96e0d6522c8f",
+      "tamperDetected": true
+    },
+    "indexer": {
+      "file": "evidence/governance-indexer.jsonl",
+      "events": 32,
+      "head": "c5a305695297843405c011e36481ea31893c4aef630538ba37caf88406f5c6a5",
+      "tamperDetected": true
+    },
+    "arenaReference": {
+      "source": "evidence/arena-run.json",
+      "recordedAt": "2026-12-21T15:03:26.865Z",
+      "network": "stellar:testnet",
+      "replayStatus": 402,
+      "firstSettlementHash": "ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789"
+    }
+  },
+  "checks": [
+    {
+      "name": "a1 ten 0.1 payments vs 0.5 limit per asset+payee+resource",
+      "pass": true,
+      "detail": "settled=5 governanceRejected=5 of 10 attempts"
+    },
+    {
+      "name": "a2 committed spend stops exactly at the limit",
+      "pass": true,
+      "detail": "committed=5000000 (0.5) reserved=0 remaining=0"
+    },
+    {
+      "name": "a3 a different payee still passes after the first payee hits the limit",
+      "pass": true,
+      "detail": "otherPayee authorized=true settled=true"
+    },
+    {
+      "name": "a4 the same payee on a different resource still passes",
+      "pass": true,
+      "detail": "otherResource authorized=true settled=true"
+    },
+    {
+      "name": "a5 authorized but unsettled payment reserves, does not commit",
+      "pass": true,
+      "detail": "committed=0 reserved=5000000 (0.5)"
+    },
+    {
+      "name": "a6 a pending reservation blocks spend beyond the limit",
+      "pass": true,
+      "detail": "second authorize ok=false stage=governance"
+    },
+    {
+      "name": "a7 releasing the reservation frees budget, next payment settles",
+      "pass": true,
+      "detail": "released=true settled=true committed=1000000 reserved=0"
+    },
+    {
+      "name": "a8 global per-asset limit rejects a second payee beyond 0.3 total",
+      "pass": true,
+      "detail": "first ok=true second ok=false reason=amount 2000000 exceeds remaining global daily limit 1000000 for asset CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA (committed 2000000, reserved 0, limit 3000000, day 2026-12-24)"
+    },
+    {
+      "name": "a9 daily limit rolls over at UTC midnight, prior day bucket is kept",
+      "pass": true,
+      "detail": "dayOne settled=true dayOne extra ok=false dayTwo settled=true dayOneCommitted=5000000"
+    },
+    {
+      "name": "b1 replay at the same endpoint is rejected with the first settlement hash",
+      "pass": true,
+      "detail": "replay ok=false matchedBy=key settlementHash=7c3f2e9db2ce4b7303ab0b6eecd08f3a9223325955a9adce51f4fbfc598bbef9"
+    },
+    {
+      "name": "b2 same nonce at a different endpoint and resource is rejected",
+      "pass": true,
+      "detail": "replay ok=false matchedBy=nonce digestDiffers=true settlementHash=7c3f2e9db2ce4b7303ab0b6eecd08f3a9223325955a9adce51f4fbfc598bbef9"
+    },
+    {
+      "name": "b3 duplicate while the first claim is still pending is rejected",
+      "pass": true,
+      "detail": "pending ok=true duplicate ok=false duplicateStatus=pending settled=true"
+    },
+    {
+      "name": "b4 no second settlement: same hash is a no-op, different hash refused, spend counted once per claim",
+      "pass": true,
+      "detail": "reRecordSame alreadySettled=true reRecordDifferent ok=false committed=2000000 (0.2 for 2 settled claims)"
+    },
+    {
+      "name": "c1 audit log hash chain verifies and tampering one entry fails",
+      "pass": true,
+      "detail": "entries=51 head=d0dc7f31ef540fe6c8ff799bf497d51a3563da9a904b7cbe9fab96e0d6522c8f tampered ok=false atSeq=4 reason=entry hash mismatch, entry was modified"
+    },
+    {
+      "name": "c2 indexer hash chain verifies and tampering one event fails",
+      "pass": true,
+      "detail": "events=32 head=c5a305695297843405c011e36481ea31893c4aef630538ba37caf88406f5c6a5 tampered ok=false atSeq=2 reason=event hash mismatch, event was modified"
+    },
+    {
+      "name": "d1 merchant summary matches the hand count of every event",
+      "pass": true,
+      "detail": "events=32 settled=10 totalSettled=10000000 (1) allowed=11 blockedVerdict=1 blocked=10 replayRejected=3 governanceRejected=6 anchors=1 onchainAnchors=0"
+    },
+    {
+      "name": "d2 per-merchant summary scopes to one payee",
+      "pass": true,
+      "detail": "payeeA settled=8 total=8000000 (0.8) blocked=9 replayRejected=3 governanceRejected=5 events=25"
+    },
+    {
+      "name": "d3 JSONL reload continues the chain and queries answer per payee, type, status",
+      "pass": true,
+      "detail": "reloadedEvents=32 chainHeadMatches=true payeeASettlements=8 blockedVerdicts=1"
+    },
+    {
+      "name": "d4 dashboard data carries summary, per-resource rows, recent events",
+      "pass": true,
+      "detail": "resources=https://merchant.example/impostor settled=0 blocked=1; https://merchant.example/official settled=7 blocked=7; https://merchant.example/official-2 settled=1 blocked=0; https://merchant.example/official-mirror settled=0 blocked=1"
+    },
+    {
+      "name": "d5 governance snapshot exports as JSON with committed spend and audit head",
+      "pass": true,
+      "detail": "combinations=4 claims=9 auditEntries=51 auditHead=d0dc7f31ef540fe6c8ff799bf497d51a3563da9a904b7cbe9fab96e0d6522c8f"
+    },
+    {
+      "name": "e1 arena testnet replay reference is present and was rejected after first settlement",
+      "pass": true,
+      "detail": "source=evidence/arena-run.json recordedAt=2026-12-21T15:03:26.865Z replayStatus=402 firstSettlementHash=ec39089bd9e2ea5b24208f2f1871a54f42048b8e5fd8b179c628293432aae789"
+    }
+  ],
+  "passed": 21,
+  "total": 21,
+  "claimBoundaries": [
+    "Governance and idempotency state is local and in-process, with JSON snapshot export. It is not an onchain control and does not survive a process restart unless the caller persists the snapshot or the indexer JSONL.",
+    "Spend commits only when recordSettlement receives a settlement hash. This module does not verify that hash onchain; settlement verification belongs to the x402 and Stellar evidence flow.",
+    "The indexer records events Fonsara itself produced. It is not a chain indexer and does not read Horizon or RPC.",
+    "The anchor event in this proof is a local hash anchor with onchain false. No onchain anchor is claimed.",
+    "Cross-endpoint replay protection requires the nonce in the payment context; authorizePayment fails closed without one."
+  ]
+}
