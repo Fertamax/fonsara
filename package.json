@@ -84,7 +84,7 @@
   "scripts": {
     "demo": "node scripts/verify-recorded-hashes.mjs",
     "example": "node examples/combination-loop.example.mjs",
-    "test": "node --test \"test/*.test.mjs\"",
+    "test": "node --test test/*.test.mjs",
     "verify-recorded": "node scripts/verify-recorded-hashes.mjs",
     "test:reset-ui": "node scripts/reset-ui-test.mjs",
     "test:guard": "cargo test --manifest-path contracts/collateral-guard/Cargo.toml",
