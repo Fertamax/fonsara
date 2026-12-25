@@ -49,7 +49,9 @@ jobs:
       - run: stellar --version
       - name: Collateral guard tests and wasm
         working-directory: contracts/collateral-guard
+        env:
+          STELLAR_CLI_VERSION: 30.1.0
         run: |
           cargo test --locked
-          cargo build --locked --target wasm32v1-none --release
+          stellar contract build
           ls -lh target/wasm32v1-none/release/fonsara_collateral_guard.wasm
