@@ -44,6 +44,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32v1-none
+      - name: Install Stellar CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libdbus-1-dev libudev-dev pkg-config
+          cargo install --locked stellar-cli
+          stellar --version
       - name: Collateral guard tests and wasm
         working-directory: contracts/collateral-guard
         run: |
