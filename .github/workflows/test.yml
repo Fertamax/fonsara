@@ -35,7 +35,9 @@ jobs:
             exit 1
           fi
       - name: Backend deploy worker tests, fake D1
-        run: node --test backend/deploy/worker.test.mjs
+        run: |
+          node backend/deploy/build.mjs
+          node --test backend/deploy/worker.test.mjs
       - name: Package surface check, no publish
         run: npm pack --dry-run
 
