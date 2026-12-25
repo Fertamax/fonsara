@@ -1,0 +1,10 @@
+name: tmp-fonsara-list
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -l fonsara-publikasi-maksimal-162-berkas.zip
