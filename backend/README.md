@@ -1,7 +1,10 @@
 # Fonsara Backend Pusat Data
 
-Kode diterbitkan 25 Desember 2026 malam WIB, deployment backend
-publik tidak diklaim. Backend ini pusat data dua
+Kode diterbitkan 25 Desember 2026 malam WIB. Deployment publik
+same origin di fonsara.pages.dev lewat Cloudflare Pages Functions
+dan D1 sejak 26 Desember 2026 dini hari WIB, status degraded karena
+API key dan trust root guard belum dikonfigurasi, endpoint
+terproteksi tertutup. Detail dan batasnya di backend/deploy/README.md. Backend ini pusat data dua
 jenis satu loop. Jenis satu Attested Collateral Guard untuk repo dan
 lending aset tokenisasi. Jenis dua API marketplace attestation
 refresh dengan PQ receipt digest sebagai komponen. Agent lending

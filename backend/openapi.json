@@ -3,9 +3,13 @@
   "info": {
     "title": "Fonsara Backend Pusat Data",
     "version": "2026-12-25.1",
-    "description": "Staging lokal dua jenis satu loop. Attested Collateral Guard mengonsumsi attestation refresh yang dibeli agent lewat API marketplace, PQ receipt digest mengikat payment hash, attestation hash, dan guard decision hash. Testnet saja, backend tidak menandatangani pembayaran, tidak memegang private key, tidak mengirim transaksi, mainnet tidak diklaim. Pelanggan payer tester integrator revenue moat nol, harga belum valid. Uang dan jumlah selalu string desimal. Error selalu envelope error.code, error.message, error.requestId. Setiap respons membawa header x-request-id. Bridge checkout rupiah anchor onramp dan Solana cross chain provenance ke stablecoin Stellar testnet hidup di dalam Fonsara dengan adapter deterministik, partner dan settlement UNKNOWN, tanpa klaim bridge nyata atau mainnet."
+    "description": "Backend pusat data dua jenis satu loop, terdeploy same origin di fonsara.pages.dev status degraded, endpoint terproteksi tertutup 503 sampai API key dan trust root guard dikonfigurasi fertamax. Staging lokal sama kodenya. Attested Collateral Guard mengonsumsi attestation refresh yang dibeli agent lewat API marketplace, PQ receipt digest mengikat payment hash, attestation hash, dan guard decision hash. Testnet saja, backend tidak menandatangani pembayaran, tidak memegang private key, tidak mengirim transaksi, mainnet tidak diklaim. Pelanggan payer tester integrator revenue moat nol, harga belum valid. Uang dan jumlah selalu string desimal. Error selalu envelope error.code, error.message, error.requestId. Setiap respons membawa header x-request-id. Bridge checkout rupiah anchor onramp dan Solana cross chain provenance ke stablecoin Stellar testnet hidup di dalam Fonsara dengan adapter deterministik, partner dan settlement UNKNOWN, tanpa klaim bridge nyata atau mainnet."
   },
   "servers": [
+    {
+      "url": "https://fonsara.pages.dev",
+      "description": "Produksi same origin, degraded, data plane tertutup 503"
+    },
     {
       "url": "http://127.0.0.1:8787",
       "description": "Staging lokal default"

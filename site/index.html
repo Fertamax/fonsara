@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#070b10;--bg2:#0b1118;--panel:#101823;--panel2:#0c131c;--line:#213144;--line2:#2b405a;--text:#eef4f8;--muted:#9db0c0;--dim:#71869a;--accent:#2dd4bf;--accent2:#f5c451;--bad:#fb7185;--good:#34d399;--blue:#60a5fa;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--radius:18px}
 *{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:radial-gradient(1000px 560px at 85% -10%,#12333d 0,transparent 58%),radial-gradient(760px 480px at -10% 30%,#1a1c3d 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--accent)}button,input,select{font:inherit}:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+a{color:var(--accent)}button,input,select{font:inherit}button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(45,212,191,.35);min-height:44px}#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:60;max-width:min(92vw,560px);background:#0a2a24;border:1px solid var(--accent);color:var(--text);border-radius:13px;padding:12px 16px;font-weight:800;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 16px 40px rgba(0,0,0,.45);text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:#2a1018;border-color:var(--bad)}:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;padding:22px 18px;border-right:1px solid var(--line);background:rgba(8,13,19,.88);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:18px;z-index:20}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{width:44px;height:44px;flex:none;border-radius:13px;background:linear-gradient(135deg,var(--accent),#0e7490);display:grid;place-items:center;font-weight:900;font-size:22px;color:#04211d;box-shadow:0 10px 30px rgba(45,212,191,.22)}
@@ -65,8 +65,8 @@ h1 .grad{background:linear-gradient(92deg,var(--accent),var(--blue) 55%,var(--ac
 .metric small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
 .metric b{font-size:clamp(20px,3vw,28px);display:block;margin:4px 0 2px}.metric span{color:var(--dim);font-size:12.5px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.consolegrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:16px;align-items:start}
-@media(max-width:980px){.consolegrid{grid-template-columns:minmax(0,1fr)}}
+.consolegrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(380px,.9fr);gap:16px;align-items:start}
+@media(max-width:1180px){.consolegrid{grid-template-columns:minmax(0,1fr)}}
 .stack{display:grid;gap:16px;min-width:0}.sticky{position:sticky;top:18px}@media(max-width:980px){.sticky{position:static}}
 .statusbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
 @media(max-width:980px){.statusbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -165,7 +165,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
     </div>
     <div class="card">
       <h2>Live data, fail closed <span class="tag live">Live</span> <span class="tag unknown">Unknown</span></h2>
-      <p>Central data is read from the same origin when a backend serves this page. The published static page has no public backend deployment, so central data stays UNKNOWN here. Horizon testnet and two Soroban RPC providers are read directly. Anything unreadable stays UNKNOWN. Recorded and simulated data never borrow a live label.</p>
+      <p>Central data is read from the same origin. The backend is deployed on this origin with a D1 store, degraded until API keys and a guard trust root are configured, so protected endpoints stay closed and this page only reads public health. Horizon testnet and two Soroban RPC providers are read directly. Anything unreadable stays UNKNOWN. Recorded and simulated data never borrow a live label.</p>
       <dl class="kv">
         <dt>Central backend</dt><dd id="backend-state">UNKNOWN, not checked yet</dd>
         <dt>Horizon testnet</dt><dd id="live-horizon">UNKNOWN, not checked yet</dd>
@@ -418,15 +418,17 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
         </div>
       </div>
       <div class="card">
-        <h2><span class="stepnum">2</span>Wallet, non custody mock signer</h2>
-        <p>Fonsara holds no key and never asks for a secret, seed, or private key. This page uses a deterministic mock signer, labeled not cryptographic, so the user signature step can be tested. A real wallet flow is future and not claimed.</p>
+        <h2><span class="stepnum">2</span>Wallet, non custody</h2>
+        <p>Fonsara holds no key and never asks for a secret, seed, or private key. Connect wallet looks for a real wallet in this browser for the selected route, Solana, BNB Chain, Ethereum, or Freighter for Stellar, and says plainly when none is found. The mock signer is a separate testnet simulation, labeled not cryptographic. Checkout settlement stays simulated, mainnet is not claimed.</p>
         <dl class="kv">
           <dt>Wallet status</dt><dd id="bridge-wallet-status">not connected</dd>
           <dt>Address descriptor</dt><dd id="bridge-wallet-address">none yet</dd>
           <dt>Intent signature</dt><dd id="bridge-wallet-intent">unsigned</dd>
         </dl>
         <div class="btnrow">
-          <button type="button" class="btn secondary" id="btn-bridge-wallet" data-bridge-mutating>Connect mock wallet</button>
+          <button type="button" class="btn" id="btn-bridge-wallet" data-bridge-mutating>Connect wallet</button>
+          <button type="button" class="btn secondary" id="btn-bridge-mock" data-bridge-mutating>Use mock signer, testnet simulation</button>
+          <button type="button" class="btn danger" id="btn-bridge-disconnect" data-bridge-mutating hidden>Disconnect wallet</button>
           <button type="button" class="btn secondary" id="btn-bridge-sign" data-bridge-mutating>Sign checkout intent</button>
         </div>
         <div class="btnrow">
@@ -458,7 +460,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
           <dt>Blocked entries kept</dt><dd id="bridge-chain-blocked">0</dd>
           <dt>Chain head</dt><dd id="bridge-chain-head">none</dd>
           <dt>Chain verification</dt><dd id="bridge-chain-verify">not run yet</dd>
-          <dt>Backend mirror, local backend only, not called from this published static page</dt><dd>POST /v1/bridge/wallet/connect, /v1/bridge/quotes, /v1/bridge/checkouts, /v1/bridge/records/{hash}/pay-refresh, same adapter, indexer hash chain</dd>
+          <dt>Backend mirror, deployed on this origin, protected endpoints closed until API keys are configured, no key is called from this page</dt><dd>POST /v1/bridge/wallet/connect, /v1/bridge/quotes, /v1/bridge/checkouts, /v1/bridge/records/{hash}/pay-refresh, same adapter, indexer hash chain</dd>
         </dl>
       </div>
       <div class="card">
@@ -551,9 +553,14 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
 <footer>Fonsara, two project types one loop, published 25 Dec 2026 night WIB, testnet only. Simulated steps run in your browser and are labeled simulated. Recorded proof is Stellar testnet history with hashes. Live panels read central data when a backend serves this page and testnet providers now, or stay UNKNOWN. Zero external customers, payers, and moat so far.</footer>
 </main>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+let toastTimer=null;
+function toast(msg,bad){const t=$("toast");if(!t)return;t.textContent=msg;t.className=bad?"show bad":"show";clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className="";},4200);}
+window.addEventListener("error",e=>{toast("Page error, action stopped: "+(e.message||"unknown"),true);});
+window.addEventListener("unhandledrejection",e=>{toast("Action failed: "+((e.reason&&e.reason.message)||e.reason||"unknown"),true);});
 const PARAMS={supply:100,nav:1,maxAgeSecs:3600,maxDeviationBps:200,ltv:0.5,priceUsdc:"0.01",slaMs:2000,sellerShareBps:8000};
 const REASONS={0:"Open",1:"NoAttestation",2:"StaleAttestation",3:"UnderReserved",4:"OracleDeviation"};
 const PAGES=new Set(["home","console","bridge","record","recorded","limits"]);
@@ -664,6 +671,7 @@ function overall(){
 // an input, a select, a provider, or the central backend can never
 // become markup.
 function show(text,tone){
+  toast(String(text).split("\n")[0],tone==="no");
   const out=$("out-main");out.textContent="";
   const lines=String(text).split("\n");
   lines.forEach((line,i)=>{
@@ -1112,7 +1120,7 @@ function showPage(page,push){
   return page;
 }
 document.querySelectorAll("nav.tabs button").forEach(btn=>{
-  btn.addEventListener("click",()=>showPage(btn.dataset.page,true));
+  btn.addEventListener("click",()=>{showPage(btn.dataset.page,true);toast(btn.textContent.trim().replace(/\s+/g," ")+" page");});
   btn.addEventListener("keydown",event=>{
     if(event.key!=="ArrowRight"&&event.key!=="ArrowLeft"&&event.key!=="ArrowDown"&&event.key!=="ArrowUp")return;
     event.preventDefault();
@@ -1143,6 +1151,7 @@ const bridgeNow=()=>Math.floor(Date.now()/1000)+BRIDGE.clockOffset;
 const canonicalJson=v=>Array.isArray(v)?"["+v.map(canonicalJson).join(",")+"]":(v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonicalJson(v[k])).join(",")+"}":(JSON.stringify(v)??"null"));
 const round6=v=>Math.round(v*1e6)/1e6;
 function bridgeShow(text,tone){
+  toast(String(text).split("\n")[0],tone==="no");
   const out=$("bridge-out");out.textContent="";
   String(text).split("\n").forEach((line,i)=>{
     if(i===0&&tone){const s=document.createElement("span");s.className=tone;s.textContent=line;out.append(s);}
@@ -1254,7 +1263,7 @@ async function bridgeConfirm(){
     bridgeBlocked(reasons);return;
   }
   const provenanceHash=route.provenanceRequired?await digest(canonicalJson({originChain:provenance.originChain,originAsset:provenance.originAsset,bridgeId:provenance.bridgeId,sourceTxDescriptor:provenance.sourceTxDescriptor,amountIn:provenance.amountIn})):null;
-  const record={adapterId:"fonsara-deterministic-testnet-adapter-v1",routeId:quote.routeId,quoteHash:quote.quoteHash,provenanceHash,provenanceStatus,walletStatus:"MOCK_INTENT_OK_NOT_CRYPTOGRAPHIC",walletAddressDescriptor:BRIDGE.walletIntent.addressDescriptor,amountIn:quote.amountIn,amountInAsset:quote.amountInAsset,netDest:quote.netDest,minReceivedDest:quote.minReceivedDest,destination:{...quote.destination},confirmedAt:now,status:"COMPLETED_SIMULATED_TESTNET",settlementStatus:"UNKNOWN_NO_REAL_SETTLEMENT",realBridgeExecuted:false,mainnetClaimed:false,bridgeSignatures:0,unknowns:[...quote.unknowns]};
+  const record={adapterId:"fonsara-deterministic-testnet-adapter-v1",routeId:quote.routeId,quoteHash:quote.quoteHash,provenanceHash,provenanceStatus,walletStatus:BRIDGE.walletIntent.signatureKind==="REAL_WALLET_MESSAGE_SIGNATURE"?"REAL_WALLET_INTENT_OK_SETTLEMENT_SIMULATED":"MOCK_INTENT_OK_NOT_CRYPTOGRAPHIC",walletAddressDescriptor:BRIDGE.walletIntent.addressDescriptor,amountIn:quote.amountIn,amountInAsset:quote.amountInAsset,netDest:quote.netDest,minReceivedDest:quote.minReceivedDest,destination:{...quote.destination},confirmedAt:now,status:"COMPLETED_SIMULATED_TESTNET",settlementStatus:"UNKNOWN_NO_REAL_SETTLEMENT",realBridgeExecuted:false,mainnetClaimed:false,bridgeSignatures:0,unknowns:[...quote.unknowns]};
   record.recordHash=await digest(canonicalJson(record));BRIDGE.record=record;
   await bridgeAppend("bridge_confirm","completed_simulated_testnet",{routeId:record.routeId,quoteHash:record.quoteHash,recordHash:record.recordHash,provenanceHash:record.provenanceHash,provenanceStatus:record.provenanceStatus});
   bridgeSetStatus("COMPLETED_SIMULATED_TESTNET",true);
@@ -1280,7 +1289,90 @@ async function bridgeWalletConnect(){
   await bridgeAppend("wallet_connect","connected_mock_non_custody",{addressDescriptor,noCredentialAsked:true});
   $("bridge-wallet-status").textContent="CONNECTED_MOCK_NON_CUSTODY, no secret asked, Fonsara holds no key";
   $("bridge-wallet-address").textContent=addressDescriptor;
+  walletUiConnected("Mock wallet connected, simulated");
   bridgeShow("CONNECTED_MOCK_NON_CUSTODY\naddress descriptor "+addressDescriptor+"\nno secret, seed, or private key was asked for\nreal wallet connection is future and not claimed","ok");
+}
+function walletUiConnected(label){
+  $("btn-bridge-wallet").textContent=label;
+  $("btn-bridge-disconnect").hidden=false;
+}
+function walletUiReset(){
+  $("btn-bridge-wallet").textContent="Connect wallet";
+  $("btn-bridge-disconnect").hidden=true;
+  $("bridge-wallet-status").textContent="not connected";
+  $("bridge-wallet-address").textContent="none yet";
+  $("bridge-wallet-intent").textContent="unsigned";
+}
+async function bridgeWalletNotFound(routeLabel,need){
+  BRIDGE.wallet=null;
+  await bridgeAppend("wallet_connect","blocked_unknown",{reasons:["wallet_not_found_UNKNOWN"],route:routeLabel,need});
+  $("bridge-wallet-status").textContent="WALLET_NOT_FOUND, no "+need+" in this browser, nothing connected";
+  $("bridge-wallet-address").textContent="none yet";
+  walletUiReset();
+  $("bridge-wallet-status").textContent="WALLET_NOT_FOUND, no "+need+" in this browser, nothing connected";
+  bridgeShow("WALLET NOT FOUND\nno "+need+" was found in this browser for "+routeLabel+"\ninstall or open that wallet, then tap Connect wallet again\nor tap Use mock signer for the labeled testnet simulation\nFonsara asked for no secret and connected nothing","no");
+}
+async function bridgeWalletConnectReal(){
+  const routeId=$("bridge-route").value;
+  try{
+    if(routeId==="solana_usdc_bridge"){
+      const provider=(window.phantom&&window.phantom.solana)||window.solana;
+      if(!provider||!provider.connect)return bridgeWalletNotFound("Solana","Solana wallet such as Phantom");
+      const res=await provider.connect();
+      const addr=String((res&&res.publicKey)||provider.publicKey||"");
+      if(!addr)throw new Error("Solana wallet returned no address");
+      BRIDGE.wallet={status:"CONNECTED_REAL_NON_CUSTODY",kind:"solana",addressDescriptor:addr,custody:"non_custody_fonsara_holds_no_key",secretRequested:false,realWalletConnected:true,mainnetClaimed:false};
+    }else if(routeId==="bnb_usdc_bridge"||routeId==="eth_usdc_bridge"){
+      const need=routeId==="bnb_usdc_bridge"?"BNB Chain wallet such as MetaMask":"Ethereum wallet such as MetaMask";
+      if(!window.ethereum||!window.ethereum.request)return bridgeWalletNotFound(routeId==="bnb_usdc_bridge"?"BNB Chain":"Ethereum",need);
+      const accounts=await window.ethereum.request({method:"eth_requestAccounts"});
+      const addr=accounts&&accounts[0];
+      if(!addr)throw new Error("wallet returned no account");
+      const wantChain=routeId==="bnb_usdc_bridge"?"0x61":"0xaa36a7";
+      const wantName=routeId==="bnb_usdc_bridge"?"BNB Smart Chain testnet":"Ethereum Sepolia";
+      let chainId=await window.ethereum.request({method:"eth_chainId"});
+      let chainNote="on "+wantName;
+      if(chainId!==wantChain){
+        try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:wantChain}]});chainId=await window.ethereum.request({method:"eth_chainId"});}
+        catch(e){chainNote="wallet is on chain "+chainId+", not "+wantName+", switch networks in the wallet before any real transfer";}
+        if(chainId===wantChain)chainNote="switched to "+wantName;
+      }
+      BRIDGE.wallet={status:"CONNECTED_REAL_NON_CUSTODY",kind:"evm",addressDescriptor:addr,chainId,chainNote,custody:"non_custody_fonsara_holds_no_key",secretRequested:false,realWalletConnected:true,mainnetClaimed:false};
+    }else{
+      const freighter=window.freighterApi||window.freighter;
+      if(freighter&&(freighter.getAddress||freighter.requestAccess)){
+        const res=freighter.requestAccess?await freighter.requestAccess():await freighter.getAddress();
+        const addr=typeof res==="string"?res:(res&&(res.address||res.publicKey));
+        if(!addr)throw new Error("Freighter returned no address");
+        BRIDGE.wallet={status:"CONNECTED_REAL_NON_CUSTODY",kind:"stellar",addressDescriptor:addr,custody:"non_custody_fonsara_holds_no_key",secretRequested:false,realWalletConnected:true,mainnetClaimed:false};
+      }else{
+        $("bridge-wallet-status").textContent="Rupiah route needs no crypto wallet, anchor partner UNKNOWN";
+        bridgeShow("NO WALLET NEEDED FOR RUPIAH ROUTE\nthe rupiah anchor route does not connect a crypto wallet\nanchor partner and KYC are UNKNOWN, settlement is simulated only\nchoose Solana, BNB Chain, or Ethereum route to connect that wallet\nor tap Use mock signer for the labeled testnet simulation","warn");
+        return;
+      }
+    }
+  }catch(err){
+    BRIDGE.wallet=null;
+    const msg=String((err&&err.message)||err||"wallet connection rejected");
+    await bridgeAppend("wallet_connect","blocked_unknown",{reasons:["wallet_connect_rejected_UNKNOWN"],detail:msg});
+    walletUiReset();
+    $("bridge-wallet-status").textContent="WALLET_CONNECT_FAILED, "+msg;
+    bridgeShow("WALLET CONNECT FAILED\n"+msg+"\nnothing was connected, no secret was asked for\ncheck the wallet app, then tap Connect wallet again","no");
+    return;
+  }
+  await bridgeAppend("wallet_connect","connected_real_non_custody",{kind:BRIDGE.wallet.kind,addressDescriptor:BRIDGE.wallet.addressDescriptor,noCredentialAsked:true});
+  $("bridge-wallet-status").textContent="CONNECTED_REAL_NON_CUSTODY, Fonsara holds no key"+(BRIDGE.wallet.chainNote?", "+BRIDGE.wallet.chainNote:"");
+  $("bridge-wallet-address").textContent=BRIDGE.wallet.addressDescriptor;
+  walletUiConnected("Wallet connected "+BRIDGE.wallet.addressDescriptor.slice(0,6)+"..."+BRIDGE.wallet.addressDescriptor.slice(-4));
+  bridgeShow("WALLET CONNECTED, non custody\naddress "+BRIDGE.wallet.addressDescriptor+(BRIDGE.wallet.chainNote?"\n"+BRIDGE.wallet.chainNote:"")+"\nno secret, seed, or private key was asked for\ncheckout settlement on this page stays simulated testnet, mainnet not claimed","ok");
+}
+async function bridgeWalletDisconnect(){
+  const was=BRIDGE.wallet?BRIDGE.wallet.addressDescriptor:"none";
+  try{const provider=(window.phantom&&window.phantom.solana)||window.solana;if(provider&&provider.disconnect&&BRIDGE.wallet&&BRIDGE.wallet.kind==="solana")await provider.disconnect();}catch(e){}
+  BRIDGE.wallet=null;BRIDGE.walletIntent=null;
+  await bridgeAppend("wallet_disconnect","disconnected",{addressDescriptor:was});
+  walletUiReset();
+  bridgeShow("WALLET DISCONNECTED\n"+was+" is no longer used by this page\nfor browser extension wallets, revoke this site inside the wallet app too if you want it fully removed","ok");
 }
 async function bridgeSignIntent(){
   if(!BRIDGE.wallet||!BRIDGE.quote){
@@ -1293,7 +1385,37 @@ async function bridgeSignIntent(){
     await bridgeAppend("wallet_sign_intent","blocked_unknown",{reasons:["quote_expired"]});
     bridgeBlocked(["quote_expired"]);return;
   }
-  const intent={signerId:"fonsara-staging-mock-signer-v1",addressDescriptor:BRIDGE.wallet.addressDescriptor,quoteHash:BRIDGE.quote.quoteHash,routeId:BRIDGE.quote.routeId,amountIn:BRIDGE.quote.amountIn,netDest:BRIDGE.quote.netDest,signedAt:now,signatureKind:"MOCK_SIGNATURE_NOT_CRYPTOGRAPHIC",custody:"non_custody_fonsara_holds_no_key",secretRequested:false};
+  const intent={signerId:BRIDGE.wallet.realWalletConnected?("real-wallet-"+BRIDGE.wallet.kind):"fonsara-staging-mock-signer-v1",addressDescriptor:BRIDGE.wallet.addressDescriptor,quoteHash:BRIDGE.quote.quoteHash,routeId:BRIDGE.quote.routeId,amountIn:BRIDGE.quote.amountIn,netDest:BRIDGE.quote.netDest,signedAt:now,signatureKind:BRIDGE.wallet.realWalletConnected?"REAL_WALLET_MESSAGE_SIGNATURE":"MOCK_SIGNATURE_NOT_CRYPTOGRAPHIC",custody:"non_custody_fonsara_holds_no_key",secretRequested:false};
+  const message="Fonsara testnet checkout intent. Quote "+intent.quoteHash+" route "+intent.routeId+" amount "+intent.amountIn+" net "+intent.netDest+" USDC Stellar testnet simulated. This signature moves no funds.";
+  if(BRIDGE.wallet.realWalletConnected){
+    try{
+      if(BRIDGE.wallet.kind==="evm"){
+        intent.signature=await window.ethereum.request({method:"personal_sign",params:[message,BRIDGE.wallet.addressDescriptor]});
+      }else if(BRIDGE.wallet.kind==="solana"){
+        const provider=(window.phantom&&window.phantom.solana)||window.solana;
+        const signed=await provider.signMessage(new TextEncoder().encode(message),"utf8");
+        const sig=signed&&signed.signature?signed.signature:signed;
+        intent.signature=[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,"0")).join("");
+      }else if(BRIDGE.wallet.kind==="stellar"){
+        const freighter=window.freighterApi||window.freighter;
+        if(!freighter.signMessage)throw new Error("Freighter signMessage unavailable in this browser");
+        const res=await freighter.signMessage(message,{networkPassphrase:"Test SDF Network ; September 2015"});
+        intent.signature=typeof res==="string"?res:String((res&&(res.signedMessage||res.signature))||"");
+        if(!intent.signature)throw new Error("Freighter returned no signature");
+      }
+    }catch(err){
+      const msg=String((err&&err.message)||err||"signature rejected");
+      await bridgeAppend("wallet_sign_intent","blocked_unknown",{reasons:["wallet_signature_rejected_UNKNOWN"],detail:msg});
+      bridgeBlocked(["wallet_signature_rejected_UNKNOWN"]);
+      bridgeShow("SIGNATURE FAILED\n"+msg+"\nthe checkout intent is unsigned and confirm will fail closed\nno mock signature was substituted","no");
+      return;
+    }
+    BRIDGE.walletIntent=intent;
+    await bridgeAppend("wallet_sign_intent","intent_signed_real_wallet",{quoteHash:intent.quoteHash,addressDescriptor:intent.addressDescriptor,signatureKind:intent.signatureKind});
+    $("bridge-wallet-intent").textContent="INTENT_SIGNED_REAL_WALLET, quote "+intent.quoteHash.slice(0,16)+"...";
+    bridgeShow("INTENT SIGNED BY YOUR WALLET\nsignature "+String(intent.signature).slice(0,42)+"...\nmessage signature only, it moves no funds\nconfirm the checkout to seal the simulated testnet record","ok");
+    return;
+  }
   intent.mockSignature=await digest(canonicalJson(intent));
   BRIDGE.walletIntent=intent;
   await bridgeAppend("wallet_sign_intent","intent_signed_mock",{quoteHash:intent.quoteHash,addressDescriptor:intent.addressDescriptor,signatureKind:intent.signatureKind});
@@ -1318,7 +1440,9 @@ async function bridgePayRefresh(){
   bridgeShow("PAID_SIMULATED_TESTNET, attestation refresh API\nprice 0.01 USDC, remaining "+payment.remainingDest+" USDC\npayment hash "+payment.paymentHash+" binds checkout record "+payment.checkoutRecordHash+"\nsettlement UNKNOWN, price unvalidated, mainnet not claimed","ok");
 }
 $("bridge-route").addEventListener("change",bridgeRouteChanged);
-$("btn-bridge-wallet").addEventListener("click",()=>bridgeRun(bridgeWalletConnect));
+$("btn-bridge-wallet").addEventListener("click",()=>{toast("Looking for your wallet...");bridgeRun(bridgeWalletConnectReal);});
+$("btn-bridge-mock").addEventListener("click",()=>bridgeRun(bridgeWalletConnect));
+$("btn-bridge-disconnect").addEventListener("click",()=>bridgeRun(bridgeWalletDisconnect));
 $("btn-bridge-sign").addEventListener("click",()=>bridgeRun(bridgeSignIntent));
 $("btn-bridge-pay-refresh").addEventListener("click",()=>bridgeRun(bridgePayRefresh));
 $("btn-bridge-quote").addEventListener("click",()=>bridgeRun(bridgeQuote));
@@ -1340,8 +1464,8 @@ $("btn-bridge-verify").addEventListener("click",async()=>{
 });
 renderBridgeChain();
 // ---------- wiring, every mutation through the operation lock ----------
-$("btn-home-guided").addEventListener("click",()=>{showPage("console",true);runOp(guidedLoop);});
-$("btn-home-proof").addEventListener("click",()=>showPage("recorded",true));
+$("btn-home-guided").addEventListener("click",()=>{showPage("console",true);toast("Running the whole loop, simulated...");runOp(guidedLoop);});
+$("btn-home-proof").addEventListener("click",()=>{showPage("recorded",true);toast("Recorded proof, 31 testnet hashes");});
 $("btn-live-refresh").addEventListener("click",()=>refreshLive());
 $("btn-guided").addEventListener("click",()=>runOp(guidedLoop));
 $("btn-reset").addEventListener("click",()=>runOp(()=>resetSim(true)));
