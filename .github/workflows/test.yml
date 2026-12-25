@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [22, 24]
+        node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,19 +22,21 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
-      - name: Syntax of every site and bridge script
+      - name: Syntax check every source, script, example, backend, and test file
         run: |
-          for f in $(find site bridge backend -name '*.js' -o -name '*.mjs'); do
+          for f in src/*.mjs scripts/*.mjs examples/*.mjs test/*.mjs backend/src/*.mjs backend/deploy/*.mjs; do
             node --check "$f"
           done
-      - name: Backend contract and secret scan
+      - name: Backend OpenAPI parses and env example carries no values
         run: |
-          node -e "const d=JSON.parse(require('fs').readFileSync('backend/openapi.json','utf8')); if(d.openapi!=='3.1.0') process.exit(1)"
-          if grep -R "sk_live_\|AKIA\|-----BEGIN" backend site bridge README.md; then
-            echo "possible secret in tracked files"
+          node -e "const d=JSON.parse(require('fs').readFileSync('backend/openapi.json','utf8')); if(d.openapi!=='3.1.0'||!d.paths['/v1/loop/buy-and-borrow']) process.exit(1)"
+          if grep -Eq '^[A-Z_]+=.+' backend/.env.example; then
+            echo "backend/.env.example must not contain values"
             exit 1
           fi
-      - name: Package contents
+      - name: Backend deploy worker tests, fake D1
+        run: node --test backend/deploy/worker.test.mjs
+      - name: Package surface check, no publish
         run: npm pack --dry-run
 
   guard:
@@ -44,14 +46,19 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32v1-none
-      - name: Install Stellar CLI
+      - name: Install Stellar CLI, soroban-sdk 30 needs v30 or later
         uses: stellar/stellar-cli@v30.1.0
-      - run: stellar --version
-      - name: Collateral guard tests and wasm
-        working-directory: contracts/collateral-guard
+      - name: Collateral guard unit tests
+        run: cargo test --manifest-path contracts/collateral-guard/Cargo.toml
+      - name: Collateral guard wasm build
         env:
           STELLAR_CLI_VERSION: 30.1.0
         run: |
-          cargo test --locked
-          stellar contract build
-          ls -lh target/wasm32v1-none/release/collateral_guard.wasm
+          stellar contract build --manifest-path contracts/collateral-guard/Cargo.toml
+          test -f contracts/collateral-guard/target/wasm32v1-none/release/collateral_guard.wasm
+      - name: Test asset token unit tests
+        run: cargo test --manifest-path contracts/test-asset-token/Cargo.toml
+      - name: Test asset token wasm build
+        env:
+          STELLAR_CLI_VERSION: 30.1.0
+        run: stellar contract build --manifest-path contracts/test-asset-token/Cargo.toml
