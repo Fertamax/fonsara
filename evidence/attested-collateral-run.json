@@ -1,0 +1,392 @@
+{
+  "product": "Fonsara Attested Collateral Guard (testnet spike)",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-25T13:40:00.573Z",
+  "claimLimits": [
+    "Test asset is self-issued on testnet, not a real-world asset, backed by nothing.",
+    "Positions are a guard ledger. No debt asset transfer, token custody into the guard not proven, liquidation is a ledger guard only and not exercised as a real liquidation here.",
+    "Attestor is a recognized testnet account. Production attestor recognition and real reserve verification are outside this spike.",
+    "Credential is a self-issued test registry entry, not a compliance provider check. Origin record binds descriptor hashes, not a bridge proof, and verifies nothing on another chain.",
+    "No ZK proof, no post-quantum claim, no mainnet, no payer or customer claimed."
+  ],
+  "roles": {
+    "admin": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+    "attestor": "GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E",
+    "borrower": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V"
+  },
+  "parameters": {
+    "supplyBaseUnits": "1000000000",
+    "navScaled": "10000000",
+    "maxAgeSecs": 3600,
+    "maxDeviationBps": 200,
+    "ltvBps": 5000
+  },
+  "steps": {
+    "mintSupply": {
+      "hash": "bab51f2376e295d95eada072fb0cb93b8f3f38460ecf26ea1d5fdbf5d87aab33",
+      "ledger": 6436471,
+      "to": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+      "amountBaseUnits": "1000000000"
+    },
+    "registerCredential": {
+      "hash": "e487c39d40f80b907af8e20f6f919cb9ff025f3efc710a39a48cb06de763b14e",
+      "ledger": 6436474
+    },
+    "registerOrigin": {
+      "hash": "8a6df2dc3fdeb6d138466b9d8d4d9e060dcda5bbb3316358a1b712dbb7117cf3",
+      "ledger": 6436475,
+      "chainId": 1,
+      "note": "self-origin test descriptor, not a bridge proof"
+    },
+    "depositCollateral1": {
+      "hash": "017539ced236b6aeb19ec421f6eb4d477a02123d8deab5478d306f10b32e661f",
+      "ledger": 6436476,
+      "amountBaseUnits": "100000000",
+      "position": {
+        "collateral_base_units": "100000000",
+        "debt_scaled": "0"
+      }
+    },
+    "borrowNoAttestation": {
+      "rejected": true,
+      "error": "HostError: Error(Contract, #1)"
+    },
+    "attestationFresh": {
+      "hash": "830c3f81117b19fc64a8771b0f099b42395df286232cc0502525784bc0252482",
+      "ledger": 6436477,
+      "reservesScaled": "1050000000",
+      "navScaled": "10000000",
+      "oracleScaled": "10100000",
+      "issuedAt": 1798206041,
+      "expiresAt": 1798209641,
+      "sequence": 1,
+      "credentialVersion": 1
+    },
+    "statusFresh": {
+      "attestation_age_secs": "3",
+      "attestor_version": 1,
+      "coverage_bps": 10500,
+      "deviation_bps": 100,
+      "expires_at": "1798209641",
+      "nav_scaled": "10000000",
+      "open": true,
+      "oracle_scaled": "10100000",
+      "reason_code": 0,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "1050000000",
+      "sequence": "1",
+      "supply_base_units": "1000000000"
+    },
+    "borrow1": {
+      "hash": "a8a0e45d1625e62f6ada5bfd6c04f9dd9131bfbc3b0a2f29f171a8ac4522ac47",
+      "ledger": 6436478,
+      "amountScaled": "40000000",
+      "position": {
+        "collateral_base_units": "100000000",
+        "debt_scaled": "40000000"
+      }
+    },
+    "attestationStale": {
+      "hash": "e77e51071391a1b201dae6c33033ada6285951a37c2fa061e80e240a31cf011f",
+      "ledger": 6436479,
+      "reservesScaled": "1050000000",
+      "navScaled": "10000000",
+      "oracleScaled": "10100000",
+      "issuedAt": 1798206050,
+      "expiresAt": 1798206052,
+      "sequence": 2,
+      "credentialVersion": 1
+    },
+    "statusStale": {
+      "attestation_age_secs": "9",
+      "attestor_version": 1,
+      "coverage_bps": 10500,
+      "deviation_bps": 100,
+      "expires_at": "1798206052",
+      "nav_scaled": "10000000",
+      "open": false,
+      "oracle_scaled": "10100000",
+      "reason_code": 2,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "1050000000",
+      "sequence": "2",
+      "supply_base_units": "1000000000"
+    },
+    "borrowStale": {
+      "rejected": true,
+      "error": "HostError: Error(Contract, #2)"
+    },
+    "repayWhileStale": {
+      "hash": "e26afa7cd7ddef7160605b472f39216549dfc71b3d1287151a1b50d882ce4141",
+      "ledger": 6436481,
+      "amountScaled": "10000000",
+      "position": {
+        "collateral_base_units": "100000000",
+        "debt_scaled": "30000000"
+      }
+    },
+    "depositCollateralWhileStale": {
+      "hash": "27a1e4d540e02868c8b02d5f30a5c822eb7dbe896ccce09e85c35222ce9b19a0",
+      "ledger": 6436482,
+      "amountBaseUnits": "50000000",
+      "position": {
+        "collateral_base_units": "150000000",
+        "debt_scaled": "30000000"
+      }
+    },
+    "attestationTampered": {
+      "rejected": true,
+      "error": "HostError: Error(Crypto, InvalidInput)"
+    },
+    "attestationWrongAttestor": {
+      "rejected": true,
+      "error": "HostError: Error(Crypto, InvalidInput)"
+    },
+    "attestationUnderReserved": {
+      "hash": "83efd02762686b1ac6ab6ba27ac106da09d4e8e9c1956fd3b03d66f536927a22",
+      "ledger": 6436483,
+      "reservesScaled": "900000000",
+      "navScaled": "10000000",
+      "oracleScaled": "10100000",
+      "issuedAt": 1798206071,
+      "expiresAt": 1798209671,
+      "sequence": 3,
+      "credentialVersion": 1
+    },
+    "statusUnderReserved": {
+      "attestation_age_secs": "3",
+      "attestor_version": 1,
+      "coverage_bps": 9000,
+      "deviation_bps": 100,
+      "expires_at": "1798209671",
+      "nav_scaled": "10000000",
+      "open": false,
+      "oracle_scaled": "10100000",
+      "reason_code": 3,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "900000000",
+      "sequence": "3",
+      "supply_base_units": "1000000000"
+    },
+    "borrowUnderReserved": {
+      "rejected": true,
+      "error": "HostError: Error(Contract, #3)"
+    },
+    "attestationOracleDeviation": {
+      "hash": "5ab8524f15cbbf8ee9137aec5dbd2a4180de446f176b0fbff265d565068264c7",
+      "ledger": 6436484,
+      "reservesScaled": "1050000000",
+      "navScaled": "10000000",
+      "oracleScaled": "11000000",
+      "issuedAt": 1798206076,
+      "expiresAt": 1798209676,
+      "sequence": 4,
+      "credentialVersion": 1
+    },
+    "statusOracleDeviation": {
+      "attestation_age_secs": "3",
+      "attestor_version": 1,
+      "coverage_bps": 10500,
+      "deviation_bps": 1000,
+      "expires_at": "1798209676",
+      "nav_scaled": "10000000",
+      "open": false,
+      "oracle_scaled": "11000000",
+      "reason_code": 4,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "1050000000",
+      "sequence": "4",
+      "supply_base_units": "1000000000"
+    },
+    "borrowOracleDeviation": {
+      "rejected": true,
+      "error": "HostError: Error(Contract, #4)"
+    },
+    "attestationRenewal": {
+      "hash": "232300aba80422aab078270ad599e12890939dae780f00e91d1cfcdf13cbc662",
+      "ledger": 6436485,
+      "reservesScaled": "1050000000",
+      "navScaled": "10000000",
+      "oracleScaled": "10100000",
+      "issuedAt": 1798206081,
+      "expiresAt": 1798209681,
+      "sequence": 5,
+      "credentialVersion": 1
+    },
+    "statusRenewal": {
+      "attestation_age_secs": "3",
+      "attestor_version": 1,
+      "coverage_bps": 10500,
+      "deviation_bps": 100,
+      "expires_at": "1798209681",
+      "nav_scaled": "10000000",
+      "open": true,
+      "oracle_scaled": "10100000",
+      "reason_code": 0,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "1050000000",
+      "sequence": "5",
+      "supply_base_units": "1000000000"
+    },
+    "borrowAfterRenewal": {
+      "hash": "4d5c6a277ff95748bda180b480f385ebc9318e65ddf7993408de3b6259b7f7e1",
+      "ledger": 6436486,
+      "amountScaled": "10000000",
+      "position": {
+        "collateral_base_units": "150000000",
+        "debt_scaled": "40000000"
+      }
+    },
+    "suspendCredential": {
+      "hash": "7d8c05922c25dc956a599a96498c91717ccba0bcb1e0c0720ceefaf1c5fb50f2",
+      "ledger": 6436487
+    },
+    "statusCredentialSuspended": {
+      "attestation_age_secs": "13",
+      "attestor_version": 1,
+      "coverage_bps": 10500,
+      "deviation_bps": 100,
+      "expires_at": "1798209681",
+      "nav_scaled": "10000000",
+      "open": false,
+      "oracle_scaled": "10100000",
+      "reason_code": 10,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "1050000000",
+      "sequence": "5",
+      "supply_base_units": "1000000000"
+    },
+    "borrowCredentialSuspended": {
+      "rejected": true,
+      "error": "HostError: Error(Contract, #27)"
+    },
+    "reinstateCredential": {
+      "hash": "a2af12ac1d8b6f89f03a82933339eda61778db58dd97ae4cd56a9e205dc14537",
+      "ledger": 6436488
+    },
+    "attestationAfterCredentialRenewal": {
+      "hash": "a75952e31f0aa4e79b65210725e42375598296ad6c3f285f3144d96f2a2b416c",
+      "ledger": 6436489,
+      "reservesScaled": "1050000000",
+      "navScaled": "10000000",
+      "oracleScaled": "10100000",
+      "issuedAt": 1798206100,
+      "expiresAt": 1798209700,
+      "sequence": 6,
+      "credentialVersion": 3
+    },
+    "statusAfterCredentialRenewal": {
+      "attestation_age_secs": "4",
+      "attestor_version": 1,
+      "coverage_bps": 10500,
+      "deviation_bps": 100,
+      "expires_at": "1798209700",
+      "nav_scaled": "10000000",
+      "open": true,
+      "oracle_scaled": "10100000",
+      "reason_code": 0,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "1050000000",
+      "sequence": "6",
+      "supply_base_units": "1000000000"
+    },
+    "deactivateOrigin": {
+      "hash": "081b3fab9376863b61d022f06a0fd68f51f112cf26fffb699efcafb73582ded7",
+      "ledger": 6436490
+    },
+    "statusOriginDeactivated": {
+      "attestation_age_secs": "9",
+      "attestor_version": 1,
+      "coverage_bps": 10500,
+      "deviation_bps": 100,
+      "expires_at": "1798209700",
+      "nav_scaled": "10000000",
+      "open": false,
+      "oracle_scaled": "10100000",
+      "reason_code": 11,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "1050000000",
+      "sequence": "6",
+      "supply_base_units": "1000000000"
+    },
+    "borrowOriginDeactivated": {
+      "rejected": true,
+      "error": "HostError: Error(Contract, #31)"
+    },
+    "reactivateOrigin": {
+      "hash": "b1aa28a10dcd3fa571c05458fb33a2af855d559345b32b9993720d0815a92786",
+      "ledger": 6436491
+    },
+    "attestationAfterOriginRenewal": {
+      "hash": "7266872831d88ca166eb937c02e2f99472d2c49897d1c2e253374dc2d230a188",
+      "ledger": 6436492,
+      "reservesScaled": "1050000000",
+      "navScaled": "10000000",
+      "oracleScaled": "10100000",
+      "issuedAt": 1798206115,
+      "expiresAt": 1798209715,
+      "sequence": 7,
+      "credentialVersion": 3
+    },
+    "statusAfterOriginRenewal": {
+      "attestation_age_secs": "4",
+      "attestor_version": 1,
+      "coverage_bps": 10500,
+      "deviation_bps": 100,
+      "expires_at": "1798209715",
+      "nav_scaled": "10000000",
+      "open": true,
+      "oracle_scaled": "10100000",
+      "reason_code": 0,
+      "required_reserves_scaled": "1000000000",
+      "reserves_scaled": "1050000000",
+      "sequence": "7",
+      "supply_base_units": "1000000000"
+    },
+    "finalPosition": {
+      "collateral_base_units": "150000000",
+      "debt_scaled": "40000000"
+    }
+  },
+  "checks": {
+    "borrowBlockedNoAttestation": true,
+    "guardOpenFresh": true,
+    "borrowAllowedFresh": true,
+    "borrowBlockedStale": true,
+    "repayAllowedWhileStale": true,
+    "depositAllowedWhileStale": true,
+    "tamperedAttestationRejected": true,
+    "wrongAttestorRejected": true,
+    "borrowBlockedUnderReserved": true,
+    "borrowBlockedOracleDeviation": true,
+    "guardOpenRenewal": true,
+    "borrowAllowedAfterRenewal": true,
+    "borrowBlockedCredentialSuspended": true,
+    "guardOpenAfterCredentialRenewal": true,
+    "borrowBlockedOriginDeactivated": true,
+    "guardOpenAfterOriginRenewal": true
+  },
+  "testAsset": {
+    "contractId": "CALVDZGVU2MCZC7Q433UESFSPLSEIX4RSM53GWW5UY7ZJQUEFE36SAU3",
+    "wasmSha256": "22a28953248ce4f73849e7725a940e4a9fcad91775a715fea4e7c9ad1cb3aca1",
+    "uploadHash": "55e586a320c0f583a46f19be8e3af9c2395f89f330324a8aab414e920861c121",
+    "uploadLedger": 6436469,
+    "createHash": "f4a8db15092645e876e76938b95623a217082d1e457a96b54a7645446d3d1d3c",
+    "createLedger": 6436470,
+    "label": "Fonsara Test Asset (not an RWA)",
+    "symbol": "FTEST",
+    "decimals": 7
+  },
+  "guard": {
+    "contractId": "CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7",
+    "wasmSha256": "7a3960f51622b4912e725273951f28ec19eac91bab76f66a5d278a2901da8db1",
+    "uploadHash": "56c4bde0e5c68585bafdd128888e68393c4594dad664070a517e483b72616f9e",
+    "uploadLedger": 6436472,
+    "createHash": "133214b157affbf1bd79e9c785f69468b76f4cbb93e9b9384884b44d46cb1558",
+    "createLedger": 6436473
+  },
+  "explorer": {
+    "testAsset": "https://stellar.expert/explorer/testnet/contract/CALVDZGVU2MCZC7Q433UESFSPLSEIX4RSM53GWW5UY7ZJQUEFE36SAU3",
+    "guard": "https://stellar.expert/explorer/testnet/contract/CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7"
+  }
+}

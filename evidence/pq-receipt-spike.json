@@ -1,0 +1,104 @@
+{
+  "product": "Fonsara PQ receipt verifier (testnet spike)",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-24T18:19:10.628Z",
+  "claim": "Soroban contract verified an ML-DSA-44 signature (CAP-0087 host function) binding payment hash, receipt digest, and nonce; tamper and replay rejected.",
+  "claimLimits": [
+    "Contract cannot read other transactions. Payment success was checked on Horizon by this script, not by the contract.",
+    "Signature proves the registered signer signed this binding. It does not prove API delivery, signer honesty, or signer recognition.",
+    "Not ZK. No privacy: payer, payee, asset, and amount of the underlying payment stay public.",
+    "Stellar transaction signatures remain Ed25519. CAP-0087 is contract-level ML-DSA verification only.",
+    "Zero external customers, payers, sellers, and testers. Signer is operated by Fonsara staging."
+  ],
+  "signer": {
+    "scheme": "ML-DSA-44 (FIPS 204, NIST category 2)",
+    "publicKeyBytes": 1312,
+    "publicKeySha256": "38820b4320a680dc64ee9d291785eed5e0cb0d58d120112e46526d1bc788239c",
+    "publicKeyHex": "3ded6f6c19cb2cccf36e98fb16aa34e7df1f94deac4a7e971bb62a27e4e4bf646a5c16a32173e11e823a03de73f1860049306e10bc8c8a63462bfa737b66cb5c67f98778963db6274c8f3697bdab2376994c72114dc64fe2c3ee53ebbfcb6a845337e70e99ad896b65cea0fcc8a06287dc27c388fa69ffd38504c73f77437bf73a6cb5c4a1c6c98f63229bc79bbb3ac2cb7a368a005b759b335ad3df7585492ee87bda5f0fd33e7c9b57ca2b3b3e87533711b84ea88968b3b44b2758dfbf2cc0e8100ef3def809261830538fcf5cc2f5641c653c6726417c5056aefdbae6a009fe99778cf6669d69bfdec22fc89d656962f8fc8f92632b9017a7e3c2f52a4ce79843687fa6e67406b8bae36e4ec15441611abccfc15482412bc89e815a7f6a75386a3c9a18e24f98d1d38fa516f8f354b970fb7db11751429ca025ae5c93c20bd456a968b576990646401aead35fcde1202c3c4cc6bb28e3165cac5ea6b96f1e84ef8064ec2c5579ee1f05a882d33dd5106257d695fb77e422865aee4d8fd62fbadf5746bb7192a2e6d583d166e619bb670af5eec0bafac5f12e3c2fad8d3d592bfeaf452ba9458552c1cdd8f5b6725e43cfe367ab53fa3ecbb3ac378f7d4f08e981c0a86a22920440ead5bd7f6a0b9f7330b00bcc8553a909e79ec221f2c49a65e990021a4242f3a265ad4e3749d9925055960857442f00f356b8cdb35a7f486c1632c06225f4dc1307208f9f77e668bc93c2c3684e0278720b29b1750211a2f94b2c40d6ac9d7d25731307c230e4ff4a9fc2d08dd17b9d400aacfbc407241907ea680b68b5708eb2bf384c8ba2f9df5380f7f46f21c9b82983ea31cccc053a2df43d7f08aa5af86cdd991b2f17ca756b0a8a07f9d5da45f502dcc025bb26f7bd862c2eb52f47039257f79998fec1a4d5fcece063469a213817c23a123edd54b83343d24957dc09166c7382c4aff87264e253444e2a8d3ed80d8cbc6e37c2512eac36a18245a6d4618025d655475db56567411cf1751dfbdc10a9bd7d64b667975f8dfc49ceb6c3d42fd21f0ec07ed5a1bc8429da95818482092a52e661f6378cc5e83ef8c14a654320bdc9492414dec2e5608e1294faa3dd97e2eca55a36497e784e0d9a271fb267d4f973add9af3b7d31593539b9e797c291a9fc474072ab1b351e01e8dc6ff4c4490fe4238f6dec950a33d8fddd92addd6df20d3df7a3b2aecbe1579aeca166fdad3103cee6ae132250b377146ad2250efd24dcd561183a1e9f03f36b3178474ba0450d466a058c7f603890685154f2789cdc32cc06817e097be8b29c2838ab7aeca48c44e44cf2133a7f57d396307b420287b4b0fbe1cfca150e5db6c55c0d0e2f1bddd8bc20a86c58054c8ff5f93da7d89ec51fb1cbb6eef57e83158cfb285bd455276f19a56fcde67a86ddd9f6c08c30c49abab9e4813381b30d8334f1d0d0c9032eb19a429e0451bed8b632515c5fa6e34243c48e99983dce10dd4cbb0e8d97dd13e791164bba6c45355f8a29a6c63eb430b443e80fd2aca3ad2088433ce5d864bc4d44eebda1e3b7add1d66a2afd60b654256988f3c5742c678b05135fcde2d46f40330bed831df59f26b373eb93d6d4018b0fa3c1bc0a36eb15c2a0a930f90269e1aab4e5b03548ea1e0d3366d6d3254280c1724cb1c966cf1962017d4f4ddd489f63d2b43a317eafb3ddc87a47c4763099107abbc5218138a5c7160bc9dbab233f759a242c5c3812793db73878034700ba3e6f302bb366b7be6e67120a3a4b23400dce4141e5f3a18a1cca0336137d17aa2862f6bb4b323a3b5d865b90b3a9204dc1b0b44d61faf1bff15bfc9601dd268eda45b5",
+    "context": "fonsara-pq-receipt-v1",
+    "messageFormat": "fonsara:pq-receipt:v1: || paymentHash32 || receiptDigest32 || nonce u64 BE"
+  },
+  "recordedBy": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+  "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+  "steps": {
+    "paymentRecheck": {
+      "paymentHash": "c2d02607d1bb2df0be957a81914cea34a58c2463675fcea7d357fb873014d8bc",
+      "horizonStatus": 200,
+      "successful": true,
+      "ledger": 6418476,
+      "sourceAccount": "GC6CSXBV4C6RL3HEDTW57KXYXSSXKAWKGYDEOSATXM3XNKXSR2VRYN3K",
+      "operationCount": 1,
+      "note": "x402 SAC settlement, invoke_host_function. Amount and asset from evidence/tool-store.json purchaseUsdc, not re-derived here."
+    },
+    "verifyReceipt": {
+      "hash": "65ebe58bdbc3b022e628f1792fa191ee2032fd91de94c673c89154ff0364a3b9",
+      "ledger": 6422541,
+      "receipt": {
+        "product": "Fonsara PQ receipt spike",
+        "catalogItem": "provenance-report",
+        "assetCode": "USDC",
+        "priceBaseUnits": "100000",
+        "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+        "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+        "paymentHash": "c2d02607d1bb2df0be957a81914cea34a58c2463675fcea7d357fb873014d8bc",
+        "nonce": 1,
+        "note": "Receipt for recorded 24 Dec 2026 x402 settlement, re-signed 25 Dec 2026 for PQ spike. Not a new purchase."
+      },
+      "receiptDigest": "8c33727826ca24eea9e5ed23120db0dfee15f8ed4b07501952346cdb8c638253",
+      "messageHex": "666f6e736172613a70712d726563656970743a76313ac2d02607d1bb2df0be957a81914cea34a58c2463675fcea7d357fb873014d8bc8c33727826ca24eea9e5ed23120db0dfee15f8ed4b07501952346cdb8c6382530000000000000001",
+      "signatureHex": "227e847963c7a658640139007f1eceba057ce3f6bfc7499809a25be1b4efd684199249f49cd6a0309d43b4e8ec0c6ce98822c27908cb24172dd1921fe08a31ae45ca7a02173a763e9eb5a85a94cb24fc5cc83dfe3d7c56fc83493fe739060d68ff2a4cf665b6857cd83b607f8c9ec7df465a0645e42541cb7bee3351f3ff07a0e5ebb56c307a0dd4ebb16e63b589ad00b1a984e24a832d53a59602200249e2f7c3cb2771ba8b823e582846f7878f7063179401aff926e82460aa7d6d01b43f066306d3fb4ba8750e049b0950956a75847099abd79d7f18810ff7c252fc28d47ce012bda3e64b454d532062f4bb82e6b57246f94cac7e04492f324f720b78415ce1047024b0af06ae1fd57931e00069a3fb378b177561cbbab65338a006f7092e42ff45445d69e65525470cb0f2a6b280827f0a4ca599bc7eb0354248f9b5ac9839a64a4d41c0599719f68ef3e028371c0f181df275c73fc7cd40f411294ae898cfdfff54536bb32306a61b87a8b42e7779e7f93db9c3509d3a57908a10f768d1d03bf2fecb8cf29b385e74d14ad5e6901f71d2e40db942a6b105a4e0adf5fd015746feab120aff227098ab88dce89cd851852bbdc19a76903e67cbe692d3fd4a629ed5a8126db09249efad32fc8de70519480a65c9984277b23103ed3436122dca47ce580b95cd39ba7dc66b9e1bb8a16a68f85571022e8d91ff105b428ccca50e29c055c04557996fcdb40b920ec07904641a3aefa81ccf2af7c48b8b4dd499fd8a7002ccf6ee8cf067cd84d198a35053c84794f5ca7cfa041a728472b3792faef2b45eee58cbccc24e5539b3032110e03363ec394125cbd6bccda5506c5e69b68b1917af55b2ce51ff613e040899cb1501f4dc4472745a856ad616f2d3d634955b746dd652a942fa9ba86299c70de2811650b1040bb76ffedb1de5baa529123b9083fb5585d12c311c7a0e7451eaf131a7c2c3e1fa07eabf8a262d1cecae5704e7b4e2027f87bf5820c24acb8a86cf92105a469786411e10102a8ea236567f2f20af79475ee016af4f217e52ae891a0f742c4c5682ec6fd5c6b72a0636096b212cd8edeb7aaeb9eba17e4852719f59bf7bc7b7bbddb303b67db1d253537b1bfb47262afbb884089cefb9ef28817e5528a38f031265c8401ccb363ad7ca22143ff50ee07d87e5fb83cb9d29054b792818f4f9189e0124fba25829bffd9a99f88a6e30d2474da5ee9bfbded44f6240c0a3e38123aff0a411beb7d4969e2f7674e628bff6c2947d665d87f916755e15bc537eb8d7f506d8809e899e0cf26b721b610192a899bd3bb1795c02b564f491e1fdaea37c807fd3b2dcb56f6bbaec413612c5fd54e2569502fd870121ba75b30d1ef3a236278b4d54fcf2f44ecff8e68d943d6dfe145a8013fb4288ead27372bd7582f6ca206169a5acaa1905e5aa87b1f2fd666729b4a843e273d2bc61400dc3866fcaf5be34e1d8faca0a621efb447d825d096cc9c2765ccba3b53f3a791b02a4aa0fdb411afe0b62a5fec20cbaf02c779a95871e1dee8dcd9442bf6a0a2e58b62f554c3a32c94746f7d7da73e1ff37b1c4d49ce10dcea148d6a553849af269b0add85652172353f76df6bec22eb72490f0986854b7f40dc7f3d0644033c7082dca82bbd920448d92d0ce5d714bded7d188b38fdd05dfc2d923bcd23b942152e978fee95324a38e7b1a98ed36241560e8b2058092ed7e1b4ca7871c927d8a7d9fb45ac49364130d30335ff9b069730ed9821a30c8dcf722a1dfe8dfb63a5e722d05a929619055e494e0c77190f39b91653e88d600a228472c0fb5f78e9ccb25ad0b8bb2c9cfa685b2d2c71d1c0ac091eab6d4417fdeb7b8fdc5c11db1fc744eec4a2265be20204cae94a7bb3d2ce7d9aa3a77ca1ec59c288621745bf7c7a07ff7b639dcb2858419aa56f228f87ce54dac1a628f291d5a03b5b0cea25b261a7b5185806021208d4a5693fa898bc9321d16b7e49715333ccb65dc75080fa0b3eb195f6d7d5668ac68b4e2491a67f5ed6fc9d03b22ffbffa9ab5ee73b19f6a6827d560ae7eabb9b6f30bfde329742fafe05b271e7270cafa7a6c7a4ebecb9c59c10451095fc5e445af5d927837e7ae654a6cafdef1e22eae04ff2288b5a21232188e208415d7c253107e1b9df9fe788077f7c0def69eb9bd642747320865d62260dd4c4b12fac01fe024f5f01897fdfc8340ca1b215da5dc0d3c23c3a5bfb7d00aa2efdf09b9b51c94f4d0a7f55cddde94d15af0280c75bb22b53f58c39b551176d5cbbf253e9047a3ee1727a639cd7b01b4fbf9b1ac6d1e1ae8a39607345ac23147c166823e5aff8f97c3d65ee279b68670f6892003514ff8f74c0523e9774e3a767824a92c37c046a1ae464e8762a36b376493b2c1a81d8630e4c51d81f30f39aa570c1529309ffd9ade63e81e82d16d7ade090e5d77a1fabdcee2de0c7b3280cb2cb38688b0e1e7e8e841334484ac7c4f7e6cf8abad489e217110ced07f1f8173c5fc01478b9f771df12f482c65a0770a92796ce84c9d9bc17263572301b5075b7008df4d389e7b139b1565b4850c09604432f1cc1fb36ca15864c70bfcb638571a461a2def5d1d5ba6a54ccbb86466ec5ee9cddf2e1ca15b4fb9ea9cc5776b00d6cdda387e9dc17a2711e3b389133ebbb1ac631ded69f76b07f16daf7efe094c3038de911eb48f0d192eac1d2502b07800f9e54f5839042e94b8073ed90acd6132c0c25414ae21c67b520cc5ed817b83ed88dd92c24332754f5be5792aacb5b9a659723c467a03bc9f104bc20b40f9e4eb3de8d0337d2ab61f452eb5a58d0bb5d58551d112dbde8d0cc21113c80f5007839d50c9e719ec46230a1c4777e4a9664abb39460fba722302522308419c5a51d45d35cb1b811467d38bbec6d967aae2c98060b0b13443a97686ccab10abdb410df5ea4346621ef2324d9131bc89a3890a370d2cdd273cb937ac1396fcf199d1551b0a8cdd061a20e8e177d8e416ba629caf8b6b2040afb67646c863d65f81bd6c69d4de99d2911e97388972c551ca9b03db978fd0196e6ddccb674d25700c5efd78c2e7f04a4d249557eceaf21d3658ef2ccc38e6f11f6de24f4954337458bce6447c5bd0333f557cf7d62343c81f71dd67c8c582102301c70f7d0fcf59c97c6e98dec15e777f5bef81ec86bffeca1d25d3047b6a76332948f127069f3d59d4fa2a1a70544c03bd4b62cb1d3af7019e997cc37e81951dc631f046b677560292b9d4b8d68ede9caacfdb26e61d78af7eb54753efcdb4ea013ff4b82bd9c9fe0b0d13212a377f8489a6b3b7b9c3c8d3d41f242b2d494b6379919ab3bcd0f5f61f242a36494c4f9093afb2bdbecdeaf4f9010a27445060777c7e8994becfd2d3e6eaedf0f4faff00000000000000000011203147",
+      "signatureBytes": 2420
+    },
+    "negativeChecks": {
+      "tamperPayment": {
+        "ok": false,
+        "error": "HostError: Error(Crypto, InvalidInput)"
+      },
+      "tamperSig": {
+        "ok": false,
+        "error": "HostError: Error(Crypto, InvalidInput)"
+      },
+      "replay": {
+        "ok": false,
+        "error": "HostError: Error(Contract, #1)"
+      },
+      "nonceReplay": {
+        "ok": false,
+        "error": "HostError: Error(Contract, #2)"
+      },
+      "wrongSignerKey": {
+        "ok": false,
+        "error": "HostError: Error(Contract, #3)"
+      },
+      "readBack": {
+        "ok": true,
+        "returnValue": true
+      },
+      "readTamper": {
+        "ok": true,
+        "returnValue": false
+      }
+    }
+  },
+  "checks": {
+    "paymentHashSuccessfulOnHorizon": true,
+    "mlDsaVerifyOnchainHash": "65ebe58bdbc3b022e628f1792fa191ee2032fd91de94c673c89154ff0364a3b9",
+    "tamperPaymentRejectedByMlDsa": true,
+    "tamperSignatureRejectedByMlDsa": true,
+    "replayRejected": true,
+    "nonceReplayRejected": true,
+    "wrongSignerKeyRejected": true,
+    "readBackVerified": true,
+    "readBackTamperFalse": true,
+    "passed": "9/9"
+  },
+  "contract": {
+    "contractId": "CCTRTIWHTFQC2LH7DXKM4RTBP76RDMCLKKTGNIS3SPMF3SGDOIBT4AGS",
+    "wasmSha256": "8abd96f0f0af6566f529483f5a9782e5e13aa3ae9d426a830f8256d5ef21adac",
+    "wasmBytes": 22012,
+    "uploadHash": "fd3e8f26a0141f60a42158035b646b062df5d6d3c143679a0161a874944bbd20",
+    "uploadLedger": 6422539,
+    "createHash": "2fad6bbe0f399fd6b7d1f3b26c28d742a9b7c862d221924835f1e26a4dbe4c4c",
+    "createLedger": 6422540
+  }
+}

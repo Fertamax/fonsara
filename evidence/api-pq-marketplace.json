@@ -1,0 +1,274 @@
+{
+  "product": "Fonsara API marketplace with ML-DSA-44 PQ receipt (testnet staging loop)",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-24T18:20:00.932Z",
+  "claimLimits": [
+    "Zero external customers, sellers, payers, and testers. Agent, merchant, seller, and PQ signer are Fonsara staging accounts.",
+    "PQ receipt proves the registered ML-DSA signer signed the payment binding and Soroban verified it. It does not prove API delivery quality or signer recognition.",
+    "Not ZK and no privacy. Payer, payee, asset, and amount stay public. Stellar transaction signatures remain Ed25519.",
+    "Payout and refund are components of the loop, not the product claim."
+  ],
+  "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+  "merchant": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+  "seller": "GARBCK4RFTIEN7MHIQVNL2QNLBRNVVIFJYIOX3WSCYL4CDTW2JMX5DI6",
+  "pqContract": "CCTRTIWHTFQC2LH7DXKM4RTBP76RDMCLKKTGNIS3SPMF3SGDOIBT4AGS",
+  "pqSignerPublicKeySha256": "38820b4320a680dc64ee9d291785eed5e0cb0d58d120112e46526d1bc788239c",
+  "catalog": [
+    {
+      "id": "provenance-report",
+      "name": "Asset provenance report API",
+      "assetCode": "USDC",
+      "priceBaseUnits": "100000",
+      "slaMs": 2000,
+      "sellerShareBps": 8000
+    },
+    {
+      "id": "slow-report",
+      "name": "Slow research report API",
+      "assetCode": "USDC",
+      "priceBaseUnits": "100000",
+      "slaMs": 400,
+      "sellerShareBps": 8000
+    },
+    {
+      "id": "fake-report",
+      "name": "Report API priced in fake USDC",
+      "assetCode": "USDC-FAKE",
+      "priceBaseUnits": "100000",
+      "slaMs": 2000,
+      "sellerShareBps": 8000
+    }
+  ],
+  "steps": {
+    "catalog": {
+      "apis": 3,
+      "customers": 0
+    },
+    "purchaseDelivered": {
+      "verdict": "ALLOWED",
+      "status": 200,
+      "settlementHash": "fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e",
+      "merchantSignatures": 1,
+      "toolElapsedMs": 0
+    },
+    "payoutSplit": {
+      "seller": "80000",
+      "platform": "20000",
+      "sellerPayout": {
+        "hash": "9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015",
+        "ledger": 6422551,
+        "amount": "0.0080000"
+      }
+    },
+    "pqReceiptDelivered": {
+      "body": {
+        "product": "Fonsara API marketplace PQ receipt",
+        "version": "2026-12-25.1",
+        "network": "stellar:testnet",
+        "catalogItem": "provenance-report",
+        "assetCode": "USDC",
+        "priceBaseUnits": "100000",
+        "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+        "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+        "paymentHash": "fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e",
+        "provenanceVerdict": "ALLOWED",
+        "outcome": "delivered_payout",
+        "payoutHash": "9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015",
+        "refundHash": null,
+        "nonce": 10,
+        "customers": 0,
+        "note": "Staging testnet receipt. Signer operated by Fonsara. Not ZK, no privacy, payment stays public."
+      },
+      "receiptDigest": "6ae7001398674b13df38bdda88d155e9269eee68909a7d95d32278798c271363",
+      "messageHex": "666f6e736172613a70712d726563656970743a76313afa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e6ae7001398674b13df38bdda88d155e9269eee68909a7d95d32278798c271363000000000000000a",
+      "signatureHex": "1e79b74c50dc8b91bd5588805f388f7b0d27df8da84b2a4aef0027d505103df9a55f05a30dcd5cdbd96ea1d7b847afbb3601dde3a27f95a095d7a1af739529a971431fbd714572581bf4cce5921eddf48ef169d577451fb2e6a24a1a4016ec38db64db853ae68a34a897ee462abaae0c64a538c5b835f336c119577e893b65f453d623ecca36c182f44b450cd91dcac0a026b24ad4e486e5b3f3463656720aa02a8813ca8beb58edd54da2612996ab8b90b34f23a832bb719033f34c7fb5618bd2397c1e0d93cb739d7fd6f0efd906ad4c398f72e42c92e490a8065da1c04e1ed47951aa8ea1f362714fba0912fe18df3f227f4871aaf9dc663c4c89682dda416b3940e3bb8285524010209ccb81bbf99c4504edfb2d5dac352e822aa6b8e1a562ecc30142b5912c17c9ea8292d944376b9eef2a1a12e5419a7f59b5d1e6283644e02877e5e43c8d457d10a978e59b8373a21662d174d39ba08448b35b3aaf5823d4b4f57ea707b648140086b2ea4bbf1c1d3c9f6577b1d1efb6aac05bec5164780a1a6670968703bc0706e8775d9dff4e161095bc95e2dea028eb8bea2b85fe61092fa91a59ffad717a0c7d3976fef0dcae2385ccb5c30fd465329fe861eb55be36713b612bf6b1f749139eef240b6a8dd22e555c82ca07f0d420d80d511cdb994754ed832e2fed27e0416afa9f89b2b68fe99bb1c3226471f1c2eb0a5850078f967ae6026781377d62443efa497205070238f6d0cfa698aee9915d4127dba3c8fb0dfd58ad4fd2ca4771180c340495cbcec7bbba369bdf454cb680648433c61f0b9ad6ae7d1625323363dd8960892b7919f771e9714eec2508ca90626a0249d927a8c2ec45433d23df825a80448fe506aab30d1284495415a8e6646b1aee0602993c094216cfd37b74e0f356334116d057dea17370a92169c79c9362ebee9b78c7b3e04cc186c6235a08502e33f59422eaac7c92d13afeb9a54ec65f598ad766cac88f6166ca69dbc485ce4ec67f117eeeb7fd4a39a60e5ffbf60c068a5bcedc28aa65e20243f55d156ccd9c91e900d8ff0c6b75ec1afc885610bd4d52e557004680bea266cf675df584ef5589b6dbe0483342ec7e1937c7b2e6865a4002dbad05f3639a05ae7c0596bf0c9cc3ff99eca86dabeaeac181c354b89e8f3a6032affbafefe1aac2f1240dba619e315beae4b14854dc8d5de27a6b1765fe7e7c0b41ceb573e571ce202545da8bc1b5832241ae80f71184cc3c1e3526538f1c8950d7eb49d6c31ac3190846fe655ea460a6fa8006b151ee7f68e7d496490b47322f6d0c8becc50f26ad5b7be45fc5b3003fe05c6bc34903b840f881b1508bf98ef42a7b7b0f4f2b9695ca70fc8374487c055a10b8f8dd8fae9ab4cbc993ee3a8c89fd828f4726460ebc1331c06980127ca546dd6e13dbca13fd5302d7e5eb3264d8c6350eb9a47e3e4db57c0c99564b9384892667b36e62742b7ef8fbf123575f6018f7890819a57abc03aede358d917cf1b62e55bead2c8e5e89de98d689a3b305a64adf0d7d192fa022d5f689e78432185f1d38874c6c3b0c916a8d7f3bd0986f98b59ebd14551573f6499c2336e170c0024b7fcb5eff32718d2ab33d5561ddbfb14beacfb78628dd374203d6ac615bdc495aa0e1efdfa0d1e28bd9a8fd00a73c2b14ec7a00aaf39fefd3fd5eff1e8a55b84383db26465a9cfbf9d5098de477e2a7b410df3cdaf5c0d38403e75436f89370cc852e2b6218f1f981c3d11f4fcba0b9707ccfe7ffee4852802bd71ee13fd9e6787c058326954f41953ce8d76998b35ae511cb778e37a22d2f00b14289b8ca3af41ff2017481b9d30bd49a9433277338243e3e2ea63b2449360916069a6c3dd89bce78f005f732206d28d252c49ab0a902db981d34c6f96ce46da900d9db8fd282e18834292c0dc24038286713195e46ae7b345a3211e9450d55ce14f3c7c876e0ee233cebf09e015a5c057111c674b1dd9eb4ad654102f28e591e75cccbbf9b859833319e39cd9c28d6d93a90a6e43d91bc19e6cecbdd58c7a5c0c49788b8d8baf027522f19abe34d835a3b7dd46a949bd84f948a3cd3825c13046e404f9408630da5e03a2b3524a7936addf79557242cc282a0604e7acf6c7d4092fd16acbc76cf6c920d5069c9b9c0c7454276d762513c99556ca0cb564b96266119791c32a36d5700762d798d10e700a694f8224b71d9997f6b3a1ec7c8b2bb9e99441fb91687adbcef7ef57c56ca7fbc4b90cbc072f3c1ce9d6c9c084be1aedd4d46e1509ec796ad45b2d0fc81754f8af675d2dbc6bbd5de232f5a07d99847d219cddf446abfc415245fe08bd76e755b9ede8f944d3ec1885c9d46bbda370d233f43582c2b2cb1be9a4135c2dab847aa38cf04e43a9f5f89f957570bf7454317b12e4828b1f603b77216ebf805c4d3ee1573a82f56dd13ee2a9146885d5c2d6e3fed62d0fd66ac2168008420e49e7d367b3c413b6bbeac7217f1dded401e9b89e135d37838bbbcaa3766f71c0d2b42168444a7ed52f8b9e2f792ab7fc0e1063b7b8267a13aa415baa835b95601443639d79fb921ffa887861a516b8df81776647c75cebd0f7af6e96c462557b8a8f60ed8baa6196d4584861ec3ace64471c39163711f97b2e4a574b0663b21124e83a102d9a6794543845dd1424e691c0718e7c5bfc7c01312ce777a503ea5bf10835f1fecc30f472fd748432f7d3622b11d1ba846452ab84ce98c93aea97d9f6e5a3ebea05fe39638ff0754bf3bba414999191173a8fa49ea73b5ea406e62091a9cc5d99281f7053bb566439f353b1c90c0f000c7daa6cf126a727d0335091091dc9ad0a920cf7156b31e43033fece1d20a6536c4ddbb9212b1c041c2a0517ab81154ca77a72276072d283656f84fa43f2a24aa7da92b4b922d9d055f04f0394bbb77ff29a0c4d7d8646a9299408353493f896532db3cc03dfa9f6b868149d72c45f60ccc5f38ca745f072040ab813f0441fba5c38193aabcb37bc6d942259d4e32d8466bdcd72e1eb3e2fe4f7885b5af8c5c99730d540161be3bc2e8bd67e0ce71c9ca7af21292a442baea1285e203267eb0268358f6e65eba9163c698114cf0b800f2dc17a9617c3e1c85f832e98729b7fa78619c5a0b32554799ecb5e686a2deb2df2c245eeee50fe2b48a12685c9b6db7afe4e94e19e2511c57daef7038c0feb8cf48b248131a0135005ff0be4fc436ee591b6f6509f6af220a0d3e6cd0abb253841c78b8a3965feaf69a53919a6a8e0caf25548b7f91d3d08e219816f768a0cf129dfc3b4f5663c0d4d8dde0ebf10f122a3c4b59616f939dbac0d7e9eb41476d73757a848ea0aab2d30d1b1e2948494c6485898b9bb4bbc0d1d4d9f600000000000000000000000000000000000000000000000b1a2639",
+      "verifyHash": "3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389",
+      "verifyLedger": 6422552
+    },
+    "purchaseSlow": {
+      "verdict": "ALLOWED",
+      "status": 200,
+      "settlementHash": "8688c55330b9fa6070deaee8afd1818224f9343958f09c1586638467a0112f1b",
+      "merchantSignatures": 1,
+      "toolElapsedMs": 1600,
+      "sla": {
+        "breached": true,
+        "reason": "sla_deadline_missed"
+      }
+    },
+    "refundSla": {
+      "refundBaseUnits": "100000",
+      "refund": {
+        "hash": "3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e",
+        "ledger": 6422555,
+        "amount": "0.0100000"
+      }
+    },
+    "pqReceiptRefund": {
+      "body": {
+        "product": "Fonsara API marketplace PQ receipt",
+        "version": "2026-12-25.1",
+        "network": "stellar:testnet",
+        "catalogItem": "slow-report",
+        "assetCode": "USDC",
+        "priceBaseUnits": "100000",
+        "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+        "payTo": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+        "paymentHash": "8688c55330b9fa6070deaee8afd1818224f9343958f09c1586638467a0112f1b",
+        "provenanceVerdict": "ALLOWED",
+        "outcome": "sla_breach_refund",
+        "payoutHash": null,
+        "refundHash": "3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e",
+        "nonce": 11,
+        "customers": 0,
+        "note": "Staging testnet receipt. Signer operated by Fonsara. Not ZK, no privacy, payment stays public."
+      },
+      "receiptDigest": "50adf72bb0f378906601fedf3fa749d70dd580ff3bb1b6b6c33025dd9d2cc6fd",
+      "messageHex": "666f6e736172613a70712d726563656970743a76313a8688c55330b9fa6070deaee8afd1818224f9343958f09c1586638467a0112f1b50adf72bb0f378906601fedf3fa749d70dd580ff3bb1b6b6c33025dd9d2cc6fd000000000000000b",
+      "signatureHex": "dd897b6efd5df73e40732f522b7f01501529ad69af44e19ae0c7872516a1cb8e462db451e33ff9e581cf569ed03e63e4be07bdc905050e6e7c2208ca791e269e13daa17bc3a4c3e75ac928374046272af361e3ad5b38d93ac2158ac4ece7f20bd45d1757f26615f81a7335e7df66ce838490790a481b3bb0fec729804c1ee8f8746ca38733bcbf60114e67b5e85c0b52a3980547d01ea6268cfbfc037cf080e424e14fd19601c976ae7c8c7a2dab70009bf0a32181dc70faa5e70a59998a2e24fd5ad9c1739f8596522b2423363e7e69b5d2b08d18c32ce6c0f339528947d115808ba44cd633175b000827fc66c74f1124b7af2267501465177637b1b6ea1cdf4d728374a016032c16a49d485cb2e3aab4ac37d9bea489790bf39e1910045c4b3736b463df331b2fb62e7d5167df00fdc6033fdae9eca6e058518346b8917454f13b46047d5d702defe2b3be51cdfee111894684aa978ccfa7db37357d545106a052cfdfe587ec47b83cac4345d8327d2af5376fd412ac0cb6280dcdc74fd8eb04b89452079a13c9577dcc63a9b0cbfa6ffe2d1c0247a1a3478c18f9a8cf644583ec46526c3d834d5be81d12e101ee2d6893433c65559fefc20ed16440e596c12de9e6e299fe08abbffaf7fa34e092e559be008df71603f71e67b6462933e28636366fdd8e2db14561b0974a1cea0d22e0a39a7ddb137869fa05ed4ff2b5a1a40ae64697f4a3c3b0711104f8debda7d3c45d4ec7d43bf6db5392260fbec9eefff10873be3b2860348bc57f759841dc01f1073b170aa7736c6da333b19d80c0fd18084753f865a520db00fb65af78c1b046e29fe12353a8b6fecc4ab251996a435634ce02a151df69fc9a8e082005510af381366f53a951cbad8390d17bb41df971953ecebe6150ede770e542fe1e6a7d51ccc01221bc0201c69bc22c820877f312b8405602683afbad76ecb0f09b4f85a3350d6e0a02b01fd0a8a90be62e2074e008f2d119d2f552196704f87106b9e935bca20fb0064f74ab65e0f47a33b8529dea4ba7974a747126bcc411d7dc7ef99bdd27a6f4cef1a8a570aca4828eec7c8874c80dbb273ab1c93858dd138c61f893cb934aa38f92e68fe527ae5f7521153b35c60e81c367c4b1ea4ce31d01a3ad2eaeafad31222cbfbf7d8019a8504995dd279ceeb12d9df0c17a5cd2cc6285482d4d41ee566f7e2ae614e893c2cc6cbe42ac8b751921c3cb5e961562cfab13b39d22f20038d6773d67b41ccbf91128032bbc71f574b7e6bddefc8d370f3082112e4f8e2397efa889313faedc6c0c842c477e831128720786cb00f295278711c6a4666a498062392df42ce8fec6ffe3dcea4e6ce2205fa7c6e48387423b62e3d14fe732b88eff022a046eea4fd55d78b4b5cf4fd867414e667bae65bc17b732c7d66ac99d5862332158b1ba3a1f73789348ee4f295bc5427a156cb8511cf86bcc40ce65c419d66d00ad300c404e54d697420da426bb45603af864249aa92d75c154697f97dc77bf7ab198f36277f787d8fb63af818c00c8e6a710239d4673e10a23624fe2ec5f56a5b4c1c019c745a7aac18a4001f6edfb2145e02e11e93dd0e191d881d17b84419e9d8a6938e43fc0ad126f2b66b5483cfb9e1e4ede7c28a190ae9313ab066de7815576ef532d47f944f8c8ec774fee2b884c40ac3d0975750fb4704022c52faab6bca31ce378d6c59584d46759388dd1659b6b128f3b805ed5b93e96bcc39f3313b6376e28a54af58a8ed77192c129d11c4f614663b9c19adee8276427f9f12f6c2a8c814a5dd51fc886c62debb804676ed126c656b55757c066e58d7169daf654755865956ea9a270a6b9d8e9311671b123691e6f3db5b8d40eec6b257bf85bb689845957a796638d2925d2579f0c2f5e1861cc321b2752e8cd9ce280ef596d7113dbf1f30f75e726caf3ce60bdafccef5ff764bc86de803b6f263706fb9f3ca736e8360b9808c7f37151d83ba5c87f97562ec40f445da8d1a8d94768e6622c32ba06386edc434649b5fb0f36d06502c7f9035d0c54b9c406925c72406f8f55ed3657f65788f972b701613b24870b9deac0fdd7a797bcbe3d2484bc6bed87b259ede473422f3e9e8fb441883ebef934a2a40427b97e086d43fc407843e66edf40f43c31ea77e9aaf8cc9854757009198e9fa5eca64673a8e60c20a2017e545d16a1aca8e864946dc65b411db7fd269a7fee90f21fbba5f78a83fc071be06e3068d620ab9fd2218866c6b2029254112a39e5a79f97253ef06e28d567a41d424bcd93aa855935f331b89b6bc8cb23504a1f58af30a5d21172647e4b71050d58804b9ce14daf72253078766853e5ec06c09f24da46530f9f92a13cdfdb786317b70ee9f580267969d589ce5fd76c9fe63d559d79b0ba356fa55633b6cd4ca940e66230c2b67a9a263f3f5664392063beeb8307ed2d1e11d437def2ba97afdf4793eec559184ccbb3c471d00cf09321d36a1d94827de13af12987e05d37c29fa06ab3f9b84be412f871752d5ddc7f11f56496d5524aa2c54d7d29de016f299e6953683b1d2cd8d77fdf027bd4a92e820598dec165d1220aea88a659105c5a537f600cfe11006d5b38a404bbb43cb12b2eafa2690f89918ffa3f7e444e2ae129aa1c4fbc48abe241802fe63fc8e2adc6e66d865be2719f5ec89a06cd2b0a37de0e086421cd9b9fec0d7e5de73372fef2690b5f99cc8b1d79a0cd9b021cfcf7531d1e8066d49cf9cfcbf5b03854abff2b682a9c72333ad9c7c6a92a12f696ebfc800b77e94446db5d6c096f1ac1bfa8fda948bb7ec4fede11dc941e8fab054f3f4e8ca03ae56764747e4389bca80b714f3e0cbe09428c0e1d0e67250ed8734b12476e50352ab0e41bb6d51ea83a21a4badd14aaf58778db5efb662503de47864e55645cf9ce7e4b272a01d7f8d92bdd0d6a37caa384549ffa2b1f9a0392ba370fbb5a50812cc0c08f6edea19eb7532f12a43aec7cd07f47b322f60ec72e9cfd52ce70937019f39c57da46464f5b65e918e59d19c37fb807fbb446f7484fd0d0f90a247d5fdea64fa74a0eb8536f62fd19c9629135a5d3586ea83c4aa21a85445f5933309531addfc6b3326a51fe8ba244cf86876ed0d00c1c59589a5f1083895943fd2155dfbf66347b3b4219299e9dcae1ff4114654badfa1f92b2dac0b7f9e96960f8826d6378b431cd422feb2b2b8974cbc3bfd8c2b0f7e20c33b88e1d6f4fb1d53c0594af16490b07deb19e741e0ff48b26cf0c5aed7817bf41807298ff2ab149818659306175efd4ff01171f28384151535f72878bafbfc0cadaeceef703121f222f377780b8bfcfe4f8282b2c34484b596264708a909ba0a9aab3bdc7f91530313436393d6a75858eaeed000000000000000000000000000014213542",
+      "verifyHash": "8822f2aaa8f99923e9e8199626d3d6640044cf67387818189b41c84c45bff941",
+      "verifyLedger": 6422556
+    },
+    "purchaseFake": {
+      "verdict": "BLOCKED",
+      "reasons": "[ASSET_ORIGIN_MISMATCH] asset origin mismatch: challenge asks for USDC issued by GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E, not a payment-authorized registry asset",
+      "merchantSignatures": 0,
+      "settled": false
+    },
+    "pqReplay": {
+      "ok": false,
+      "error": "HostError: Error(Contract, #1)"
+    }
+  },
+  "checks": {
+    "deliveredSettled": true,
+    "provenanceAllowedBeforeSigning": true,
+    "payoutHash": "9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015",
+    "pqReceiptDeliveredHash": "3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389",
+    "slaRefundHash": "3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e",
+    "pqReceiptRefundHash": "8822f2aaa8f99923e9e8199626d3d6640044cf67387818189b41c84c45bff941",
+    "fakeBlockedZeroSignatures": true,
+    "pqReplayRejected": true,
+    "recordVerified": true,
+    "customers": 0
+  },
+  "recordSummary": {
+    "events": 9,
+    "purchasesSettled": 2,
+    "purchasesBlocked": 1,
+    "payouts": 1,
+    "refunds": 1,
+    "retriesRejected": 0,
+    "customers": 0,
+    "note": "Beta spike record. Zero external customers, zero external testers so far. Failures are recorded, not removed."
+  },
+  "recordVerified": true,
+  "record": [
+    {
+      "seq": 1,
+      "at": "2026-12-24T18:20:00.983Z",
+      "type": "catalog_listed",
+      "data": {
+        "apis": 3,
+        "customers": 0
+      },
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ca82206b4ba0e69856e040c9f7ae671190d66cb93f787b64e4fded8c88f43725"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-24T18:20:08.762Z",
+      "type": "purchase_settled",
+      "data": {
+        "api": "provenance-report",
+        "settlementHash": "fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e",
+        "verdict": "ALLOWED"
+      },
+      "prevHash": "ca82206b4ba0e69856e040c9f7ae671190d66cb93f787b64e4fded8c88f43725",
+      "hash": "32932bf09f65b501420bca748016603d9ba34ff77671d45062cf09c2dda7368c"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-24T18:20:13.706Z",
+      "type": "payout_split",
+      "data": {
+        "api": "provenance-report",
+        "sellerBaseUnits": "80000",
+        "payoutHash": "9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015"
+      },
+      "prevHash": "32932bf09f65b501420bca748016603d9ba34ff77671d45062cf09c2dda7368c",
+      "hash": "3cae1cae0d70ea031cb5f45b609d9dcf574e2004030b6e8c0e9e244be726f9e8"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-24T18:20:18.592Z",
+      "type": "pq_receipt_verified",
+      "data": {
+        "api": "provenance-report",
+        "receiptDigest": "6ae7001398674b13df38bdda88d155e9269eee68909a7d95d32278798c271363",
+        "verifyHash": "3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389"
+      },
+      "prevHash": "3cae1cae0d70ea031cb5f45b609d9dcf574e2004030b6e8c0e9e244be726f9e8",
+      "hash": "2c4399a61d7323b833f6c1384447b62a98e8e679251753ea5dbcb5702fc2cbe3"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-24T18:20:28.887Z",
+      "type": "purchase_settled",
+      "data": {
+        "api": "slow-report",
+        "settlementHash": "8688c55330b9fa6070deaee8afd1818224f9343958f09c1586638467a0112f1b",
+        "slaBreached": true
+      },
+      "prevHash": "2c4399a61d7323b833f6c1384447b62a98e8e679251753ea5dbcb5702fc2cbe3",
+      "hash": "91bcf1aebaa7e78f071003c3f3628c9dff4cf40d56975af831a11557320c4a12"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-24T18:20:33.952Z",
+      "type": "refund_issued",
+      "data": {
+        "api": "slow-report",
+        "refundHash": "3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e",
+        "settlementHash": "8688c55330b9fa6070deaee8afd1818224f9343958f09c1586638467a0112f1b"
+      },
+      "prevHash": "91bcf1aebaa7e78f071003c3f3628c9dff4cf40d56975af831a11557320c4a12",
+      "hash": "98b808becc0c9e985d949203f255bd7af9d3c4a8cc478b1014ccf25d73ab7c4c"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-24T18:20:39.011Z",
+      "type": "pq_receipt_verified",
+      "data": {
+        "api": "slow-report",
+        "receiptDigest": "50adf72bb0f378906601fedf3fa749d70dd580ff3bb1b6b6c33025dd9d2cc6fd",
+        "verifyHash": "8822f2aaa8f99923e9e8199626d3d6640044cf67387818189b41c84c45bff941"
+      },
+      "prevHash": "98b808becc0c9e985d949203f255bd7af9d3c4a8cc478b1014ccf25d73ab7c4c",
+      "hash": "b38a6fa6e7409c759a67dea6c9da7ac1edeb73fd0aa044f809c0fa8369ca140a"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-24T18:20:39.638Z",
+      "type": "purchase_blocked",
+      "data": {
+        "api": "fake-report",
+        "verdict": "BLOCKED",
+        "merchantSignatures": 0
+      },
+      "prevHash": "b38a6fa6e7409c759a67dea6c9da7ac1edeb73fd0aa044f809c0fa8369ca140a",
+      "hash": "69b4532d8ed17662d833097dedcfe761ca4f57339fcdb74abf33bc15b3efc2bf"
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-24T18:20:39.876Z",
+      "type": "pq_replay_rejected",
+      "data": {
+        "receiptDigest": "6ae7001398674b13df38bdda88d155e9269eee68909a7d95d32278798c271363",
+        "error": "HostError: Error(Contract, #1)"
+      },
+      "prevHash": "69b4532d8ed17662d833097dedcfe761ca4f57339fcdb74abf33bc15b3efc2bf",
+      "hash": "7350038924d88d461d36d952957dc37c43f10b56cdfd3f9d7d59c86b27db6c15"
+    }
+  ]
+}

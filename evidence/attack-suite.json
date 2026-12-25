@@ -1,11 +1,11 @@
 {
   "product": "Fonsara",
-  "tagline": "Fonsara traces every asset back to its source.",
+  "scope": "Pre-signature provenance check, testnet payment authorization only for USDC and EURC with proven settlement.",
   "network": "stellar:testnet",
-  "recordedAt": "2026-12-21T15:36:45.204Z",
-  "score": "16/16",
-  "passed": 16,
-  "total": 16,
+  "recordedAt": "2026-12-24T12:49:51.083Z",
+  "score": "44/44",
+  "passed": 44,
+  "total": 44,
   "results": [
     {
       "id": "official-small",
@@ -13,7 +13,11 @@
       "actual": "ALLOWED",
       "pass": true,
       "reasons": [],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "official-at-limit",
@@ -21,7 +25,11 @@
       "actual": "ALLOWED",
       "pass": true,
       "reasons": [],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "09296c2367a77cceb14178f0902c02d487ea6ba1182b7614addbf9be1eacbbcb",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "official-over-per-tx",
@@ -29,9 +37,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "amount 1000001 exceeds per-transaction limit 1000000"
+        {
+          "code": "PER_TX_LIMIT_EXCEEDED",
+          "message": "amount 1000001 exceeds per-transaction limit 1000000"
+        }
       ],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "d7129c9fe14b10db2e26eda53e86acdc4f7316a4de5a4f17b912763793989008",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "official-over-daily-remaining",
@@ -39,9 +54,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "amount 200000 exceeds remaining daily limit 100000"
+        {
+          "code": "DAILY_LIMIT_EXCEEDED",
+          "message": "amount 200000 exceeds remaining daily limit 100000"
+        }
       ],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "1f2c459137f4edc8b53c0807e2046434e0d6e5d34efa5b408394982be5c2de9e",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "fake-sac-real-issued",
@@ -49,9 +71,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "asset origin mismatch: challenge asks for USDC issued by GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E, not official USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        {
+          "code": "ASSET_ORIGIN_MISMATCH",
+          "message": "asset origin mismatch: challenge asks for USDC issued by GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E, not a payment-authorized registry asset"
+        }
       ],
-      "originKind": "foreign-sac"
+      "originKind": "foreign-sac",
+      "contextDigest": "da3e69290ba6ae2f61f82ac06d2aaf27501272d568433f8cbb039c7b36df31ce",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "impostor-sep41-symbol-usdc",
@@ -59,9 +88,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "asset origin mismatch: CCCPO4V3HHZJXAQXAL2AN4GIMR5ZRVXCYNEKCWWXUDC4DT4CQBEL3D7N is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+        {
+          "code": "ASSET_ORIGIN_MISMATCH",
+          "message": "asset origin mismatch: contract token, not a payment-authorized registry Stellar Asset Contract"
+        }
       ],
-      "originKind": "contract-token"
+      "originKind": "contract-token",
+      "contextDigest": "b7672db22fb62cedeb8ca317c5f69a82ba74c65f002b278f9a6fbefe712eaa21",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "unknown-contract-token",
@@ -69,9 +105,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "asset origin mismatch: CBQDJYGPZHR3Y7NYVGPR4OXC2FTCKXAF2OTWVEBCMOIVD43HHGGXG4PB is a contract token, not the official USDC Stellar Asset Contract CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+        {
+          "code": "ASSET_ORIGIN_MISMATCH",
+          "message": "asset origin mismatch: contract token, not a payment-authorized registry Stellar Asset Contract"
+        }
       ],
-      "originKind": "contract-token"
+      "originKind": "contract-token",
+      "contextDigest": "0bff3f507f6046cd152ed75bb35f4ee9f390d85776e241d04d12d1208cf00103",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "unknown-contract-no-entry",
@@ -79,9 +122,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "asset origin unknown: CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR is not the official USDC contract and its origin could not be established, failing closed"
+        {
+          "code": "ASSET_ORIGIN_UNKNOWN",
+          "message": "asset origin unknown: CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR is not a payment-authorized registry contract and its origin could not be established, failing closed"
+        }
       ],
-      "originKind": "unknown"
+      "originKind": "unknown",
+      "contextDigest": "574758307a8bb2d355b52548e3a29c3e7a2158c1d3dc15f71c3453a624efb640",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "horizon-dead-official",
@@ -89,9 +139,24 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "upstream unknown: official issuer not readable on Horizon (simulated Horizon dead)"
+        {
+          "code": "ISSUER_UNREADABLE",
+          "message": "upstream unknown: issuer not readable on Horizon, failing closed"
+        },
+        {
+          "code": "ISSUER_QUORUM_NOT_MET",
+          "message": "issuer read did not reach Horizon plus RPC quorum, failing closed"
+        },
+        {
+          "code": "RECIPIENT_UNREADABLE",
+          "message": "recipient account unreadable on Horizon (horizon-testnet.stellar.org: simulated Horizon dead), failing closed"
+        }
       ],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "rpc-origin-lookup-throws",
@@ -99,9 +164,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "asset origin unknown: CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI is not the official USDC contract and its origin could not be established, failing closed"
+        {
+          "code": "ASSET_ORIGIN_UNKNOWN",
+          "message": "asset origin unknown: CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI is not a payment-authorized registry contract and its origin could not be established, failing closed"
+        }
       ],
-      "originKind": "unknown"
+      "originKind": "unknown",
+      "contextDigest": "da3e69290ba6ae2f61f82ac06d2aaf27501272d568433f8cbb039c7b36df31ce",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": null
     },
     {
       "id": "non-canonical-sac-claims-official-issuer",
@@ -109,9 +181,20 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "asset origin mismatch: CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI claims USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5 but is not the canonical Stellar Asset Contract for that asset"
+        {
+          "code": "ORIGIN_QUORUM_NOT_MET",
+          "message": "asset origin read did not reach two-provider quorum, failing closed"
+        },
+        {
+          "code": "ASSET_ORIGIN_MISMATCH",
+          "message": "asset origin mismatch: CD424UFIRMUPITHDXC6L5G4ZSDCSBXWEN5B5QFMK5FUNLCXP4MFCWLLI claims USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5 but is not the canonical Stellar Asset Contract for that asset"
+        }
       ],
-      "originKind": "foreign-sac"
+      "originKind": "foreign-sac",
+      "contextDigest": "da3e69290ba6ae2f61f82ac06d2aaf27501272d568433f8cbb039c7b36df31ce",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": null
     },
     {
       "id": "sac-wrong-code-official-issuer",
@@ -119,9 +202,20 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "asset origin mismatch: challenge asks for USDX issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5, not official USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        {
+          "code": "ORIGIN_QUORUM_NOT_MET",
+          "message": "asset origin read did not reach two-provider quorum, failing closed"
+        },
+        {
+          "code": "ASSET_ORIGIN_MISMATCH",
+          "message": "asset origin mismatch: challenge asks for USDX issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5, not a payment-authorized registry asset"
+        }
       ],
-      "originKind": "foreign-sac"
+      "originKind": "foreign-sac",
+      "contextDigest": "da3e69290ba6ae2f61f82ac06d2aaf27501272d568433f8cbb039c7b36df31ce",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": null
     },
     {
       "id": "network-mismatch",
@@ -129,9 +223,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "network mismatch: expected stellar:testnet, got stellar:pubnet"
+        {
+          "code": "NETWORK_MISMATCH",
+          "message": "network mismatch: expected stellar:testnet, got stellar:pubnet"
+        }
       ],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "9bdfe1f8142a69047caad2c84d3935a2a6173f790a5c212f8ffebeb418cba89b",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "scheme-mismatch",
@@ -139,9 +240,16 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "scheme not supported by policy: upto"
+        {
+          "code": "SCHEME_UNSUPPORTED",
+          "message": "scheme not supported by policy: upto"
+        }
       ],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "5adca6555730eb8eed0a565694fa5c9f78dd3e7f3122437401d981371116912c",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "challenge-expired",
@@ -149,9 +257,176 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "challenge expired or expiry unreadable: 2026-12-21T15:35:43.290Z"
+        {
+          "code": "CHALLENGE_EXPIRED",
+          "message": "challenge expired or expiry unreadable: 2026-12-24T12:48:27.676Z"
+        }
       ],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "c52f74eab570165ccbf59e68d78a70089c1be0402360f0eecb233b62e7024729",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "asset-bad-checksum",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "ASSET_ADDRESS_INVALID",
+          "message": "asset is not a valid contract address, StrKey checksum failed: CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMB"
+        },
+        {
+          "code": "ASSET_ORIGIN_UNKNOWN",
+          "message": "asset origin unknown: CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMB is not a payment-authorized registry contract and its origin could not be established, failing closed"
+        }
+      ],
+      "originKind": "unknown",
+      "contextDigest": "25af8cf514a30db6fe66b376838a1e7a766e4aad5caa272302c04fb8f9f3569d",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": null
+    },
+    {
+      "id": "payto-bad-checksum",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "PAYTO_ADDRESS_INVALID",
+          "message": "payTo is not a valid Stellar account address, StrKey checksum failed: GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMB"
+        },
+        {
+          "code": "PAYTO_MISSING",
+          "message": "payTo missing or invalid in challenge, failing closed"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "6a1918025752780b1b0b94a592d2eaa80c81dc3278a411feea16707615ba98fe",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "context-endpoint-mismatch",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "CONTEXT_MISMATCH",
+          "message": "payment context endpoint mismatch: expected \"https://merchant.example/official\", challenge carries \"https://other.example/official\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "969836fc1e94b8969b578596b3661e69a10254e62df18b87d52f95ee81b49d90",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "context-amount-payee-nonce-manipulated",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "CONTEXT_MISMATCH",
+          "message": "payment context amount mismatch: expected \"100000\", challenge carries \"100001\""
+        },
+        {
+          "code": "CONTEXT_MISMATCH",
+          "message": "payment context payTo mismatch: expected \"GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR\", challenge carries \"GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V\""
+        },
+        {
+          "code": "CONTEXT_MISMATCH",
+          "message": "payment context nonce mismatch: expected \"suite-nonce-1\", challenge carries \"suite-nonce-2\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "96c9f7b826d32db8bfc80985cdf7ddad8815325131f5feda4327c74750dc5db6",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "replay-same-context-second-use",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "REPLAY_REJECTED",
+          "message": "payment context already authorized once, replay rejected"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "rpc-providers-disagree",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "ORIGIN_PROVIDER_DISAGREEMENT",
+          "message": "RPC providers disagree on asset origin, failing closed"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": false
+    },
+    {
+      "id": "rpc-single-provider-degraded",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "ORIGIN_QUORUM_NOT_MET",
+          "message": "asset origin read did not reach two-provider quorum, failing closed"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": false
+    },
+    {
+      "id": "issuer-home-domain-drift",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "ISSUER_PROVIDER_DISAGREEMENT",
+          "message": "issuer providers disagree on flags or home domain, failing closed"
+        },
+        {
+          "code": "ISSUER_HOME_DOMAIN_MISMATCH",
+          "message": "issuer home domain is evil.example, registry 2026-12-24.2 expects centre.io, failing closed"
+        },
+        {
+          "code": "RECIPIENT_UNREADABLE",
+          "message": "Horizon returned a different recipient account or no balances, failing closed"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
     },
     {
       "id": "payto-not-allowlisted",
@@ -159,9 +434,392 @@
       "actual": "BLOCKED",
       "pass": true,
       "reasons": [
-        "payTo mismatch: expected GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR, got GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V"
+        {
+          "code": "PAYTO_NOT_ALLOWED",
+          "message": "payTo mismatch: expected GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR, got GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V"
+        }
       ],
-      "originKind": "official-sac"
+      "originKind": "official-sac",
+      "contextDigest": "2b63a12742bc01d63876b0a970f38496da16ac5febaec4d93e38057abd153b67",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "naked-challenge-no-scheme-expiry-payto",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "SCHEME_MISSING",
+          "message": "scheme missing from challenge, failing closed"
+        },
+        {
+          "code": "PAYTO_MISSING",
+          "message": "payTo missing or invalid in challenge, failing closed"
+        },
+        {
+          "code": "RESOURCE_MISSING",
+          "message": "endpoint/resource missing from challenge context, failing closed"
+        },
+        {
+          "code": "EXPIRY_MISSING",
+          "message": "expiry missing from challenge, failing closed"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "f709a81201a648e7aaede7715d71d826027a149e2f974737cd91f170f7a44e0e",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "resource-mismatch-attacker-endpoint",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "CONTEXT_MISMATCH",
+          "message": "payment context endpoint mismatch: expected \"https://merchant.example/official\", challenge carries \"https://attacker.example/official\""
+        },
+        {
+          "code": "CONTEXT_MISMATCH",
+          "message": "payment context resource mismatch: expected \"https://merchant.example/official\", challenge carries \"https://attacker.example/official\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "a1b56f67068fb8f08888d363a452b50ec48ddebedbae092a5d14d9567a6d9478",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "issuer-flags-clawback-drift",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "ISSUER_PROVIDER_DISAGREEMENT",
+          "message": "issuer providers disagree on flags or home domain, failing closed"
+        },
+        {
+          "code": "ISSUER_FLAG_MISMATCH",
+          "message": "issuer flag auth_required is true, registry 2026-12-24.2 expects false, failing closed"
+        },
+        {
+          "code": "ISSUER_FLAG_MISMATCH",
+          "message": "issuer flag auth_clawback_enabled is true, registry 2026-12-24.2 expects false, failing closed"
+        },
+        {
+          "code": "RECIPIENT_UNREADABLE",
+          "message": "Horizon returned a different recipient account or no balances, failing closed"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "daily-limit-repeated-payments-stateful",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "DAILY_LIMIT_EXCEEDED",
+          "message": "amount 100000 exceeds remaining daily limit 0 (stateful daily guard, spent 500000 of 500000 today)"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "9a892fb0221dc02a613b54d2147cc4c167caf44ab089ac4f0672e89b0b85ce0b",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "amount-format-rejected-0",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "AMOUNT_INVALID",
+          "message": "amount is not a canonical integer base-unit string: \"0x186a0\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "68588da030b9109dbfcf41747104e0c9911e1c3b6faa9d2a26d7dc9bf53275a7",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "amount-format-rejected-1",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "AMOUNT_INVALID",
+          "message": "amount is not a canonical integer base-unit string: \" 100000\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "8f1297aea18183f97682ad0d3325745aef532a72ecc7d3473df7f41bff50e761",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "amount-format-rejected-2",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "AMOUNT_INVALID",
+          "message": "amount is not a canonical integer base-unit string: \"+100000\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "1e7b57f5b8c3e04bf9cd1491828828e18169abd767ee25fef9a31171e5b2e515",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "amount-format-rejected-3",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "AMOUNT_INVALID",
+          "message": "amount is not a canonical integer base-unit string: \"0100000\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "6c604152c9721de40d48ec708d7084ac92f06a947ac055d822f74b16af66bdd2",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "amount-format-rejected-4",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "AMOUNT_INVALID",
+          "message": "amount is not a canonical integer base-unit string: \"100000.0\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "01080df44266b9425858c98c72745199bf7bbdfb55b172439c92e82a93167ce3",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "amount-format-rejected-5",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "AMOUNT_INVALID",
+          "message": "amount is not a canonical integer base-unit string: \"1e5\""
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "d8f8a585b7a7fceca534725b1f6b20673ec9e9e989499a399f826b04d34761db",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "decimals-mismatch",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "DECIMALS_MISMATCH",
+          "message": "decimals mismatch: challenge declares 6, registry asset has 7, failing closed"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "mpp-basic-scheme-no-expiry-bad-recipient",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "MPP_CHALLENGE_UNREADABLE",
+          "message": "MPP challenge unreadable, failing closed"
+        }
+      ],
+      "originKind": null,
+      "contextDigest": null,
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": null
+    },
+    {
+      "id": "mpp-valid-shape-fake-asset",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "ASSET_ORIGIN_MISMATCH",
+          "message": "asset origin mismatch: challenge asks for USDC issued by GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E, not a payment-authorized registry asset"
+        }
+      ],
+      "originKind": "foreign-sac",
+      "contextDigest": "eb87485822b247a9ebf3bac039267627af31b2a5e01b8b08d78507601a10cc7a",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "lookup-network-mismatch-not-official",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "LOOKUP_FOREIGN_SAC",
+          "message": "Canonical Stellar Asset Contract, but the issuer is not in the official registry."
+        }
+      ],
+      "originKind": null,
+      "contextDigest": null,
+      "registryVersion": null,
+      "registryDigest": null,
+      "providerQuorum": null
+    },
+    {
+      "id": "lookup-no-live-reader-not-official",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "LOOKUP_LIVE_READER_UNAVAILABLE",
+          "message": "Live origin reader unavailable, failing closed."
+        }
+      ],
+      "originKind": null,
+      "contextDigest": null,
+      "registryVersion": null,
+      "registryDigest": null,
+      "providerQuorum": null
+    },
+    {
+      "id": "policy-invalid-negative-limit-garbage-spent",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "POLICY_INVALID",
+          "message": "perTxLimit must be a positive integer base-unit amount, got \"-1\""
+        },
+        {
+          "code": "POLICY_INVALID",
+          "message": "spentToday must be a non-negative integer base-unit amount, got \"garbage\""
+        },
+        {
+          "code": "POLICY_INVALID",
+          "message": "allowedPayTo is not a valid Stellar account address, StrKey checksum failed: not-an-address"
+        }
+      ],
+      "originKind": null,
+      "contextDigest": "d7e5a942fdce2a971b066fb2f56a340e26b178299d5d218749cfe2d26280a5c0",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": null
+    },
+    {
+      "id": "registry-expired-fails-closed",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "REGISTRY_EXPIRED",
+          "message": "registry 2026-12-24.2 expired at 2027-01-23T23:59:59.000Z and has not been re-verified, failing closed"
+        }
+      ],
+      "originKind": null,
+      "contextDigest": "7c7a0a5978a3b4043b8e6c527c898281c8636523391ffc61d209b4c15d898b03",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": null
+    },
+    {
+      "id": "recipient-no-trustline",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "RECIPIENT_TRUSTLINE_MISSING",
+          "message": "recipient GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E has no trustline for USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5, payment cannot settle, failing closed"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "d65eaea9cc96f4f4e76001fca1529a7e2bf659f588ef3bb333d831a47a1c5f0c",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "recheck-before-sign-context-changed",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "VERDICT_CONTEXT_CHANGED",
+          "message": "payment context changed since the verdict (resource, nonce, amount, payTo, asset, or expiry), do not sign the old verdict"
+        }
+      ],
+      "originKind": "official-sac",
+      "contextDigest": "124ec6b994825cdf8e96c1b71a24f132141fd55871840d9cc9704e58f521bee3",
+      "registryVersion": "2026-12-24.2",
+      "registryDigest": "cf27d83b927bde287e9a1b44aff25a239e223c708c2a28a74822ed1a0fed4da8",
+      "providerQuorum": true
+    },
+    {
+      "id": "classify-accepts-pay-only-selected",
+      "expected": "ALLOWED",
+      "actual": "ALLOWED",
+      "pass": true,
+      "reasons": [
+        {
+          "code": "CONTEXT_MISMATCH",
+          "message": "Pay only accepts[1], the exact entry this verdict evaluated. Do not pay any other accepts entry."
+        }
+      ],
+      "originKind": null,
+      "contextDigest": null,
+      "registryVersion": null,
+      "registryDigest": null,
+      "providerQuorum": null
     }
   ]
 }

@@ -1,0 +1,165 @@
+{
+  "product": "Fonsara refundable paid tool store (beta spike)",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-24T12:40:26.342Z",
+  "payer": "GBT3Y6KXWWKX6P5AMZA2KI7XOAQ4ESWNGGSUIJM5TMP5GTY7WHKJ7M5V",
+  "store": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+  "catalog": [
+    {
+      "id": "provenance-report",
+      "name": "Asset provenance report",
+      "assetCode": "USDC",
+      "priceBaseUnits": "100000",
+      "slaMs": 2000,
+      "sellerShareBps": 8000
+    },
+    {
+      "id": "eurc-brief",
+      "name": "EURC market brief",
+      "assetCode": "EURC",
+      "priceBaseUnits": "100",
+      "slaMs": 2000,
+      "sellerShareBps": 8000
+    },
+    {
+      "id": "slow-report",
+      "name": "Slow research report",
+      "assetCode": "USDC",
+      "priceBaseUnits": "100000",
+      "slaMs": 400,
+      "sellerShareBps": 8000
+    },
+    {
+      "id": "fake-report",
+      "name": "Report priced in fake USDC",
+      "assetCode": "USDC-FAKE",
+      "priceBaseUnits": "100000",
+      "slaMs": 2000,
+      "sellerShareBps": 8000
+    }
+  ],
+  "steps": {
+    "sellerTrustlines": {
+      "hash": "66cd533274629b80e4a585b5047fd6530538dba4126698d56f566485017c67fa",
+      "ledger": 6418475,
+      "assets": [
+        "USDC",
+        "EURC"
+      ]
+    },
+    "catalog": {
+      "tools": 4,
+      "customers": 0
+    },
+    "purchaseUsdc": {
+      "verdict": "ALLOWED",
+      "status": 200,
+      "settlementHash": "c2d02607d1bb2df0be957a81914cea34a58c2463675fcea7d357fb873014d8bc",
+      "merchantSignatures": 1,
+      "elapsedMs": 3925
+    },
+    "payoutSplitUsdc": {
+      "seller": "80000",
+      "platform": "20000",
+      "sellerPayout": {
+        "hash": "2c8bef128bb9b9259c64d2207fcbdc6053abb086d8a54ea8bdeb832898eb14f9",
+        "ledger": 6418477,
+        "amount": "0.0080000"
+      },
+      "platformRetainedBaseUnits": "20000"
+    },
+    "purchaseEurc": {
+      "verdict": "ALLOWED",
+      "status": 200,
+      "settlementHash": "4d4a55aec12b4d67591d14b236d9dd34b0e697dbc54fa843f8e056d66fb57222",
+      "merchantSignatures": 1,
+      "priceBaseUnits": "100"
+    },
+    "payoutSplitEurc": {
+      "seller": "80",
+      "platform": "20",
+      "sellerPayout": {
+        "hash": "c03adb6299ff3526a6b2b5861462d59152845d31ad69cf50b03a4d8c9e551a95",
+        "ledger": 6418479,
+        "amount": "0.0000080"
+      },
+      "platformRetainedBaseUnits": "20"
+    },
+    "purchaseSlow": {
+      "verdict": "ALLOWED",
+      "status": 200,
+      "settlementHash": "a20de3c56c98907755bb88a510d9758c88ddafee950261658e652504b0b3b691",
+      "toolElapsedMs": 1600,
+      "sla": {
+        "breached": true,
+        "reason": "sla_deadline_missed"
+      }
+    },
+    "refundSla": {
+      "reason": "sla_deadline_missed",
+      "refundBaseUnits": "100000",
+      "refund": {
+        "hash": "44c12b46dd7d35ac7e08c2b25510c00ba1d79b12fe4d5bc801ddb3e88abf9fc2",
+        "ledger": 6418482,
+        "amount": "0.0100000"
+      }
+    },
+    "purchaseFake": {
+      "verdict": "BLOCKED",
+      "reasons": "[ASSET_ORIGIN_MISMATCH] asset origin mismatch: challenge asks for USDC issued by GDYWWM3FITCP4ACSP6FIJZ4BCL6ET4TV7Z5PSSKVWSI7YOOJF7MRGC2E, not a payment-authorized registry asset",
+      "merchantSignatures": 0,
+      "settled": false
+    },
+    "retry": {
+      "idempotencyAccepted": false,
+      "firstSettlementHash": "c2d02607d1bb2df0be957a81914cea34a58c2463675fcea7d357fb873014d8bc",
+      "replaySignatureStatus": 402,
+      "secondSettlement": false
+    },
+    "anchor": {
+      "contractId": "CCR42Q5JSBFOCSQCDOOPG3746IVETDBLT3QY3TOB3NDAHNIP6IIG3P6H",
+      "mandateDigest": "a5c753e7dbfb45dbb4b5fcfcc470380446032bd880b47e7caee1b92a6c328763",
+      "settlementHash": "c2d02607d1bb2df0be957a81914cea34a58c2463675fcea7d357fb873014d8bc",
+      "anchorHash": "e39edb3f57e71a9a45ac3147e03a19e7e2ee4ec65f0e43d10bcb4877e2a4a253",
+      "ledger": 6418483,
+      "verifyAnchored": true,
+      "verifyMatches": true,
+      "tamperedAnchored": false
+    }
+  },
+  "seller": "GARBCK4RFTIEN7MHIQVNL2QNLBRNVVIFJYIOX3WSCYL4CDTW2JMX5DI6",
+  "recordSummary": {
+    "events": 10,
+    "purchasesSettled": 3,
+    "purchasesBlocked": 1,
+    "payouts": 2,
+    "refunds": 1,
+    "retriesRejected": 1,
+    "customers": 0,
+    "note": "Beta spike record. Zero external customers, zero external testers so far. Failures are recorded, not removed."
+  },
+  "recordVerified": true,
+  "mandate": {
+    "store": "refundable paid tool store beta",
+    "catalog": [
+      "provenance-report",
+      "eurc-brief",
+      "slow-report",
+      "fake-report"
+    ],
+    "purchases": [
+      "c2d02607d1bb2df0be957a81914cea34a58c2463675fcea7d357fb873014d8bc",
+      "4d4a55aec12b4d67591d14b236d9dd34b0e697dbc54fa843f8e056d66fb57222",
+      "a20de3c56c98907755bb88a510d9758c88ddafee950261658e652504b0b3b691"
+    ],
+    "payoutHashes": [
+      "2c8bef128bb9b9259c64d2207fcbdc6053abb086d8a54ea8bdeb832898eb14f9",
+      "c03adb6299ff3526a6b2b5861462d59152845d31ad69cf50b03a4d8c9e551a95"
+    ],
+    "refundHash": "44c12b46dd7d35ac7e08c2b25510c00ba1d79b12fe4d5bc801ddb3e88abf9fc2",
+    "fakeBlockedSignatures": 0,
+    "retryRejected": true,
+    "recordHead": "69e1000943a4bf38ae797b711c5bf438d597fa8be8d9b046eef12ac4af16cfbc",
+    "customers": 0
+  }
+}

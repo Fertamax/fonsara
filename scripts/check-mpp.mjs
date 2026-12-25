@@ -2,7 +2,7 @@
 // Usage: node scripts/check-mpp.mjs https://example.com/paid
 // Fetches the endpoint, parses the MPP WWW-Authenticate challenge
 // (draft-stellar-charge-00), and runs the same provenance verifier as x402.
-// Payment is authorized only for official USDC on stellar:testnet today.
+// Payment is authorized only for official USDC or EURC on stellar:testnet today.
 import * as sdk from "@stellar/stellar-sdk";
 import { parseMppChallenge, verifyMppChallenge, identifySacOrigin } from "../src/verifier.mjs";
 
@@ -37,12 +37,17 @@ if (!challenge) {
   process.exit(1);
 }
 const decision = await verifyMppChallenge(challenge, {
-  identifyOrigin: (id) => identifySacOrigin(id, { rpcUrl: "https://soroban-testnet.stellar.org", sdk }),
+  identifyOrigin: (id) => identifySacOrigin(id, { sdk }),
+  sdk,
+  endpoint: url.href,
+  resource: url.href,
+  strictChallenge: true,
+  policy: { expectedContext: { endpoint: url.href, nonce: challenge.nonce ?? undefined } },
 });
 console.log(JSON.stringify({
   url: url.href, status: res.status, protocol: "MPP charge, draft-stellar-charge-00",
   challenge, decision,
   paymentAuthorized: decision.verdict === "ALLOWED",
-  limits: "Checker never pays or signs. ALLOWED only for official USDC on stellar:testnet. MPP settlement is not claimed.",
+  limits: "Checker never pays or signs. ALLOWED only for official USDC or EURC on stellar:testnet under provider quorum and recipient trustline check, bound to this endpoint, amount, recipient, expiry, and challenge id, and only until verdictExpiresAt. MPP settlement is not claimed.",
 }, null, 2));
 if (decision.verdict !== "ALLOWED") process.exitCode = 1;

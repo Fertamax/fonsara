@@ -1,13 +1,13 @@
 // Fonsara hero merchant: standard x402 endpoints on Stellar testnet.
-// Fonsara traces every asset back to its source.
+// Testnet demo merchant only; not part of the verifier library surface.
 
 import express from "express";
 import { paymentMiddlewareFromConfig } from "@x402/express";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import { ExactStellarScheme } from "@x402/stellar/exact/server";
-import { OFFICIAL_TESTNET_USDC } from "./verifier.mjs";
+import { OFFICIAL_TESTNET_USDC } from "./registry.mjs";
 
-export function createMerchant({ merchantAddress, fakeSac, impostorContract = null }) {
+export function createMerchant({ merchantAddress, fakeSac, impostorContract = null, eurcSac = null }) {
   const app = express();
   const requestLog = [];
 
@@ -27,6 +27,7 @@ export function createMerchant({ merchantAddress, fakeSac, impostorContract = nu
         price: { asset: OFFICIAL_TESTNET_USDC.assetContract, amount: "100000" },
         network: "stellar:testnet",
         payTo: merchantAddress,
+        maxTimeoutSeconds: 300,
       },
       description: "Fonsara hero endpoint priced in official testnet USDC",
     },
@@ -36,6 +37,7 @@ export function createMerchant({ merchantAddress, fakeSac, impostorContract = nu
         price: { asset: fakeSac, amount: "100000" },
         network: "stellar:testnet",
         payTo: merchantAddress,
+        maxTimeoutSeconds: 300,
       },
       description: "Fonsara hero endpoint priced in real issued fake USDC",
     },
@@ -45,10 +47,23 @@ export function createMerchant({ merchantAddress, fakeSac, impostorContract = nu
         price: { asset: OFFICIAL_TESTNET_USDC.assetContract, amount: "2000000" },
         network: "stellar:testnet",
         payTo: merchantAddress,
+        maxTimeoutSeconds: 300,
       },
       description: "Fonsara hero endpoint above the per-transaction policy limit",
     },
   };
+  if (eurcSac) {
+    routes["GET /eurc"] = {
+      accepts: {
+        scheme: "exact",
+        price: { asset: eurcSac, amount: "100000" },
+        network: "stellar:testnet",
+        payTo: merchantAddress,
+        maxTimeoutSeconds: 300,
+      },
+      description: "Fonsara endpoint priced in official testnet EURC",
+    };
+  }
   if (impostorContract) {
     routes["GET /impostor"] = {
       accepts: {
@@ -56,6 +71,7 @@ export function createMerchant({ merchantAddress, fakeSac, impostorContract = nu
         price: { asset: impostorContract, amount: "100000" },
         network: "stellar:testnet",
         payTo: merchantAddress,
+        maxTimeoutSeconds: 300,
       },
       description: "Fonsara hero endpoint priced in a SEP-41 impostor token symbol USDC",
     };
@@ -69,7 +85,7 @@ export function createMerchant({ merchantAddress, fakeSac, impostorContract = nu
     ),
   );
 
-  const handlerPaths = ["/official", "/fake", "/official-expensive", ...(impostorContract ? ["/impostor"] : [])];
+  const handlerPaths = ["/official", "/fake", "/official-expensive", ...(eurcSac ? ["/eurc"] : []), ...(impostorContract ? ["/impostor"] : [])];
   for (const path of handlerPaths) {
     app.get(path, (req, res) => {
       res.json({ ok: true, resource: path, product: "Fonsara" });

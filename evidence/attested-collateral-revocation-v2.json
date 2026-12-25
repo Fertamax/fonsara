@@ -1,0 +1,58 @@
+{
+  "guardContractId": "CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7",
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-25T13:42:17.235Z",
+  "note": "Terminal credential revocation proof after 16-check spike. Revoked is terminal for this credential id; guard ends closed by design. Self-issued test credential, not a compliance provider.",
+  "statusBefore": {
+    "attestation_age_secs": "19",
+    "attestor_version": 1,
+    "coverage_bps": 10500,
+    "deviation_bps": 100,
+    "expires_at": "1798209715",
+    "nav_scaled": "10000000",
+    "open": true,
+    "oracle_scaled": "10100000",
+    "reason_code": 0,
+    "required_reserves_scaled": "1000000000",
+    "reserves_scaled": "1050000000",
+    "sequence": "7",
+    "supply_base_units": "1000000000"
+  },
+  "revokeCredential": {
+    "hash": "1046810e5926be25e7650ab6762a3b889bbea143556ab13050cd81193ff5c9e0",
+    "ledger": 6436496
+  },
+  "statusAfterRevoke": {
+    "attestation_age_secs": "24",
+    "attestor_version": 1,
+    "coverage_bps": 10500,
+    "deviation_bps": 100,
+    "expires_at": "1798209715",
+    "nav_scaled": "10000000",
+    "open": false,
+    "oracle_scaled": "10100000",
+    "reason_code": 10,
+    "required_reserves_scaled": "1000000000",
+    "reserves_scaled": "1050000000",
+    "sequence": "7",
+    "supply_base_units": "1000000000"
+  },
+  "borrowAfterRevoke": {
+    "rejected": true,
+    "error": "HostError: Error(Contract, #27)"
+  },
+  "reinstateAfterRevoke": {
+    "rejected": true,
+    "error": "HostError: Error(Contract, #27)"
+  },
+  "repayAfterRevoke": {
+    "hash": "100b8b901a41587cecb57c9e0ef1f9a9335372ed15d98d316a611637d4c76449",
+    "ledger": 6436497
+  },
+  "checks": {
+    "guardOpenBeforeRevoke": true,
+    "borrowBlockedCredentialRevoked": true,
+    "reinstateAfterRevokeRejected": true,
+    "repayAllowedAfterRevoke": true
+  }
+}

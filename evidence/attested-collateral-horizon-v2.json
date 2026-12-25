@@ -1,0 +1,207 @@
+{
+  "network": "stellar:testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "verified": "25/25",
+  "results": [
+    {
+      "step": "tokenUpload",
+      "hash": "55e586a320c0f583a46f19be8e3af9c2395f89f330324a8aab414e920861c121",
+      "ledger": 6436469,
+      "match": true,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436469
+    },
+    {
+      "step": "tokenCreate",
+      "hash": "f4a8db15092645e876e76938b95623a217082d1e457a96b54a7645446d3d1d3c",
+      "ledger": 6436470,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436470,
+      "match": true
+    },
+    {
+      "step": "guardUpload",
+      "hash": "56c4bde0e5c68585bafdd128888e68393c4594dad664070a517e483b72616f9e",
+      "ledger": 6436472,
+      "match": true,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436472
+    },
+    {
+      "step": "guardCreateInit",
+      "hash": "133214b157affbf1bd79e9c785f69468b76f4cbb93e9b9384884b44d46cb1558",
+      "ledger": 6436473,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436473,
+      "match": true
+    },
+    {
+      "step": "mintSupply",
+      "hash": "bab51f2376e295d95eada072fb0cb93b8f3f38460ecf26ea1d5fdbf5d87aab33",
+      "ledger": 6436471,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436471,
+      "match": true
+    },
+    {
+      "step": "registerCredential",
+      "hash": "e487c39d40f80b907af8e20f6f919cb9ff025f3efc710a39a48cb06de763b14e",
+      "ledger": 6436474,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436474,
+      "match": true
+    },
+    {
+      "step": "registerOrigin",
+      "hash": "8a6df2dc3fdeb6d138466b9d8d4d9e060dcda5bbb3316358a1b712dbb7117cf3",
+      "ledger": 6436475,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436475,
+      "match": true
+    },
+    {
+      "step": "depositCollateral1",
+      "hash": "017539ced236b6aeb19ec421f6eb4d477a02123d8deab5478d306f10b32e661f",
+      "ledger": 6436476,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436476,
+      "match": true
+    },
+    {
+      "step": "attestationFresh",
+      "hash": "830c3f81117b19fc64a8771b0f099b42395df286232cc0502525784bc0252482",
+      "ledger": 6436477,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436477,
+      "match": true
+    },
+    {
+      "step": "borrow1",
+      "hash": "a8a0e45d1625e62f6ada5bfd6c04f9dd9131bfbc3b0a2f29f171a8ac4522ac47",
+      "ledger": 6436478,
+      "match": true,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436478
+    },
+    {
+      "step": "attestationStale",
+      "hash": "e77e51071391a1b201dae6c33033ada6285951a37c2fa061e80e240a31cf011f",
+      "ledger": 6436479,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436479,
+      "match": true
+    },
+    {
+      "step": "repayWhileStale",
+      "hash": "e26afa7cd7ddef7160605b472f39216549dfc71b3d1287151a1b50d882ce4141",
+      "ledger": 6436481,
+      "match": true,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436481
+    },
+    {
+      "step": "depositCollateralWhileStale",
+      "hash": "27a1e4d540e02868c8b02d5f30a5c822eb7dbe896ccce09e85c35222ce9b19a0",
+      "ledger": 6436482,
+      "match": true,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436482
+    },
+    {
+      "step": "attestationUnderReserved",
+      "hash": "83efd02762686b1ac6ab6ba27ac106da09d4e8e9c1956fd3b03d66f536927a22",
+      "ledger": 6436483,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436483,
+      "match": true
+    },
+    {
+      "step": "attestationOracleDeviation",
+      "hash": "5ab8524f15cbbf8ee9137aec5dbd2a4180de446f176b0fbff265d565068264c7",
+      "ledger": 6436484,
+      "match": true,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436484
+    },
+    {
+      "step": "attestationRenewal",
+      "hash": "232300aba80422aab078270ad599e12890939dae780f00e91d1cfcdf13cbc662",
+      "ledger": 6436485,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436485,
+      "match": true
+    },
+    {
+      "step": "borrowAfterRenewal",
+      "hash": "4d5c6a277ff95748bda180b480f385ebc9318e65ddf7993408de3b6259b7f7e1",
+      "ledger": 6436486,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436486,
+      "match": true
+    },
+    {
+      "step": "suspendCredential",
+      "hash": "7d8c05922c25dc956a599a96498c91717ccba0bcb1e0c0720ceefaf1c5fb50f2",
+      "ledger": 6436487,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436487,
+      "match": true
+    },
+    {
+      "step": "reinstateCredential",
+      "hash": "a2af12ac1d8b6f89f03a82933339eda61778db58dd97ae4cd56a9e205dc14537",
+      "ledger": 6436488,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436488,
+      "match": true
+    },
+    {
+      "step": "attestationAfterCredentialRenewal",
+      "hash": "a75952e31f0aa4e79b65210725e42375598296ad6c3f285f3144d96f2a2b416c",
+      "ledger": 6436489,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436489,
+      "match": true
+    },
+    {
+      "step": "deactivateOrigin",
+      "hash": "081b3fab9376863b61d022f06a0fd68f51f112cf26fffb699efcafb73582ded7",
+      "ledger": 6436490,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436490,
+      "match": true
+    },
+    {
+      "step": "reactivateOrigin",
+      "hash": "b1aa28a10dcd3fa571c05458fb33a2af855d559345b32b9993720d0815a92786",
+      "ledger": 6436491,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436491,
+      "match": true
+    },
+    {
+      "step": "attestationAfterOriginRenewal",
+      "hash": "7266872831d88ca166eb937c02e2f99472d2c49897d1c2e253374dc2d230a188",
+      "ledger": 6436492,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436492,
+      "match": true
+    },
+    {
+      "step": "revokeCredential",
+      "hash": "1046810e5926be25e7650ab6762a3b889bbea143556ab13050cd81193ff5c9e0",
+      "ledger": 6436496,
+      "match": true,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436496
+    },
+    {
+      "step": "repayAfterRevoke",
+      "hash": "100b8b901a41587cecb57c9e0ef1f9a9335372ed15d98d316a611637d4c76449",
+      "ledger": 6436497,
+      "horizonSuccessful": true,
+      "horizonLedger": 6436497,
+      "match": true
+    }
+  ]
+}

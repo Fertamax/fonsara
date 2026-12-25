@@ -1,0 +1,41 @@
+{
+  "product": "Fonsara",
+  "network": "stellar:testnet",
+  "contract": "receipt-anchor",
+  "contractId": "CCR42Q5JSBFOCSQCDOOPG3746IVETDBLT3QY3TOB3NDAHNIP6IIG3P6H",
+  "anchoredBy": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+  "receiptDigest": "680674b32ff864b156f8492b9ba29a899be0dea54478f8d19b08a6eb78beda5d",
+  "settlementHash": "a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1",
+  "heroEvidence": "evidence/hero-run.json",
+  "wasmSha256": "123eb43bcf6f1cf17ad50ffac6ff4510ac8cf425be962d6f7a1bc3e8afb73c63",
+  "uploadHash": "a5308cbef377fd6aa22a585a88f336d07e945ed6809d1f7523568d9de039c905",
+  "uploadLedger": 6418180,
+  "createHash": "bd643ef95bf55db62994f7e445e4ae3513d3156d6eded227679e5911bbe8f7be",
+  "createLedger": 6418181,
+  "anchorHash": "efd31c91149f9248b632e5efce87a5b7794461ea59d789e6fc2ef106ea44468b",
+  "anchorLedger": 6418182,
+  "recordedAt": "2026-12-24T12:16:15.878Z",
+  "record": {
+    "settlementHash": "a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1",
+    "anchoredBy": "GD2HIHCNFTCSJIYLT6BNBLWXHXQ4ESKLRFQAJJODVEVFB4EKGRFXPOMR",
+    "anchoredAt": 1798114569,
+    "anchoredAtIso": "2026-12-24T12:16:09.000Z",
+    "ledger": 6418182
+  },
+  "checks": {
+    "verifyTrue": true,
+    "tamperedDigestFalse": true,
+    "tamperedSettlementFalse": true,
+    "reAnchorRejected": true,
+    "reAnchorError": "HostError: Error(Contract, #1)",
+    "tamperedDigest": "780674b32ff864b156f8492b9ba29a899be0dea54478f8d19b08a6eb78beda5d",
+    "tamperedSettlementHash": "b0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1"
+  },
+  "explorer": {
+    "contract": "https://stellar.expert/explorer/testnet/contract/CCR42Q5JSBFOCSQCDOOPG3746IVETDBLT3QY3TOB3NDAHNIP6IIG3P6H",
+    "upload": "https://stellar.expert/explorer/testnet/tx/a5308cbef377fd6aa22a585a88f336d07e945ed6809d1f7523568d9de039c905",
+    "create": "https://stellar.expert/explorer/testnet/tx/bd643ef95bf55db62994f7e445e4ae3513d3156d6eded227679e5911bbe8f7be",
+    "anchor": "https://stellar.expert/explorer/testnet/tx/efd31c91149f9248b632e5efce87a5b7794461ea59d789e6fc2ef106ea44468b",
+    "settlement": "https://stellar.expert/explorer/testnet/tx/a0b383539772b10a0716840f600183987a8b585c865e5095b1ab36f9d6c03cb1"
+  }
+}

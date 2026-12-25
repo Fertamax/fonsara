@@ -50,7 +50,7 @@ async function buildTx(kp, op) {
 let evidence = null;
 if (existsSync(evidencePath)) {
   evidence = JSON.parse(await readFile(evidencePath, "utf8"));
-  const origin = await identifySacOrigin(evidence.impostorContract, { rpcUrl: RPC_URL, sdk });
+  const origin = await identifySacOrigin(evidence.impostorContract, { sdk });
   if (origin && origin.isSac === false) {
     console.log(`impostor already deployed: ${evidence.impostorContract}`);
   } else {
@@ -141,7 +141,7 @@ async function simulateRead(method) {
 evidence.symbol = await simulateRead("symbol");
 evidence.name = await simulateRead("name");
 evidence.decimals = await simulateRead("decimals");
-evidence.origin = await identifySacOrigin(evidence.impostorContract, { rpcUrl: RPC_URL, sdk });
+evidence.origin = await identifySacOrigin(evidence.impostorContract, { sdk });
 evidence.verdict = await verifyPaymentRequirement(
   {
     network: "stellar:testnet",
@@ -149,8 +149,11 @@ evidence.verdict = await verifyPaymentRequirement(
     amount: "100000",
     asset: evidence.impostorContract,
     payTo: accounts.merchant.publicKey,
+    expiresAt: new Date(Date.now() + 300_000).toISOString(),
+    nonce: "deploy-impostor-check",
+    resource: "https://merchant.example/impostor",
   },
-  { identifyOrigin: (id) => identifySacOrigin(id, { rpcUrl: RPC_URL, sdk }) },
+  { identifyOrigin: (id) => identifySacOrigin(id, { sdk }), sdk },
 );
 evidence.recordedAt = new Date().toISOString();
 

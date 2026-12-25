@@ -7,17 +7,16 @@ node_modules/
 evidence/raw/
 target/
 contracts/*/target/
-# Internal reports and drafts, decided 21 Dec 2026, not part of the public repo
-gerbang-hero-*.md
-fase-demo-*.md
-persiapan-menang-*.md
-perbaikan-juri-*.md
-draf-form-dorahacks-*.md
-cek-logo-*.md
-pilihan-logo-*.md
-site/
-docs/preview-*.png
-docs/logo-options.*
-docs/interaction-*.png
-docs/interaction-*.gif
-*.zip
+tools/*/target/
+# Internal working notes, not part of the public repo
+*.internal.md
+site/preview-*.png
+site/logo-options.*
+site/interaction-*.png
+site/interaction-*.gif
+backend/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+backend/.env
+!backend/.env.example

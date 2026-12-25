@@ -1,44 +1,148 @@
 {
   "name": "fonsara",
-  "version": "1.0.0",
-  "description": "Fonsara traces every asset back to its source.",
-  "main": "src/verifier.mjs",
+  "version": "0.1.0",
+  "description": "Fonsara two project types one loop: Attested Collateral Guard repo lending plus API marketplace agent payment PQ receipt. A lending agent buys a fresh reserve and NAV attestation refresh, fake payment stops before signing at zero merchant signatures, the guard consumes that attestation to decide borrow, PQ receipt binds payment, attestation, and decision. Guard v2 and marketplace PQ testnet hashes recorded, two type digest anchored, combination logic local only, website simulated, zero external customers, payers, testers, integrators, revenue, and moat. Pilot 499 dollars per month and 0.01 USDC per refresh are unvalidated hypotheses. Mainnet future, not claimed. ZK not claimed.",
+  "type": "module",
+  "main": "src/guard-client.mjs",
+  "types": "src/guard-client.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/guard-client.d.ts",
+      "default": "./src/guard-client.mjs"
+    },
+    "./guard-client": {
+      "types": "./src/guard-client.d.ts",
+      "default": "./src/guard-client.mjs"
+    },
+    "./combination-loop": "./src/combination-loop.mjs",
+    "./legacy-provenance": {
+      "types": "./src/verifier.d.ts",
+      "default": "./src/verifier.mjs"
+    },
+    "./two-type-loop": "./src/two-type-loop.mjs",
+    "./authority-graph": {
+      "types": "./src/authority-graph.d.ts",
+      "default": "./src/authority-graph.mjs"
+    },
+    "./registry-governance": {
+      "types": "./src/registry-governance.d.ts",
+      "default": "./src/registry-governance.mjs"
+    },
+    "./exit-path": {
+      "types": "./src/exit-path.d.ts",
+      "default": "./src/exit-path.mjs"
+    },
+    "./bridge-checkout": "./src/bridge-checkout.mjs"
+  },
+  "files": [
+    "src/verifier.mjs",
+    "src/verifier.d.ts",
+    "src/errors.mjs",
+    "src/strkey.mjs",
+    "src/util.mjs",
+    "src/network.mjs",
+    "src/registry.mjs",
+    "src/policy.mjs",
+    "src/origin.mjs",
+    "src/receipt.mjs",
+    "src/lookup.mjs",
+    "src/challenges.mjs",
+    "src/settlement.mjs",
+    "examples/integrate.mjs",
+    "LICENSE",
+    "src/guard-client.mjs",
+    "src/combination-loop.mjs",
+    "examples/combination-loop.example.mjs",
+    "src/guard-client.d.ts",
+    "src/two-type-loop.mjs",
+    "backend/src/config.mjs",
+    "backend/src/store.mjs",
+    "backend/src/indexer.mjs",
+    "backend/src/auth.mjs",
+    "backend/src/metrics.mjs",
+    "backend/src/serialize.mjs",
+    "backend/src/registry.mjs",
+    "backend/src/attestation.mjs",
+    "backend/src/quorum.mjs",
+    "backend/src/app.mjs",
+    "backend/src/server.mjs",
+    "backend/openapi.json",
+    "backend/README.md",
+    "backend/.env.example",
+    "src/authority-graph.mjs",
+    "src/authority-graph.d.ts",
+    "src/registry-governance.mjs",
+    "src/registry-governance.d.ts",
+    "src/exit-path.mjs",
+    "src/exit-path.d.ts",
+    "src/bridge-checkout.mjs"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "demo": "node scripts/demo.mjs",
-    "setup": "node scripts/setup-testnet.mjs",
-    "hero": "node scripts/hero.mjs",
-    "arena": "node scripts/arena.mjs",
-    "suite": "node scripts/attack-suite.mjs",
-    "deploy-impostor": "node scripts/deploy-impostor.mjs",
-    "check-endpoint": "node scripts/check-endpoint.mjs",
-    "example": "node examples/integrate.mjs",
-    "lookup": "node scripts/lookup.mjs",
-    "check-mpp": "node scripts/check-mpp.mjs"
+    "demo": "node scripts/verify-recorded-hashes.mjs",
+    "example": "node examples/combination-loop.example.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "verify-recorded": "node scripts/verify-recorded-hashes.mjs",
+    "test:reset-ui": "node scripts/reset-ui-test.mjs",
+    "test:guard": "cargo test --manifest-path contracts/collateral-guard/Cargo.toml",
+    "build:guard": "STELLAR_CLI_VERSION=30.1.0 cargo build --manifest-path contracts/collateral-guard/Cargo.toml --target wasm32v1-none --release --offline",
+    "spike:guard": "node scripts/attested-collateral-spike.mjs",
+    "example:legacy-provenance": "node examples/integrate.mjs",
+    "legacy:hero": "node scripts/hero.mjs",
+    "legacy:arena": "node scripts/arena.mjs",
+    "legacy:suite": "node scripts/attack-suite.mjs",
+    "legacy:check-endpoint": "node scripts/check-endpoint.mjs",
+    "legacy:lookup": "node scripts/lookup.mjs",
+    "legacy:check-mpp": "node scripts/check-mpp.mjs",
+    "legacy:anchor-receipt": "node scripts/anchor-receipt.mjs",
+    "legacy:spike-multi-asset": "node scripts/spike-multi-asset.mjs",
+    "legacy:tool-store": "node scripts/tool-store-spike.mjs",
+    "legacy:prove-governance": "node scripts/prove-governance.mjs",
+    "legacy:deploy-impostor": "node scripts/deploy-impostor.mjs",
+    "legacy:setup": "node scripts/setup-testnet.mjs",
+    "spike:two-type-anchor": "node scripts/two-type-anchor-spike.mjs",
+    "backend": "node backend/src/server.mjs",
+    "test:backend": "node --test test/backend.test.mjs",
+    "test:token": "cargo test --manifest-path contracts/test-asset-token/Cargo.toml",
+    "build:token": "STELLAR_CLI_VERSION=30.1.0 cargo build --manifest-path contracts/test-asset-token/Cargo.toml --target wasm32v1-none --release --offline",
+    "spike:exit-governance": "node scripts/exit-governance-spike.mjs",
+    "verify:exit-evidence": "node scripts/verify-exit-evidence.mjs",
+    "test:bridge-ui": "node scripts/bridge-ui-test.mjs"
   },
   "keywords": [
     "stellar",
-    "x402",
-    "mpp",
-    "usdc",
-    "eurc",
-    "pyusd",
-    "usdt0",
-    "agent-payments",
-    "asset-provenance",
-    "cctp"
+    "soroban",
+    "testnet",
+    "rwa-collateral",
+    "attestation",
+    "proof-of-reserves",
+    "nav",
+    "lending-guard",
+    "repo",
+    "agent-payment",
+    "api-marketplace",
+    "post-quantum",
+    "pq-receipt"
   ],
   "author": "Fertamax",
   "license": "MIT",
-  "type": "module",
-  "dependencies": {
+  "peerDependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@stellar/stellar-sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
     "@stellar/stellar-sdk": "^17.5.0",
     "@x402/core": "^2.34.0",
     "@x402/express": "^2.34.0",
     "@x402/fetch": "^2.34.0",
     "@x402/stellar": "^2.34.0",
     "express": "^5.3.0"
-  },
-  "exports": {
-    ".": "./src/verifier.mjs"
   }
 }
