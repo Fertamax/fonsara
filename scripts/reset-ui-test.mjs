@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Headless click test for site/reset-index.html (Fonsara two project
+// Headless click test for site/index.html (Fonsara two project
 // types, one loop, reset staging). Local only: file:// page, no login,
 // no publish. Network calls are the page's own read-only live data and
 // recorded hash quorum verification against Horizon testnet plus two
@@ -49,7 +49,7 @@ function findChromium() {
 }
 
 const { chromium } = await loadPlaywright();
-const pageUrl = new URL("../site/reset-index.html", import.meta.url).href;
+const pageUrl = new URL("../site/index.html", import.meta.url).href;
 const screenshots = process.argv.includes("--screenshots");
 let passed = 0, failed = 0;
 function check(name, cond, extra = "") {
