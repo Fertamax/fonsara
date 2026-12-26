@@ -227,18 +227,30 @@ persistence through node:sqlite when available with atomic file
 fallback, and OpenAPI 3.1 in backend/openapi.json. The backend
 signs nothing, holds no private keys, sends no transactions, and
 rejects mainnet RPC URLs. Purchase outcomes on the loop endpoint
-are caller recorded, not settlement verified by the backend. No
-public backend deployment is claimed, so the published website
-shows central data as UNKNOWN unless a backend serves it same
-origin. Details in backend/README.md.
+are caller recorded, not settlement verified by the backend. The
+backend beta testnet data plane is open same origin at
+https://fonsara.pages.dev with a D1 store: GET /healthz and
+GET /readyz answer 200, catalog, metrics, attestation refresh,
+guard decisions, loop records, registry, bridge records, and the
+indexer hash chain run behind API key hash auth with reader,
+writer, and admin roles, persistent rate limit, and idempotency
+keys. The guard trust root and attestor are self issued beta
+parties for the FTEST test asset, not a production attestor,
+oracle, or RWA. Writer and admin keys are not public. A public
+beta reader key, read only and rate limited, is
+fonsara-beta-reader-KPxqiWbBn3VGvAJc470WV1c0, use it as a Bearer
+token for GET /v1/catalog, GET /metrics, and
+GET /v1/indexer/verify. Deployment source is in backend/deploy.
+Details in backend/README.md.
 
 Bridge checkout lives inside the website, Bridge checkout page,
 four routes into Stellar testnet USDC: rupiah anchor onramp, and
 Solana, BNB Chain, and Ethereum USDC with cross chain provenance
 descriptors. It is a deterministic simulated testnet adapter, not
 a real bridge. Quote shows fee, slippage, minimum received, and
-120 second expiry, wallet connection is non custody with a
-deterministic mock signer labeled not cryptographic, no secret is
+120 second expiry, wallet connection is non custody, real wallet
+detection per route with WALLET_NOT_FOUND stated plainly, plus a
+separate deterministic mock signer labeled not cryptographic, no secret is
 ever asked for, bridge signatures stay 0, and a completed
 simulated checkout can pay the attestation refresh price as a
 simulated record. Anchor partner, bridge operator, live rate, KYC,

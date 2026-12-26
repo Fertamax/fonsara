@@ -37,6 +37,7 @@ class MemoryStore {
     return value === undefined ? null : structuredClone(value);
   }
   put(name, key, value) { this.coll(name).set(key, structuredClone(value)); }
+  delete(name, key) { return this.coll(name).delete(key); }
   list(name) { return [...this.coll(name).values()].map((v) => structuredClone(v)); }
   appendRecord(record) { this.records.push(structuredClone(record)); }
   listRecords() { return this.records.map((r) => structuredClone(r)); }
@@ -76,6 +77,11 @@ class FileStore extends MemoryStore {
     renameSync(tmp, this.path);
   }
   put(name, key, value) { super.put(name, key, value); this.persist(); }
+  delete(name, key) {
+    const deleted = super.delete(name, key);
+    if (deleted) this.persist();
+    return deleted;
+  }
   appendRecord(record) { super.appendRecord(record); this.persist(); }
 }
 
@@ -96,6 +102,7 @@ class SqliteStore {
     this.stmtPut = this.db.prepare(
       "INSERT INTO kv (collection, key, value) VALUES (?, ?, ?) ON CONFLICT(collection, key) DO UPDATE SET value = excluded.value",
     );
+    this.stmtDelete = this.db.prepare("DELETE FROM kv WHERE collection = ? AND key = ?");
     this.stmtList = this.db.prepare("SELECT value FROM kv WHERE collection = ? ORDER BY key");
     this.stmtAppend = this.db.prepare("INSERT INTO indexer_records (seq, hash, record) VALUES (?, ?, ?)");
     this.stmtRecords = this.db.prepare("SELECT record FROM indexer_records ORDER BY seq");
@@ -105,6 +112,7 @@ class SqliteStore {
     return row ? JSON.parse(row.value) : null;
   }
   put(name, key, value) { this.stmtPut.run(name, key, JSON.stringify(value)); }
+  delete(name, key) { return this.stmtDelete.run(name, key).changes > 0; }
   list(name) { return this.stmtList.all(name).map((row) => JSON.parse(row.value)); }
   appendRecord(record) { this.stmtAppend.run(record.seq, record.hash, JSON.stringify(record)); }
   listRecords() { return this.stmtRecords.all().map((row) => JSON.parse(row.record)); }

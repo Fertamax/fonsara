@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [22, 24]
+        node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,19 +22,27 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
-      - name: Syntax of every site and bridge script
+      - name: Syntax check every source, script, example, backend, and test file
         run: |
-          for f in $(find site docs backend -name '*.js' -o -name '*.mjs') src/bridge-checkout.mjs; do
+          for f in $(find site docs backend src scripts examples test -name '*.js' -o -name '*.mjs'); do
             node --check "$f"
           done
-      - name: Backend contract and secret scan
+      - name: Backend OpenAPI parses and env example carries no values
         run: |
           node -e "const d=JSON.parse(require('fs').readFileSync('backend/openapi.json','utf8')); if(d.openapi!=='3.1.0') process.exit(1)"
           if grep -Rq "sk_live_\|AKIA\|-----BEGIN" backend site docs src/bridge-checkout.mjs README.md; then
             echo "possible secret in tracked files"
             exit 1
           fi
-      - name: Package contents
+          if grep -Eq '^[A-Z_]+=.+' backend/.env.example; then
+            echo "backend/.env.example must not contain values"
+            exit 1
+          fi
+      - name: Backend deploy worker tests, fake D1
+        run: |
+          node backend/deploy/build.mjs
+          node --test backend/deploy/worker.test.mjs
+      - name: Package surface check, no publish
         run: npm pack --dry-run
 
   guard:
@@ -53,3 +61,10 @@ jobs:
           tar -xzf stellar.tar.gz -C "$RUNNER_TEMP" stellar
           "$RUNNER_TEMP/stellar" contract build --locked --optimize=false
           ls -lh target/wasm32v1-none/release/collateral_guard.wasm
+      
+- name: Test asset token tests and wasm
+        working-directory: contracts/test-asset-token
+        run: |
+          cargo test --locked
+          "$RUNNER_TEMP/stellar" contract build --locked --optimize=false
+          ls -lh target/wasm32v1-none/release/*.wasm

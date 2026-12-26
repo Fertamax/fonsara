@@ -1,7 +1,18 @@
 # Fonsara Backend Pusat Data
 
-Kode diterbitkan 25 Desember 2026 malam WIB, deployment backend
-publik tidak diklaim. Backend ini pusat data dua
+Kode diterbitkan 25 Desember 2026 malam WIB. Deployment publik
+same origin di fonsara.pages.dev lewat Cloudflare Pages Functions
+dan D1 sejak 26 Desember 2026 dini hari WIB. Data plane beta
+testnet dibuka 26 Desember 2026 pagi WIB atas persetujuan fertamax,
+hash API key dan trust root guard beta terpasang sebagai secret
+deployment, healthz dan readyz hijau, endpoint terproteksi jalan
+dengan auth role reader writer admin, rate limit persisten, dan
+idempotency. Trust root, attestor, oracle signer, dan bridge
+operator beta adalah pihak self issued untuk aset test FTEST,
+bukan attestor produksi, oracle independen, atau RWA asli. Key
+writer dan admin tidak publik. Key reader beta publik read only
+dan rate limited ada di README root. Detail dan batasnya di
+backend/deploy/README.md. Backend ini pusat data dua
 jenis satu loop. Jenis satu Attested Collateral Guard untuk repo dan
 lending aset tokenisasi. Jenis dua API marketplace attestation
 refresh dengan PQ receipt digest sebagai komponen. Agent lending
@@ -78,9 +89,11 @@ POST /v1/registry/expire-sweep, GET /v1/registry/audit.
 
 Auth memakai header Authorization Bearer atau x-api-key. Role
 berjenjang, admin bisa semua, writer bisa reader, reader hanya
-baca. Rate limit fixed window per API key, atau per hash IP untuk
-yang belum terauthentikasi, default 120 per 60 detik, health
-dikecualikan. Lewat batas menjawab 429 dengan header Retry-After.
+baca. Rate limit fixed window per API key plus hash IP, atau per
+hash IP untuk yang belum terauthentikasi, default 120 per 60
+detik, health dikecualikan. Bucket disimpan di store pusat data,
+jadi limit berlaku lintas request dan instance worker. Lewat
+batas menjawab 429 dengan header Retry-After.
 
 Uang dan jumlah selalu string desimal di JSON, tidak pernah float.
 Error selalu bentuk error.code, error.message, error.requestId.
@@ -157,7 +170,9 @@ auth atau guard belum terkonfigurasi atau chain rusak. GET
 /metrics format Prometheus untuk reader, counter HTTP per method
 route status, durasi, indexer per type outcome, keputusan guard,
 refresh, loop, quorum, auth gagal, rate limited, plus gauge
-uptime, record, entry registry, attestation tersimpan. Log satu
+uptime, record, entry registry, attestation tersimpan. Counter
+disimpan di store pusat data dan di-flush akhir request, tidak
+reset tiap request worker. Log satu
 baris JSON per request ke stdout berisi request id, method, route
 template, status, durasi, actor id API key. Log tidak memuat API
 key, body, atau IP mentah.

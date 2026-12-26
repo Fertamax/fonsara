@@ -20,3 +20,4 @@ backend/data/
 *.sqlite-shm
 backend/.env
 !backend/.env.example
+backend/deploy/dist/
