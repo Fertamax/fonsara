@@ -61,8 +61,7 @@ jobs:
           tar -xzf stellar.tar.gz -C "$RUNNER_TEMP" stellar
           "$RUNNER_TEMP/stellar" contract build --locked --optimize=false
           ls -lh target/wasm32v1-none/release/collateral_guard.wasm
-      
-- name: Test asset token tests and wasm
+      - name: Test asset token tests and wasm
         working-directory: contracts/test-asset-token
         run: |
           cargo test --locked
