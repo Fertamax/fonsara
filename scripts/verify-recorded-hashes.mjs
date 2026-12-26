@@ -27,7 +27,7 @@ const evidence = JSON.parse(await readFile(evidenceUrl, "utf8"));
 function collect() {
   const rows = [];
   const push = (label, hash, ledger) => {
-    if (typeof hash === "string" && /^[0-9a-f]{64}$/.test(hash)) {
+    if (typeof hash === "string" && hash.length > 0) {
       rows.push({ label, hash, recordedLedger: ledger ?? null });
     }
   };
@@ -63,7 +63,7 @@ async function verifyOne(row) {
     };
   }
   const ms = Date.now() - started;
-  if (!res.ok) {
+  if (res.status !== 200) {
     return { ...row, status: "UNKNOWN", reason: `Horizon HTTP ${res.status}`, ms };
   }
   let body;
@@ -72,10 +72,12 @@ async function verifyOne(row) {
   } catch {
     return { ...row, status: "UNKNOWN", reason: "Horizon returned non-JSON body", ms };
   }
+  if (body == null || typeof body !== "object") return { ...row, status: "UNKNOWN", reason: "Horizon returned empty body", ms };
   const problems = [];
+  if (typeof row.hash !== "string" || /^[0-9a-f]{64}$/.test(row.hash) === false) problems.push("malformed recorded hash");
   if (body.hash !== row.hash) problems.push(`hash mismatch: horizon=${body.hash}`);
   if (body.successful !== true) problems.push(`successful=${body.successful}`);
-  if (row.recordedLedger != null && body.ledger !== row.recordedLedger) {
+  if (row.recordedLedger == null || body.ledger == null || body.ledger !== row.recordedLedger) {
     problems.push(`ledger mismatch: recorded=${row.recordedLedger} horizon=${body.ledger}`);
   }
   if (problems.length) {
