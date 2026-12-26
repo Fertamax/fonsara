@@ -4,7 +4,7 @@
 // sha256 saja, nilai aslinya hanya dipegang pemanggil. Jaringan dikunci
 // stellar:testnet, URL mainnet ditolak saat startup, fail closed.
 
-export const BACKEND_VERSION = "2026-12-25.1";
+export const BACKEND_VERSION = "2026-12-26.1";
 export const NETWORK = "stellar:testnet";
 export const ROLES = ["reader", "writer", "admin"];
 export const ROLE_RANK = { reader: 1, writer: 2, admin: 3 };

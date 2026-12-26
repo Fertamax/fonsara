@@ -8,7 +8,7 @@ hash API key dan trust root guard beta terpasang sebagai secret
 deployment, healthz dan readyz hijau, endpoint terproteksi jalan
 dengan auth role reader writer admin, rate limit persisten, dan
 idempotency. Trust root, attestor, oracle signer, dan bridge
-operator beta adalah pihak self issued untuk aset test FTEST,
+operator beta adalah pihak self issued untuk aset test FTEST backend beta terpisah CBSYOQZR3KDRN22OXT2KBNMY3IV4UCQTALEXFUYX2V4M7VWUZNNIWODO, bukan FTEST guard v2 tercatat CALVDZGVU2MCZC7Q433UESFSPLSEIX4RSM53GWW5UY7ZJQUEFE36SAU3,
 bukan attestor produksi, oracle independen, atau RWA asli. Key
 writer dan admin tidak publik. Key reader beta publik read only
 dan rate limited ada di README root. Detail dan batasnya di

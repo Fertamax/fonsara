@@ -6,6 +6,18 @@ Version honesty first: Fonsara is 0.x maturity. It was created on
 21 Dec 2026, has zero users, zero stars, and zero forks as of 24 Dec 2026,
 and its API is not frozen. Package version is 0.1.0, not a stability promise.
 
+## 26 Dec 2026 late morning, maximal audit fix, not submitted
+
+- Whitebox and blackbox audit of website, wallet, bridge, backend
+  data plane, repo, CI, video, form, tester, distribution, sweep,
+  and judge panel. Bridge UI click test updated for the separate
+  real wallet and mock signer buttons, 46 of 46. OpenAPI now
+  declares 201 for bridge record creation and 403 and 429 on
+  authenticated routes. Sitemap date, favicon, backend version
+  2026-12-26.1, footer repo and OpenAPI links, and static mirror
+  wording fixed. Bridge stays simulated, partner UNKNOWN.
+  Mainnet, ZK, payer, and moat are not claimed.
+
 ## 26 Dec 2026 morning, backend beta testnet data plane open, not submitted
 
 - Central data beta testnet data plane opened same origin at

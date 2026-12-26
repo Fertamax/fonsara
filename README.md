@@ -235,7 +235,7 @@ guard decisions, loop records, registry, bridge records, and the
 indexer hash chain run behind API key hash auth with reader,
 writer, and admin roles, persistent rate limit, and idempotency
 keys. The guard trust root and attestor are self issued beta
-parties for the FTEST test asset, not a production attestor,
+parties for a separate backend beta FTEST test asset, contract CBSYOQZR3KDRN22OXT2KBNMY3IV4UCQTALEXFUYX2V4M7VWUZNNIWODO, which is not the guard v2 recorded FTEST CALVDZGVU2MCZC7Q433UESFSPLSEIX4RSM53GWW5UY7ZJQUEFE36SAU3 above. It is not a production attestor,
 oracle, or RWA. Writer and admin keys are not public. A public
 beta reader key, read only and rate limited, is
 fonsara-beta-reader-KPxqiWbBn3VGvAJc470WV1c0, use it as a Bearer

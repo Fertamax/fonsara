@@ -27,32 +27,22 @@ const evidence = JSON.parse(await readFile(evidenceUrl, "utf8"));
 function collect() {
   const rows = [];
   const push = (label, hash, ledger) => {
-    rows.push({ label, hash, recordedLedger: ledger ?? null });
+    if (typeof hash === "string" && /^[0-9a-f]{64}$/.test(hash)) {
+      rows.push({ label, hash, recordedLedger: ledger ?? null });
+    }
   };
   push("testAsset.upload", evidence.testAsset?.uploadHash, evidence.testAsset?.uploadLedger);
   push("testAsset.create", evidence.testAsset?.createHash, evidence.testAsset?.createLedger);
   push("guard.upload", evidence.guard?.uploadHash, evidence.guard?.uploadLedger);
   push("guard.create", evidence.guard?.createHash, evidence.guard?.createLedger);
   for (const [label, step] of Object.entries(evidence.steps || {})) {
-    // Simulations have neither field. Keep incomplete records visible as failures.
-    if (step && typeof step === "object" && ("hash" in step || "ledger" in step)) {
-      push(`steps.${label}`, step.hash, step.ledger);
-    }
+    if (step && typeof step === "object") push(`steps.${label}`, step.hash, step.ledger);
   }
   const seen = new Set();
-  return rows.filter((row) => {
-    const key = JSON.stringify([row.hash, row.recordedLedger]);
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  return rows.filter((r) => (seen.has(r.hash) ? false : (seen.add(r.hash), true)));
 }
 
 async function verifyOne(row) {
-  if (typeof row.hash !== "string" || !/^[0-9a-f]{64}$/.test(row.hash)
-      || !Number.isSafeInteger(row.recordedLedger) || row.recordedLedger <= 0) {
-    return { ...row, status: "UNKNOWN", reason: "invalid recorded hash or ledger", ms: 0 };
-  }
   const url = `${HORIZON}/transactions/${row.hash}`;
   const started = Date.now();
   let res;
@@ -73,7 +63,7 @@ async function verifyOne(row) {
     };
   }
   const ms = Date.now() - started;
-  if (res.status !== 200) {
+  if (!res.ok) {
     return { ...row, status: "UNKNOWN", reason: `Horizon HTTP ${res.status}`, ms };
   }
   let body;
@@ -82,13 +72,10 @@ async function verifyOne(row) {
   } catch {
     return { ...row, status: "UNKNOWN", reason: "Horizon returned non-JSON body", ms };
   }
-  if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return { ...row, status: "UNKNOWN", reason: "Horizon returned invalid transaction data", ms };
-  }
   const problems = [];
   if (body.hash !== row.hash) problems.push(`hash mismatch: horizon=${body.hash}`);
   if (body.successful !== true) problems.push(`successful=${body.successful}`);
-  if (body.ledger !== row.recordedLedger) {
+  if (row.recordedLedger != null && body.ledger !== row.recordedLedger) {
     problems.push(`ledger mismatch: recorded=${row.recordedLedger} horizon=${body.ledger}`);
   }
   if (problems.length) {

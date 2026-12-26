@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org https://soroban-rpc.testnet.stellar.gateway.fm; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230b1220%27%2F%3E%3Cpath%20d%3D%27M6%2022%20L14%2010%20L14%2022%27%20stroke%3D%27%232dd4bf%27%20stroke-width%3D%273%27%20fill%3D%27none%27%2F%3E%3Cpath%20d%3D%27M18%2010%20L18%2022%20L26%2022%27%20stroke%3D%27%23f5c451%27%20stroke-width%3D%273%27%20fill%3D%27none%27%2F%3E%3C%2Fsvg%3E">
 <title>Fonsara. Two project types, one loop. Borrow only against fresh, proven reserves.</title>
 <meta name="description" content="Fonsara combines an Attested Collateral Guard for repo and lending with an API marketplace agent payment PQ receipt loop. A lending agent buys a fresh attestation, the guard consumes it to decide borrow, and the receipt binds payment, attestation, and decision. Testnet recorded, browser simulated, zero external customers and payers.">
 <style>
@@ -371,7 +371,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
   <div class="kicker">Bridge checkout, inside Fonsara</div>
   <h1 style="font-size:clamp(28px,4.4vw,44px)">Quote, fee, slippage, expiry, record. No outside platform page.</h1>
   <p class="lede">Four routes into a Stellar testnet stablecoin, checked out <b>inside this Fonsara web surface</b>: rupiah through an anchor onramp descriptor, and Solana, BNB Chain, and Ethereum USDC with cross chain provenance descriptors. A deterministic testnet adapter prices the quote so every number can be tested and repeated.</p>
-  <div class="notice"><b>Simulated testnet adapter, not a real bridge.</b> Anchor partner, bridge operator, live rate, KYC, source chain finality, and settlement are UNKNOWN. Wallet connection is non custody with a deterministic mock signer, simulated, no secret is ever asked for. The fixture rate moves no funds, bridge signatures stay 0, and mainnet is a future matter, not claimed. Anything unknown, mismatched, expired, or tampered fails closed as BLOCKED_UNKNOWN and stays in the record.</div>
+  <div class="notice"><b>Simulated testnet adapter, not a real bridge.</b> Anchor partner, bridge operator, live rate, KYC, source chain finality, and settlement are UNKNOWN. Connect wallet looks for a real non custody wallet in this browser and says plainly when none is found. The mock signer is a separate labeled testnet simulation. No secret is ever asked for. The fixture rate moves no funds, bridge signatures stay 0, and mainnet is a future matter, not claimed. Anything unknown, mismatched, expired, or tampered fails closed as BLOCKED_UNKNOWN and stays in the record.</div>
   <div class="statusbar" aria-label="Bridge checkout status">
     <div class="stat closed" id="bridge-stat-status"><small>Checkout status</small><b id="bridge-status">NO_QUOTE</b></div>
     <div class="stat"><small>Net to Stellar testnet USDC</small><b id="bridge-net">none yet</b></div>
@@ -551,7 +551,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
 </section>
 
-<footer>Fonsara, two project types one loop, published 25 Dec 2026 night WIB, testnet only. Simulated steps run in your browser and are labeled simulated. Recorded proof is Stellar testnet history with hashes. Live panels read central data when a backend serves this page and testnet providers now, or stay UNKNOWN. Zero external customers, payers, and moat so far.</footer>
+<footer>Fonsara, two project types one loop, published 25 Dec 2026 night WIB, backend beta testnet data plane opened 26 Dec 2026, testnet only. Code and proof: <a href="https://github.com/Fertamax/fonsara">github.com/Fertamax/fonsara</a>. API contract: <a href="/openapi.json">OpenAPI</a> on the backend origin. This page may also be served as a static mirror without a backend, then live panels stay UNKNOWN and the backend origin is fonsara.pages.dev. Simulated steps run in your browser and are labeled simulated. Recorded proof is Stellar testnet history with hashes. Live panels read central data when a backend serves this page and testnet providers now, or stay UNKNOWN. Zero external customers, payers, and moat so far.</footer>
 </main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1291,7 +1291,7 @@ async function bridgeWalletConnect(){
   $("bridge-wallet-status").textContent="CONNECTED_MOCK_NON_CUSTODY, no secret asked, Fonsara holds no key";
   $("bridge-wallet-address").textContent=addressDescriptor;
   walletUiConnected("Mock wallet connected, simulated");
-  bridgeShow("CONNECTED_MOCK_NON_CUSTODY\naddress descriptor "+addressDescriptor+"\nno secret, seed, or private key was asked for\nreal wallet connection is future and not claimed","ok");
+  bridgeShow("CONNECTED_MOCK_NON_CUSTODY\naddress descriptor "+addressDescriptor+"\nno secret, seed, or private key was asked for\nthis mock is a labeled testnet simulation, not a real wallet signature","ok");
 }
 function walletUiConnected(label){
   $("btn-bridge-wallet").textContent=label;

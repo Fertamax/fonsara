@@ -29,7 +29,7 @@ const SRC_MODULES = [
   "combination-loop.mjs", "network.mjs", "tool-store.mjs",
   "two-type-loop.mjs", "util.mjs",
 ];
-const SITE_FILES = ["index.html", "404.html", "_headers", "robots.txt", "sitemap.xml"];
+const SITE_FILES = ["index.html", "404.html", "_headers", "robots.txt", "sitemap.xml", ".well-known/security.txt"];
 
 function patch(text, from, to, label) {
   const count = text.split(from).length - 1;
@@ -41,7 +41,7 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, "_worker", "backend"), { recursive: true });
 mkdirSync(join(dist, "_worker", "src"), { recursive: true });
 
-for (const file of SITE_FILES) cpSync(join(root, "site", file), join(dist, file));
+for (const file of SITE_FILES) { mkdirSync(dirname(join(dist, file)), { recursive: true }); cpSync(join(root, "site", file), join(dist, file)); }
 cpSync(join(here, "worker-entry.mjs"), join(dist, "_worker.js"));
 
 const openapi = readFileSync(join(root, "backend", "openapi.json"), "utf8");

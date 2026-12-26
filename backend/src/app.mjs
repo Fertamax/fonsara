@@ -687,8 +687,9 @@ export function createBackend(overrides = {}, deps = {}) {
       const idempotencyKey = req.headers["idempotency-key"];
       if (route.idempotent && typeof idempotencyKey === "string" && idempotencyKey) {
         if (idempotencyKey.length > 256) throw new HttpError(400, "invalid_idempotency_key", "idempotency-key too long");
-        const storeKey = `${actor}:${route.template}:${idempotencyKey}`;
-        const requestHash = createHash("sha256").update(JSON.stringify(body)).digest("hex");
+        const storeKey = `${actor}:${req.method}:${url.pathname}:${idempotencyKey}`;
+        const canonical = (v) => Array.isArray(v) ? v.map(canonical) : (v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])])) : v);
+        const requestHash = createHash("sha256").update(JSON.stringify(canonical(body))).digest("hex");
         const prior = store.get("idempotency", storeKey);
         if (prior) {
           if (prior.requestHash !== requestHash) {

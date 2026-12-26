@@ -80,8 +80,14 @@ async function scenario(browser, label, viewport, shotPath) {
   check(`${label} honesty banner`, (await text(page, "#page-bridge")).includes("not a real bridge"));
   check(`${label} no secret asked copy`, (await text(page, "#page-bridge")).includes("never asks for a secret"));
 
-  // Wallet mock connect, non custody.
+  // Real wallet absent in this browser, honest WALLET_NOT_FOUND.
+  await page.selectOption("#bridge-route", "solana_usdc_bridge");
   await page.click("#btn-bridge-wallet");
+  await waitText(page, "#bridge-wallet-status", "WALLET_NOT_FOUND");
+  check(`${label} real wallet not found honest`, true);
+  await page.selectOption("#bridge-route", "idr_anchor_onramp");
+  // Wallet mock connect, non custody, separate labeled simulation.
+  await page.click("#btn-bridge-mock");
   await waitText(page, "#bridge-wallet-status", "CONNECTED_MOCK_NON_CUSTODY");
   check(`${label} mock wallet connected`, (await text(page, "#bridge-wallet-address")).startsWith("mock-wallet-"));
 
