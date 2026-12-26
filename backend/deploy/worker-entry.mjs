@@ -5,12 +5,17 @@
 // ASSETS binding. State persists in one D1 row as a versioned JSON
 // blob, the same whole state shape the local file store writes.
 // Optimistic version check on write, retry on conflict, fail closed
-// after retries. No API keys and no guard trust root are configured
-// in this deployment, so health is degraded, readyz is 503, and every
-// protected endpoint stays closed. That is the honest state, not a
-// placeholder success. Testnet only, no mainnet, no private keys.
+// after retries. Beta testnet data plane configuration comes only
+// from deployment environment bindings, API key hashes and the guard
+// trust root as secret_text, asset contract and allowed origins as
+// configuration. No secret value lives in this repo. Without that
+// configuration health is degraded, readyz is 503, and every
+// protected endpoint stays closed. Malformed configuration also
+// fails closed. Testnet only, no mainnet, no custody, no private
+// keys held by the backend, bridge settlement stays simulated.
 
 import { createBackend } from "./_worker/backend/app.mjs";
+import { loadConfig } from "./_worker/backend/config.mjs";
 
 const API_PATHS = [/^\/healthz$/, /^\/readyz$/, /^\/openapi\.json$/, /^\/metrics$/, /^\/v1\//];
 
@@ -47,6 +52,11 @@ class BlobStore {
     return value === undefined ? null : structuredClone(value);
   }
   put(name, key, value) { this.coll(name).set(key, structuredClone(value)); this.dirty = true; }
+  delete(name, key) {
+    const deleted = this.coll(name).delete(key);
+    if (deleted) this.dirty = true;
+    return deleted;
+  }
   list(name) { return [...this.coll(name).values()].map((v) => structuredClone(v)); }
   appendRecord(record) { this.records.push(structuredClone(record)); this.dirty = true; }
   listRecords() { return this.records.map((r) => structuredClone(r)); }
@@ -61,16 +71,16 @@ class BlobStore {
   }
 }
 
-let schemaReady = false;
+const schemaReadyFor = new WeakSet();
 async function ensureSchema(db) {
-  if (schemaReady) return;
+  if (schemaReadyFor.has(db)) return;
   await db.prepare(
     "CREATE TABLE IF NOT EXISTS fonsara_state (id INTEGER PRIMARY KEY CHECK (id = 1), version INTEGER NOT NULL, state TEXT NOT NULL, updated_at TEXT NOT NULL)",
   ).run();
   await db.prepare(
     "INSERT OR IGNORE INTO fonsara_state (id, version, state, updated_at) VALUES (1, 0, ?, ?)",
   ).bind(JSON.stringify({ collections: {}, records: [] }), new Date().toISOString()).run();
-  schemaReady = true;
+  schemaReadyFor.add(db);
 }
 
 function errorResponse(status, code, message) {
@@ -92,12 +102,15 @@ async function runBackend(request, env) {
     try { parsed = JSON.parse(row.state); }
     catch { return errorResponse(503, "central_store_corrupt", "central data state is corrupt, refusing to restart empty"); }
     const store = new BlobStore(parsed);
-    const backend = createBackend({
-      host: "127.0.0.1", port: 0, storeBackend: "memory",
-      apiKeys: [], trustRootPublicKeyHex: null, assetContract: null, allowedOrigins: [],
-      rpcUrls: ["https://soroban-testnet.stellar.org", "https://soroban-rpc.testnet.stellar.gateway.fm"],
-      logLevel: "silent",
-    }, { store, logger: () => {} });
+    let config;
+    try {
+      config = loadConfig(env, {
+        host: "127.0.0.1", port: 0, storeBackend: "memory", logLevel: "silent",
+      });
+    } catch {
+      return errorResponse(503, "central_config_invalid", "central data deployment configuration is invalid, fail closed");
+    }
+    const backend = createBackend(config, { store, logger: () => {} });
     const req = {
       method: request.method,
       url: new URL(request.url).pathname + new URL(request.url).search,

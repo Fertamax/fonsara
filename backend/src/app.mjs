@@ -53,7 +53,7 @@ export function createBackend(overrides = {}, deps = {}) {
     backend: config.storeBackend, path: config.storePath,
     logger: (entry) => logger({ ts: new Date(nowMs()).toISOString(), ...entry }),
   });
-  const metrics = new Metrics();
+  const metrics = new Metrics({ store, now: nowMs });
   const indexer = new IndexerService(store, {
     now: nowMs,
     onRecord: (record) => metrics.inc("fonsara_indexer_records_total", { type: record.type, outcome: record.outcome }),
@@ -61,7 +61,9 @@ export function createBackend(overrides = {}, deps = {}) {
   const registry = new RegistryService(store, indexer, { nowSecs });
   const attestation = new AttestationService(store, indexer, registry, config, { nowSecs });
   const quorum = new QuorumRpc(config, indexer, { fetchImpl: deps.fetchImpl ?? fetch });
-  const rateLimiter = new RateLimiter({ max: config.rateLimitMax, windowMs: config.rateLimitWindowMs, now: nowMs });
+  const rateLimiter = new RateLimiter({
+    max: config.rateLimitMax, windowMs: config.rateLimitWindowMs, now: nowMs, store,
+  });
   const guardConfig = config.guardConfigured ? {
     assetContract: config.assetContract,
     trustRootPublicKeyHex: config.trustRootPublicKeyHex,
@@ -102,6 +104,7 @@ export function createBackend(overrides = {}, deps = {}) {
           store: store.kind,
           guardConfigured: config.guardConfigured,
           authConfigured: config.apiKeys.length > 0,
+          dataPlane: config.guardConfigured && config.apiKeys.length ? "beta_testnet_open" : "closed",
           indexer: { records: indexer.count, head: indexer.head },
           customers: 0,
           payerMoat: "zero external payer, zero moat, price unvalidated",
@@ -642,7 +645,7 @@ export function createBackend(overrides = {}, deps = {}) {
       const identity = presentedKey ? verifyApiKey(presentedKey, config.apiKeys) : null;
       actor = identity?.id ?? null;
       if (route.template !== "/healthz") {
-        const limit = rateLimiter.check(actor ? `key:${actor}` : ipIdentity(req));
+        const limit = rateLimiter.check(actor ? `key:${actor}:${ipIdentity(req)}` : ipIdentity(req));
         if (!limit.allowed) {
           if (limit.firstBreach) {
             indexer.record({
@@ -721,6 +724,7 @@ export function createBackend(overrides = {}, deps = {}) {
       const durationMs = Math.max(0, nowMs() - started);
       metrics.inc("fonsara_http_requests_total", { method: req.method, route: routeLabel, status: String(status) });
       metrics.observeDuration(durationMs);
+      metrics.flush();
       if (config.logLevel !== "silent") {
         logger({
           ts: new Date(nowMs()).toISOString(), level: status >= 500 ? "error" : "info",

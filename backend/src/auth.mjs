@@ -41,23 +41,55 @@ export function roleAllows(role, required) {
 }
 
 // Fixed window rate limiter per identitas. Identitas adalah id API
-// key bila terauthentikasi, selain itu hash IP supaya IP mentah
-// tidak masuk log atau indexer.
+// key plus hash IP bila terauthentikasi, selain itu hash IP saja,
+// supaya IP mentah tidak masuk log atau indexer dan satu key beta
+// bersama tidak mengunci semua pembaca. Bila store diberikan bucket
+// disimpan di store itu, jadi limit tetap berlaku lintas request
+// dan lintas instance worker yang membaca state yang sama, bukan
+// hanya di memori satu proses. Bucket kedaluwarsa dibuang saat cek.
 export class RateLimiter {
-  constructor({ max, windowMs, now = () => Date.now() }) {
+  constructor({ max, windowMs, now = () => Date.now(), store = null, collection = "rate_limits" }) {
     this.max = max;
     this.windowMs = windowMs;
     this.now = now;
+    this.store = store;
+    this.collection = collection;
     this.buckets = new Map();
+  }
+  load(identity) {
+    const bucket = this.store ? this.store.get(this.collection, identity) : this.buckets.get(identity);
+    if (!bucket || !Number.isSafeInteger(bucket.windowStart) || !Number.isSafeInteger(bucket.count)
+      || bucket.windowStart < 0 || bucket.count < 0) return null;
+    return { windowStart: bucket.windowStart, count: bucket.count };
+  }
+  save(identity, bucket) {
+    if (this.store) this.store.put(this.collection, identity, { identity, ...bucket });
+    else this.buckets.set(identity, bucket);
+  }
+  prune(now = this.now()) {
+    if (this.store) {
+      if (typeof this.store.delete !== "function") return;
+      for (const bucket of this.store.list(this.collection)) {
+        if (bucket && typeof bucket.identity === "string"
+          && (!Number.isSafeInteger(bucket.windowStart) || now - bucket.windowStart >= this.windowMs)) {
+          this.store.delete(this.collection, bucket.identity);
+        }
+      }
+      return;
+    }
+    for (const [identity, bucket] of this.buckets) {
+      if (now - bucket.windowStart >= this.windowMs) this.buckets.delete(identity);
+    }
   }
   check(identity) {
     const now = this.now();
-    let bucket = this.buckets.get(identity);
+    this.prune(now);
+    let bucket = this.load(identity);
     if (!bucket || now - bucket.windowStart >= this.windowMs) {
       bucket = { windowStart: now, count: 0 };
-      this.buckets.set(identity, bucket);
     }
     bucket.count += 1;
+    this.save(identity, bucket);
     const resetMs = bucket.windowStart + this.windowMs - now;
     if (bucket.count > this.max) {
       return {
@@ -67,12 +99,6 @@ export class RateLimiter {
       };
     }
     return { allowed: true, limit: this.max, remaining: this.max - bucket.count, count: bucket.count, firstBreach: false, retryAfterSecs: 0 };
-  }
-  prune() {
-    const now = this.now();
-    for (const [identity, bucket] of this.buckets) {
-      if (now - bucket.windowStart >= this.windowMs) this.buckets.delete(identity);
-    }
   }
 }
 

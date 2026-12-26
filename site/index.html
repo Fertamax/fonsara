@@ -165,7 +165,8 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
     </div>
     <div class="card">
       <h2>Live data, fail closed <span class="tag live">Live</span> <span class="tag unknown">Unknown</span></h2>
-      <p>Central data is read from the same origin. The backend is deployed on this origin with a D1 store, degraded until API keys and a guard trust root are configured, so protected endpoints stay closed and this page only reads public health. Horizon testnet and two Soroban RPC providers are read directly. Anything unreadable stays UNKNOWN. Recorded and simulated data never borrow a live label.</p>
+      <p>Central data is read from the same origin. The backend beta testnet data plane is open on this origin with a D1 store, API key hash auth, a self issued beta guard trust root, rate limit, and idempotency. This page reads public health, catalog, metrics, and indexer records need a reader key, writer and admin keys are not public. Horizon testnet and two Soroban RPC providers are read directly. Anything unreadable stays UNKNOWN. Recorded and simulated data never borrow a live label.</p>
+      <p>Public beta reader key, read only and rate limited: <code>fonsara-beta-reader-KPxqiWbBn3VGvAJc470WV1c0</code>. Use it as a Bearer token for GET /v1/catalog, GET /metrics, and GET /v1/indexer/verify. It cannot write, refresh, decide, or administer the registry.</p>
       <dl class="kv">
         <dt>Central backend</dt><dd id="backend-state">UNKNOWN, not checked yet</dd>
         <dt>Horizon testnet</dt><dd id="live-horizon">UNKNOWN, not checked yet</dd>
@@ -460,7 +461,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
           <dt>Blocked entries kept</dt><dd id="bridge-chain-blocked">0</dd>
           <dt>Chain head</dt><dd id="bridge-chain-head">none</dd>
           <dt>Chain verification</dt><dd id="bridge-chain-verify">not run yet</dd>
-          <dt>Backend mirror, deployed on this origin, protected endpoints closed until API keys are configured, no key is called from this page</dt><dd>POST /v1/bridge/wallet/connect, /v1/bridge/quotes, /v1/bridge/checkouts, /v1/bridge/records/{hash}/pay-refresh, same adapter, indexer hash chain</dd>
+          <dt>Backend mirror, beta testnet data plane open on this origin, writer key required and no writer key is called from this page</dt><dd>POST /v1/bridge/wallet/connect, /v1/bridge/quotes, /v1/bridge/checkouts, /v1/bridge/records/{hash}/pay-refresh, same adapter, indexer hash chain</dd>
         </dl>
       </div>
       <div class="card">
@@ -523,7 +524,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
       <ul class="plain">
         <li><b>Zero external customers, payers, testers, integrators, and revenue.</b> No moat yet. Pilot 499 dollars per month and 0.01 USDC per attestation refresh are unvalidated hypotheses, not market prices.</li>
         <li><b>No real world asset.</b> FTEST is a self issued testnet token backed by nothing. The pattern is proven, the asset is not real.</li>
-        <li><b>Testnet and local only.</b> Mainnet is a future matter and is not claimed. No custody, no wallet, no login is asked for anywhere on this site.</li>
+        <li><b>Testnet only, backend beta open.</b> Mainnet is a future matter and is not claimed. The central data beta runs on this origin with a self issued beta trust root and attestor, not a production attestor or oracle. No custody is taken, and no wallet secret or login password is asked for anywhere on this site.</li>
         <li><b>No zero knowledge proof</b> is claimed or used. A hash is not ZK, ed25519 is not post quantum, and the PQ receipt gives no privacy. Payer, payee, asset, and amount stay public. Stellar transaction signatures remain Ed25519.</li>
         <li><b>Credential and provenance on this site are simulated gates.</b> Recorded guard v2 used a self issued credential registry and origin descriptor binding. No compliance provider, bridge proof, or other chain verification is claimed. In the recorded guard the oracle price is signed inside the attestation, not read from an independent oracle network.</li>
         <li><b>Bridge checkout is a deterministic testnet adapter inside this site.</b> Rupiah anchor onramp and Solana, BNB Chain, and Ethereum provenance routes quote fee, slippage, and expiry, take a non custody mock wallet signature, seal a simulated record hash chain, and can pay the attestation refresh API simulated. Anchor partner, bridge operator, live rate, source finality, and settlement are UNKNOWN, bridge signatures stay 0, no secret is asked for, and no real bridge or mainnet is claimed.</li>

@@ -4,7 +4,26 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import worker from "./dist/_worker.js";
+
+const hashKey = (key) => createHash("sha256").update(key).digest("hex");
+const BETA_KEYS = { reader: "worker-test-reader", writer: "worker-test-writer", admin: "worker-test-admin" };
+function betaEnv(extra = {}) {
+  return {
+    DB: fakeDb(),
+    ASSETS: assets,
+    FONSARA_API_KEY_HASHES: Object.entries(BETA_KEYS)
+      .map(([role, key]) => `beta-${role}:${role}:${hashKey(key)}`).join(","),
+    FONSARA_TRUST_ROOT_PUBLIC_KEY_HEX: "ab".repeat(32),
+    FONSARA_ASSET_CONTRACT: "CBSYOQZR3KDRN22OXT2KBNMY3IV4UCQTALEXFUYX2V4M7VWUZNNIWODO",
+    FONSARA_ALLOWED_ORIGINS_JSON: JSON.stringify([
+      { originChain: "ethereum-sepolia", bridgeId: "bridge-allowlisted-1", originAsset: "0xRWA-ORIGIN" },
+    ]),
+    ...extra,
+  };
+}
+const bearer = (key, extra = {}) => ({ authorization: `Bearer ${key}`, ...extra });
 
 function fakeDb() {
   let row = null;
@@ -88,4 +107,90 @@ test("worker without DB binding fails closed, never fakes health", async () => {
   const res = await worker.fetch(new Request("https://fonsara.pages.dev/healthz"), { ASSETS: assets });
   assert.equal(res.status, 503);
   assert.equal((await res.json()).error.code, "central_store_unavailable");
+});
+
+test("worker beta testnet configured opens data plane with auth, metrics, idempotency", async () => {
+  const env = betaEnv();
+
+  const health = await worker.fetch(new Request("https://fonsara.pages.dev/healthz"), env);
+  assert.equal(health.status, 200);
+  const healthBody = await health.json();
+  assert.equal(healthBody.status, "ok");
+  assert.equal(healthBody.dataPlane, "beta_testnet_open");
+  assert.equal(healthBody.guardConfigured, true);
+  assert.equal(healthBody.authConfigured, true);
+  assert.equal(healthBody.network, "stellar:testnet");
+
+  const ready = await worker.fetch(new Request("https://fonsara.pages.dev/readyz"), env);
+  assert.equal(ready.status, 200);
+  assert.equal((await ready.json()).ready, true);
+
+  assert.equal((await worker.fetch(new Request("https://fonsara.pages.dev/v1/catalog"), env)).status, 401);
+  assert.equal((await worker.fetch(new Request("https://fonsara.pages.dev/v1/catalog", {
+    headers: bearer("wrong-key"),
+  }), env)).status, 401);
+  const catalog = await worker.fetch(new Request("https://fonsara.pages.dev/v1/catalog", {
+    headers: bearer(BETA_KEYS.reader),
+  }), env);
+  assert.equal(catalog.status, 200);
+  assert.equal((await catalog.json()).items[0].id, "attestation-refresh");
+
+  // Reader cannot write, writer quote is idempotent, key reuse with a
+  // different body conflicts, and the record lands in the indexer.
+  const quoteBody = { routeId: "idr_anchor_onramp", amountIn: "1600000", nonce: "worker-beta-1" };
+  const quoteInit = (key, body) => ({
+    method: "POST",
+    headers: bearer(key, { "content-type": "application/json", "idempotency-key": "worker-quote-1" }),
+    body: JSON.stringify(body),
+  });
+  assert.equal((await worker.fetch(new Request(
+    "https://fonsara.pages.dev/v1/bridge/quotes", quoteInit(BETA_KEYS.reader, quoteBody)), env)).status, 403);
+  const quote = await worker.fetch(new Request(
+    "https://fonsara.pages.dev/v1/bridge/quotes", quoteInit(BETA_KEYS.writer, quoteBody)), env);
+  assert.equal(quote.status, 201);
+  const replay = await worker.fetch(new Request(
+    "https://fonsara.pages.dev/v1/bridge/quotes", quoteInit(BETA_KEYS.writer, quoteBody)), env);
+  assert.equal(replay.status, 201);
+  assert.equal(replay.headers.get("idempotent-replay"), "true");
+  assert.equal((await worker.fetch(new Request(
+    "https://fonsara.pages.dev/v1/bridge/quotes",
+    quoteInit(BETA_KEYS.writer, { ...quoteBody, amountIn: "3200000" })), env)).status, 409);
+
+  const verify = await worker.fetch(new Request("https://fonsara.pages.dev/v1/indexer/verify", {
+    headers: bearer(BETA_KEYS.reader),
+  }), env);
+  assert.equal(verify.status, 200);
+  assert.equal((await verify.json()).ok, true);
+
+  // Metrics counters persist across separate worker invocations on
+  // the same D1 state, they do not reset per request.
+  const metrics = await worker.fetch(new Request("https://fonsara.pages.dev/metrics", {
+    headers: bearer(BETA_KEYS.reader),
+  }), env);
+  assert.equal(metrics.status, 200);
+  const metricsText = await metrics.text();
+  assert.match(metricsText, /fonsara_http_requests_total\{method="GET",route="\/v1\/catalog",status="200"\} 1/);
+  assert.match(metricsText, /fonsara_bridge_checkouts_total\{result="quoted_simulated_testnet"\} 1/);
+  assert.match(metricsText, /fonsara_indexer_records \d+/);
+});
+
+test("worker rate limit persists across requests and is per key plus IP", async () => {
+  const env = betaEnv({ FONSARA_RATE_LIMIT_MAX: "3", FONSARA_RATE_LIMIT_WINDOW_MS: "60000" });
+  const catalogFrom = (ip) => worker.fetch(new Request("https://fonsara.pages.dev/v1/catalog", {
+    headers: bearer(BETA_KEYS.reader, { "cf-connecting-ip": ip }),
+  }), env);
+  for (let i = 0; i < 3; i += 1) assert.equal((await catalogFrom("203.0.113.10")).status, 200);
+  const limited = await catalogFrom("203.0.113.10");
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get("retry-after")) >= 1);
+  // Same shared beta reader key from another IP is a separate bucket.
+  assert.equal((await catalogFrom("203.0.113.11")).status, 200);
+  assert.equal((await worker.fetch(new Request("https://fonsara.pages.dev/healthz"), env)).status, 200);
+});
+
+test("worker malformed deployment configuration fails closed", async () => {
+  const env = betaEnv({ FONSARA_API_KEY_HASHES: "not-a-valid-entry" });
+  const res = await worker.fetch(new Request("https://fonsara.pages.dev/healthz"), env);
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error.code, "central_config_invalid");
 });

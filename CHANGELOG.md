@@ -6,6 +6,25 @@ Version honesty first: Fonsara is 0.x maturity. It was created on
 21 Dec 2026, has zero users, zero stars, and zero forks as of 24 Dec 2026,
 and its API is not frozen. Package version is 0.1.0, not a stability promise.
 
+## 26 Dec 2026 morning, backend beta testnet data plane open, not submitted
+
+- Central data beta testnet data plane opened same origin at
+  fonsara.pages.dev with fertamax approval. API key hashes and a
+  self issued beta guard trust root are deployment secrets, asset
+  and allowed origins are deployment configuration, no secret
+  value in the repo. Health and readiness green, catalog, metrics,
+  attestation refresh, guard decisions, loop records, registry,
+  bridge records, and indexer hash chain behind reader, writer,
+  and admin roles. Rate limit buckets and metrics counters persist
+  in the D1 store across worker requests, idempotency keys replay
+  or conflict on refresh, guard, loop, and bridge writes. Public
+  beta reader key is read only and rate limited, writer and admin
+  keys are not public. Beta trust root and attestor are self
+  issued for the FTEST test asset, not a production attestor,
+  oracle, or RWA. Mainnet, custody, and real bridge settlement
+  are not claimed. Zero external customers, payers, testers,
+  integrators, revenue, and moat.
+
 ## 25 Dec 2026 night, rombak total published, not submitted
 
 - Build maksimal jalur kode 25 Dec 2026 night, published in the

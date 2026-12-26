@@ -88,8 +88,10 @@ moat. Combination and two type logic is local code with local tests.
 Website clicks are a deterministic simulation labeled simulated,
 recorded proof is labeled recorded, live panels read central
 data when a backend serves the page and testnet providers or
-stay UNKNOWN. The published website backend is deployed same
-origin degraded, health public, protected endpoints closed 503.
+stay UNKNOWN. The published website backend beta testnet data
+plane is open same origin, health and readiness public, protected
+endpoints behind API key hash auth. The beta reader key in README
+is public read only, writer and admin keys are never public.
 
 
 ## Backend, bridge, authority, exit
@@ -97,7 +99,11 @@ origin degraded, health public, protected endpoints closed 503.
 Backend code in backend is central data for the loop, run locally
 with npm run backend. It signs nothing, holds no private keys,
 sends no transactions, rejects mainnet RPC, and purchase outcomes
-are caller recorded. Public deployment is degraded same origin, data plane closed 503 until keys and trust root are configured.
+are caller recorded. Public deployment is a beta testnet data
+plane same origin with a self issued beta trust root and attestor,
+persistent rate limit and metrics in the D1 store, and idempotency
+keys on refresh, guard, loop, and bridge writes. Mainnet, custody,
+production attestor, and real bridge settlement are not claimed.
 
 Bridge checkout inside the website is a deterministic simulated
 testnet adapter for rupiah and Solana and BNB Chain and Ethereum

@@ -228,11 +228,20 @@ fallback, and OpenAPI 3.1 in backend/openapi.json. The backend
 signs nothing, holds no private keys, sends no transactions, and
 rejects mainnet RPC URLs. Purchase outcomes on the loop endpoint
 are caller recorded, not settlement verified by the backend. The
-backend is deployed same origin at https://fonsara.pages.dev with
-a D1 store, status degraded: GET /healthz answers 200, GET /readyz
-answers 503, and protected endpoints stay closed 503 until API
-keys and a guard trust root are configured. Deployment source is
-in backend/deploy. Details in backend/README.md.
+backend beta testnet data plane is open same origin at
+https://fonsara.pages.dev with a D1 store: GET /healthz and
+GET /readyz answer 200, catalog, metrics, attestation refresh,
+guard decisions, loop records, registry, bridge records, and the
+indexer hash chain run behind API key hash auth with reader,
+writer, and admin roles, persistent rate limit, and idempotency
+keys. The guard trust root and attestor are self issued beta
+parties for the FTEST test asset, not a production attestor,
+oracle, or RWA. Writer and admin keys are not public. A public
+beta reader key, read only and rate limited, is
+fonsara-beta-reader-KPxqiWbBn3VGvAJc470WV1c0, use it as a Bearer
+token for GET /v1/catalog, GET /metrics, and
+GET /v1/indexer/verify. Deployment source is in backend/deploy.
+Details in backend/README.md.
 
 Bridge checkout lives inside the website, Bridge checkout page,
 four routes into Stellar testnet USDC: rupiah anchor onramp, and
