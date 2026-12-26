@@ -1,7 +1,7 @@
 {
   "name": "fonsara",
   "version": "0.1.0",
-  "description": "Fonsara two project types one loop: Attested Collateral Guard repo lending plus API marketplace agent payment PQ receipt. A lending agent buys a fresh reserve and NAV attestation refresh, fake payment stops before signing at zero merchant signatures, the guard consumes that attestation to decide borrow, PQ receipt binds payment, attestation, and decision. Guard v2 and marketplace PQ testnet hashes recorded, two type digest anchored, combination logic local only, website simulated, zero external customers, payers, testers, integrators, revenue, and moat. Pilot 499 dollars per month and 0.01 USDC per refresh are unvalidated hypotheses. Mainnet future, not claimed. ZK not claimed.",
+  "description": "Fonsara checks fresh reserve proof before a tokenized asset can be used as collateral. Attested Collateral Guard, attestation refresh API, agent payment with fake asset block, ML-DSA post quantum receipt, backend records, and simulated bridge checkout. Stellar testnet beta, no paying customers yet, mainnet not claimed, zero knowledge proof not claimed.",
   "type": "module",
   "main": "src/guard-client.mjs",
   "types": "src/guard-client.d.ts",

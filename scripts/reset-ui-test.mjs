@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Headless click test for site/index.html (Fonsara two project
-// types, one loop, reset staging). Local only: file:// page, no login,
+// Headless click test for site/index.html (Fonsara consumer
+// copy, borrow check). Local only: file:// page, no login,
 // no publish. Network calls are the page's own read-only live data and
 // recorded hash quorum verification against Horizon testnet plus two
 // Soroban RPC providers. VERIFIED only when at least two providers
@@ -97,7 +97,11 @@ try {
 
   check("home page active first", await page.locator("#page-home.active").count() === 1);
   check("console page hidden on home, page to page not scroll", await page.locator("#page-console.active").count() === 0);
-  check("home names two types one loop", (await page.locator("#page-home").textContent()).includes("Two different project types, built as one product"));
+  const homeText = await page.locator("#page-home").textContent();
+  check("home says what Fonsara provides", homeText.includes("What Fonsara provides"));
+  check("home says how to use Fonsara", homeText.includes("How to use Fonsara"));
+  check("home says what is inside Fonsara", homeText.includes("What is inside Fonsara"));
+  check("home has no project type language", !/two (different )?(project|types)|type one|type two|hackathon/i.test(homeText));
   check("central backend UNKNOWN on local file, fail closed", (await text(page, "#backend-state")).includes("UNKNOWN"));
   await page.click('nav.tabs button[data-page="console"]');
   check("console page active after nav click", await page.locator("#page-console.active").count() === 1);
@@ -114,7 +118,7 @@ try {
   check("borrow without attestation stopped", true);
   check("failed borrow recorded", Number(await text(page, "#chain-failed")) >= 1);
 
-  // Guided loop mirrors the recorded spike.
+  // Guided run mirrors the recorded guard run.
   await page.click("#btn-guided");
   await waitText(page, "#out-main", "GUIDED LOOP COMPLETE", 30000);
   check("guided final collateral 15", (await text(page, "#pos-collateral")) === "15 units", await text(page, "#pos-collateral"));
@@ -284,7 +288,7 @@ try {
   }
   await noOverflow(page, "desktop recorded");
   await page.click('nav.tabs button[data-page="limits"]');
-  check("limits state zero customers", (await page.locator("#page-limits").textContent()).includes("Zero external customers"));
+  check("limits state no paying customers", (await page.locator("#page-limits").textContent()).includes("No paying customers yet"));
   await noOverflow(page, "desktop limits");
 
   // Hostile hash cannot inject a selector or markup, page falls to home.

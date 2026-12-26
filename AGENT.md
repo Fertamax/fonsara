@@ -5,9 +5,10 @@ reserves.
 
 Use this manual when an agent or integrator is about to open a new
 borrow against a tokenized asset in a repo or lending protocol on
-Stellar. Fonsara is two project types in one loop: the agent buys a
-fresh attestation refresh through the API marketplace, the Attested
-Collateral Guard consumes exactly that attestation to decide borrow,
+Stellar. Fonsara provides a collateral guard, an attestation refresh API,
+agent payment checks, and a post quantum receipt. The agent buys a
+fresh attestation refresh, the guard consumes exactly that
+attestation to decide borrow,
 and the ML-DSA PQ receipt digest binds payment, attestation, and
 decision. Fake payment asset stops before signing at zero merchant
 signatures. SLA breach refunds as a component and borrow is not
@@ -67,24 +68,24 @@ npm run verify-recorded
 npm run test:guard
 ```
 
-Guard v2 on Stellar testnet:
+Guard contract on Stellar testnet:
 CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7
-Spike checks 16 of 16 plus terminal revocation 4 of 4, 25 recorded
+Checks 16 of 16 plus terminal revocation 4 of 4, 25 recorded
 hashes, ledgers 6436469 to 6436497. FTEST is a self issued test
 asset, not a real world asset. The credential registry entry and
 origin descriptor in the recorded run are self issued test entries,
 not a compliance provider and not a bridge proof.
-Type two recorded hashes: API purchase
+Agent payment recorded hashes: API purchase
 fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e,
 payout 9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015,
 PQ receipt verify
 3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389,
 SLA refund 3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e.
-Two type digest anchored
+Combined digest anchored
 ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4
 ledger 6438548, verify true, tamper false. Anchor proves the digest
-was recorded, not reserve truth, API quality, customers, payer, or
-moat. Combination and two type logic is local code with local tests.
+was recorded, not reserve truth, API quality, or paying customers.
+The combined flow logic is local code with local tests.
 Website clicks are a deterministic simulation labeled simulated,
 recorded proof is labeled recorded, live panels read central
 data when a backend serves the page and testnet providers or

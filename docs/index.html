@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org https://soroban-rpc.testnet.stellar.gateway.fm; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230b1220%27%2F%3E%3Cpath%20d%3D%27M6%2022%20L14%2010%20L14%2022%27%20stroke%3D%27%232dd4bf%27%20stroke-width%3D%273%27%20fill%3D%27none%27%2F%3E%3Cpath%20d%3D%27M18%2010%20L18%2022%20L26%2022%27%20stroke%3D%27%23f5c451%27%20stroke-width%3D%273%27%20fill%3D%27none%27%2F%3E%3C%2Fsvg%3E">
-<title>Fonsara. Two project types, one loop. Borrow only against fresh, proven reserves.</title>
-<meta name="description" content="Fonsara combines an Attested Collateral Guard for repo and lending with an API marketplace agent payment PQ receipt loop. A lending agent buys a fresh attestation, the guard consumes it to decide borrow, and the receipt binds payment, attestation, and decision. Testnet recorded, browser simulated, zero external customers and payers.">
+<title>Fonsara. Borrow only against fresh, proven reserves.</title>
+<meta name="description" content="Fonsara checks fresh reserve proof before a tokenized asset can be used as collateral. Buy an attestation refresh, get a clear borrow or stop decision, keep a post quantum receipt and a full record. Stellar testnet beta, simulated steps labeled, no paying customers yet.">
 <style>
 :root{--bg:#070b10;--bg2:#0b1118;--panel:#101823;--panel2:#0c131c;--line:#213144;--line2:#2b405a;--text:#eef4f8;--muted:#9db0c0;--dim:#71869a;--accent:#2dd4bf;--accent2:#f5c451;--bad:#fb7185;--good:#34d399;--blue:#60a5fa;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--radius:18px}
 *{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:radial-gradient(1000px 560px at 85% -10%,#12333d 0,transparent 58%),radial-gradient(760px 480px at -10% 30%,#1a1c3d 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -111,6 +111,9 @@ ul.plain{margin:8px 0;padding-left:20px;color:var(--muted)}ul.plain b{color:var(
 .st.verified{color:var(--good)}.st.unknown{color:var(--accent2)}.st.mismatch{color:var(--bad)}
 .grouphead{margin:20px 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}@media(max-width:900px){.offer{grid-template-columns:minmax(0,1fr)}}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}@media(max-width:980px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}}
+.sectionhead{margin:30px 0 4px;font-size:clamp(24px,3.6vw,36px);line-height:1.15}.sectionlede{color:var(--muted);max-width:72ch;margin:0 0 8px}.sectionlede b{color:var(--text)}
 footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px}
 .mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
 @media(max-width:860px){
@@ -126,22 +129,22 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
 <body>
 <div class="shell">
 <aside class="rail">
-  <div class="brand"><div class="mark" aria-hidden="true">F</div><div><b>Fonsara</b><small>Two project types, one loop<br>Stellar testnet beta</small></div></div>
-  <p class="tagline">An agent <b>buys a fresh attestation</b>. The guard consumes it to decide borrow. The <b>PQ receipt</b> binds payment, attestation, and decision.</p>
+  <div class="brand"><div class="mark" aria-hidden="true">F</div><div><b>Fonsara</b><small>Collateral guard for tokenized assets<br>Stellar testnet beta</small></div></div>
+  <p class="tagline">Check the reserves <b>before you borrow</b> against a tokenized asset. Fresh proof in, clear borrow or stop decision out, receipt and record kept.</p>
   <nav class="tabs" role="tablist" aria-label="Fonsara pages">
-    <button type="button" role="tab" id="tab-home" data-page="home" aria-controls="page-home" aria-selected="true">Home <small>loop</small></button>
-    <button type="button" role="tab" id="tab-console" data-page="console" aria-controls="page-console" aria-selected="false">Console <small>click it</small></button>
-    <button type="button" role="tab" id="tab-bridge" data-page="bridge" aria-controls="page-bridge" aria-selected="false">Bridge checkout <small>inside Fonsara</small></button>
+    <button type="button" role="tab" id="tab-home" data-page="home" aria-controls="page-home" aria-selected="true">Home <small>what you get</small></button>
+    <button type="button" role="tab" id="tab-console" data-page="console" aria-controls="page-console" aria-selected="false">Console <small>try it</small></button>
+    <button type="button" role="tab" id="tab-bridge" data-page="bridge" aria-controls="page-bridge" aria-selected="false">Bridge checkout <small>fund the refresh</small></button>
     <button type="button" role="tab" id="tab-record" data-page="record" aria-controls="page-record" aria-selected="false">Record <small>failures kept</small></button>
-    <button type="button" role="tab" id="tab-recorded" data-page="recorded" aria-controls="page-recorded" aria-selected="false">Recorded proof <small>31 hashes</small></button>
-    <button type="button" role="tab" id="tab-limits" data-page="limits" aria-controls="page-limits" aria-selected="false">Limits <small>honest</small></button>
+    <button type="button" role="tab" id="tab-recorded" data-page="recorded" aria-controls="page-recorded" aria-selected="false">Proof <small>31 hashes</small></button>
+    <button type="button" role="tab" id="tab-limits" data-page="limits" aria-controls="page-limits" aria-selected="false">Limits <small>not live yet</small></button>
   </nav>
-  <div class="railfoot"><b>Testnet, published 25 Dec 2026.</b><br>Zero external customers, payers, testers, integrators, revenue, and moat. Mainnet future, not claimed. ZK not claimed.</div>
+  <div class="railfoot"><b>Testnet beta.</b><br>No paying customers yet. Mainnet and real money movement are not live. Simulated steps are labeled simulated.</div>
 </aside>
 
 <main>
 <div class="topbar">
-  <span class="pill"><b>Two types one loop</b> · testnet · simulated clicks labeled</span>
+  <span class="pill"><b>Testnet beta</b> · simulated steps labeled</span>
   <span class="pill">Central data <b id="backend-pill" class="unknown">UNKNOWN</b></span>
   <span class="pill">Testnet ledger <b id="live-pill" class="unknown">UNKNOWN</b></span>
 </div>
@@ -149,12 +152,12 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
 <section class="page active" id="page-home" role="tabpanel" aria-labelledby="tab-home">
   <div class="hero">
     <div>
-      <div class="kicker">Attested collateral guard · agent payment · PQ receipt</div>
+      <div class="kicker">For lending, repo, and vault teams using tokenized collateral</div>
       <h1>Borrow only against <span class="grad">fresh, proven reserves.</span></h1>
-      <p class="lede">Two different project types, built as one product. A lending agent <b>buys a reserve and NAV attestation refresh</b> from an attestor seller through the marketplace. Fake payment asset stops before signing. The <b>guard consumes exactly that attestation</b> and decides borrow. The <b>ML-DSA PQ receipt digest</b> binds payment hash, attestation hash, and guard decision together.</p>
+      <p class="lede">Fonsara gives you a <b>fresh reserve check before new borrowing</b> against a tokenized asset. Your agent buys a signed reserve and NAV attestation refresh, a fake payment asset stops before signing, and the guard answers <b>borrow open or borrow stopped, with the reason named</b>. A post quantum receipt binds the payment, the attestation, and the decision, so anyone can audit what happened later.</p>
       <div class="btnrow" style="max-width:560px">
-        <button type="button" class="btn" id="btn-home-guided">Run the whole loop</button>
-        <button type="button" class="btn secondary" id="btn-home-proof">See recorded proof</button>
+        <button type="button" class="btn" id="btn-home-guided">Try it in the console</button>
+        <button type="button" class="btn secondary" id="btn-home-proof">See the proof</button>
       </div>
       <div class="legend" aria-label="Data labels">
         <span class="tag live">Live</span><span style="color:var(--muted);font-size:13px">read now from central data or testnet providers</span>
@@ -164,11 +167,11 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div>
     <div class="card">
-      <h2>Live data, fail closed <span class="tag live">Live</span> <span class="tag unknown">Unknown</span></h2>
-      <p>Central data is read from the same origin. The backend beta testnet data plane is open on this origin with a D1 store, API key hash auth, a self issued beta guard trust root, rate limit, and idempotency. This page reads public health, catalog, metrics, and indexer records need a reader key, writer and admin keys are not public. Horizon testnet and two Soroban RPC providers are read directly. Anything unreadable stays UNKNOWN. Recorded and simulated data never borrow a live label.</p>
-      <p>Public beta reader key, read only and rate limited: <code>fonsara-beta-reader-KPxqiWbBn3VGvAJc470WV1c0</code>. Use it as a Bearer token for GET /v1/catalog, GET /metrics, and GET /v1/indexer/verify. It cannot write, refresh, decide, or administer the registry.</p>
+      <h2>Live status, checked now <span class="tag live">Live</span> <span class="tag unknown">Unknown</span></h2>
+      <p>This panel reads the Fonsara backend and Stellar testnet right now. If a provider does not answer, the panel says UNKNOWN instead of guessing. Recorded and simulated data never borrow a live label.</p>
+      <p>For developers, a public beta reader key, read only and rate limited: <code>fonsara-beta-reader-KPxqiWbBn3VGvAJc470WV1c0</code>. Use it as a Bearer token for GET /v1/catalog, GET /metrics, and GET /v1/indexer/verify. It cannot write, refresh, decide, or administer the registry.</p>
       <dl class="kv">
-        <dt>Central backend</dt><dd id="backend-state">UNKNOWN, not checked yet</dd>
+        <dt>Fonsara backend</dt><dd id="backend-state">UNKNOWN, not checked yet</dd>
         <dt>Horizon testnet</dt><dd id="live-horizon">UNKNOWN, not checked yet</dd>
         <dt>Soroban RPC quorum</dt><dd id="live-rpc">UNKNOWN, not checked yet</dd>
         <dt>Last live check</dt><dd id="live-checked">never in this session</dd>
@@ -177,39 +180,63 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
     </div>
   </div>
 
-  <div class="diagramwrap" aria-label="Two project types one loop diagram">
-    <div class="node"><span class="num">1</span><b>Agent buys attestation API</b><span>0.01 USDC testnet price hypothesis, unvalidated. Seller is the attestor.</span></div><div class="arrow" aria-hidden="true">→</div>
-    <div class="node"><span class="num">2</span><b>Payment provenance gate</b><span>Fake asset blocked before signing, zero merchant signatures.</span></div><div class="arrow" aria-hidden="true">→</div>
-    <div class="node"><span class="num">3</span><b>Guard consumes the bundle</b><span>Fresh 3600s, coverage, oracle 200 bps, credential, provenance, LTV 50 percent.</span></div><div class="arrow" aria-hidden="true">→</div>
-    <div class="node"><span class="num">4</span><b>One borrow decision</b><span>Open, or stopped with the reason named. Repay and add collateral always open.</span></div><div class="arrow" aria-hidden="true">→</div>
-    <div class="node"><span class="num">5</span><b>PQ receipt binds it</b><span>Payment, attestation, and decision in one digest. SLA breach or closed guard, refund component.</span></div>
+  <div class="diagramwrap" aria-label="How Fonsara works, five steps">
+    <div class="node"><span class="num">1</span><b>Buy a fresh attestation</b><span>Your agent pays the attestor for a signed reserve and NAV refresh. Testnet price 0.01 USDC, not yet validated with paying customers.</span></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><span class="num">2</span><b>Fake payment stops first</b><span>The payment asset is checked before signing. A lookalike is blocked with zero merchant signatures.</span></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><span class="num">3</span><b>The guard checks everything</b><span>Freshness 3600 seconds, reserve coverage, oracle deviation within 200 bps, credential, asset origin, and a 50 percent loan to value cap.</span></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><span class="num">4</span><b>You get one clear decision</b><span>Borrow open, or borrow stopped with the reason named. Repay and add collateral always stay open.</span></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><span class="num">5</span><b>Receipt and record are kept</b><span>A post quantum receipt binds payment, attestation, and decision. Late delivery or a closed guard triggers the refund component.</span></div>
   </div>
 
   <div class="metrics">
     <div class="metric"><small>Freshness limit</small><b>3600s</b><span>then new borrows stop</span></div>
     <div class="metric"><small>Oracle deviation</small><b>200 bps</b><span>against attested NAV</span></div>
     <div class="metric"><small>Loan to value</small><b>50%</b><span>hard cap while open</span></div>
-    <div class="metric"><small>Customers / payers / moat</small><b>0 / 0 / 0</b><span>stated plainly, beta first</span></div>
+    <div class="metric"><small>Paying customers</small><b>0</b><span>beta first, stated plainly</span></div>
   </div>
 
+
+  <h2 class="sectionhead">What Fonsara provides</h2>
+  <p class="sectionlede">One service for the moment reserves matter most, <b>before new debt is taken against a tokenized asset</b>. Everything below is in this beta today, on Stellar testnet, with simulated steps labeled.</p>
+  <div class="offer">
+    <div class="card"><h3>Collateral guard</h3><p>A borrow gate for repo, lending, and vault positions. New borrowing opens only while a fresh signed attestation covers the asset supply and the oracle price stays close to attested NAV. Stale, tampered, under reserved, or off price proof stops new borrowing. Repay and add collateral never stop.</p></div>
+    <div class="card"><h3>Attestation refresh API</h3><p>Your agent buys the refresh it actually consumes, per use, instead of trusting a listing decision from months ago. Delivery is timed against an SLA. Late delivery is refunded and borrowing is not attempted on old proof.</p></div>
+    <div class="card"><h3>Agent payment with fake asset block</h3><p>The payment asset is verified before signing. A lookalike USDC is blocked at zero merchant signatures, so the agent never pays for proof with the wrong asset.</p></div>
+    <div class="card"><h3>Post quantum receipt</h3><p>An ML-DSA receipt digest binds the payment hash, the attestation hash, and the guard decision into one record that can be checked later, including after a dispute.</p></div>
+    <div class="card"><h3>Backend, records, and indexer</h3><p>Central data for catalog, registry, attestation refresh, guard decisions, metrics, and a hash chained record where failures are kept, not deleted. Auth, rate limit, and idempotency are on.</p></div>
+    <div class="card"><h3>Bridge checkout <span class="tag sim">Simulated</span></h3><p>Quote rupiah, Solana, BNB Chain, or Ethereum routes into Stellar testnet USDC inside Fonsara, connect a wallet or use the labeled mock signer, and pay the refresh. Partner, live rate, KYC, finality, and settlement are still UNKNOWN, so this checkout moves no real funds.</p></div>
+  </div>
+
+  <h2 class="sectionhead">How to use Fonsara</h2>
+  <p class="sectionlede">Try the whole flow here first. Nothing on this site asks for a secret, seed, or private key, and the console signs and pays nothing.</p>
+  <div class="how">
+    <div class="card"><h3><span class="stepnum">1</span>Open the console</h3><p>Deposit test collateral and buy a fresh attestation. Watch the guard open and borrow within the 50 percent cap.</p></div>
+    <div class="card"><h3><span class="stepnum">2</span>Break it on purpose</h3><p>Let the attestation go stale, tamper with reserves, drop coverage, or move the oracle price. New borrowing stops with the reason named, repay stays open.</p></div>
+    <div class="card"><h3><span class="stepnum">3</span>Fund the refresh</h3><p>Use bridge checkout to quote a route, connect a wallet if you have one in this browser, or use the mock signer. Settlement is simulated in this beta.</p></div>
+    <div class="card"><h3><span class="stepnum">4</span>Check the record</h3><p>Every action, including failures, lands in the record. The proof page lets you verify the recorded testnet hashes with provider quorum.</p></div>
+  </div>
+  <p class="sectionlede">For integration, the backend API contract is at <a href="/openapi.json">OpenAPI</a> and the code is at <a href="https://github.com/Fertamax/fonsara">github.com/Fertamax/fonsara</a>. Clone it, run the tests, and run the demo before you trust any claim on this page.</p>
+
+  <h2 class="sectionhead">What is inside Fonsara</h2>
+  <p class="sectionlede">The guard contract, the attestation refresh API, agent payment checks, the post quantum receipt verifier, the backend with central data and indexer, bridge checkout, and this console. Recorded testnet evidence for the guard and the payment receipt is below and on the proof page.</p>
   <div class="grid">
     <div class="card">
-      <h2>Type one, Attested Collateral Guard <span class="tag rec">Recorded</span></h2>
-      <p>Repo and lending against a tokenized asset. Guard v2 <span class="mono">CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7</span> on Stellar testnet, spike 16 of 16 plus terminal revocation 4 of 4, 25 recorded hashes. FTEST is a self issued test asset, not a real world asset.</p>
+      <h2>Collateral guard, recorded on testnet <span class="tag rec">Recorded</span></h2>
+      <p>Repo and lending against a tokenized asset. Guard contract <span class="mono">CAWV7HPU4EBQ6Y3K7C5JFGZA2ZJKJSIJJ2HENWV74QS45SZ3SSHYONK7</span> on Stellar testnet, 25 recorded hashes covering fresh borrow, stale stop, repay while closed, renewal, credential and origin gates, and terminal revocation. FTEST is a self issued test asset, not a real world asset.</p>
       <p>Fresh attestation <span class="mono">830c3f81117b19fc64a8771b0f099b42395df286232cc0502525784bc0252482</span><br>Borrow <span class="mono">a8a0e45d1625e62f6ada5bfd6c04f9dd9131bfbc3b0a2f29f171a8ac4522ac47</span></p>
     </div>
     <div class="card">
-      <h2>Type two, API marketplace PQ receipt <span class="tag rec">Recorded</span></h2>
-      <p>Agent payment for an API, payout split and refund as components, ML-DSA receipt verified onchain. Purchase <span class="mono">fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e</span>, PQ verify <span class="mono">3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389</span>. Fake asset purchase blocked at zero merchant signatures.</p>
-      <p>Two type digest anchored <span class="mono">ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4</span> ledger 6438548, verify true, tamper false. Anchor proves the digest was recorded, not reserve truth, customers, payer, or moat.</p>
+      <h2>Agent payment and PQ receipt, recorded on testnet <span class="tag rec">Recorded</span></h2>
+      <p>An agent paid for an API refresh, the seller payout split and the SLA refund ran, and the ML-DSA receipt was verified onchain. Purchase <span class="mono">fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e</span>, PQ verify <span class="mono">3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389</span>. Fake asset purchase blocked at zero merchant signatures.</p>
+      <p>Combined digest anchored <span class="mono">ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4</span> ledger 6438548, verify true, tamper false. The anchor proves the digest was recorded, not reserve truth or paying customers.</p>
     </div>
   </div>
-  <div class="notice"><b>Labels never mix.</b> Console clicks are simulated and say so on every step. Recorded proof is testnet history with hashes. Live panels only turn live when a provider answers now. Combination logic is local code with local tests. Pilot 499 dollars per month and 0.01 USDC per refresh are unvalidated price hypotheses.</div>
+  <div class="notice"><b>Read the labels.</b> Console clicks are simulated and say so on every step. Recorded proof is testnet history with hashes. Live panels only turn live when a provider answers now. Prices shown, 499 dollars per month pilot and 0.01 USDC per refresh, are hypotheses with no paying customer behind them yet.</div>
 </section>
 
 <section class="page" id="page-console" role="tabpanel" aria-labelledby="tab-console">
   <div class="kicker">Console</div>
-  <h1 style="font-size:clamp(28px,4.4vw,44px)">Run two types as one loop.</h1>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">Try the borrow check.</h1>
   <p class="lede">Deposit collateral, buy the attestation refresh, borrow against it, then break every gate and watch new risk stop while repay stays open. <span class="tag sim">Simulated</span> in this browser, mirroring recorded contract rules and reason codes. Nothing signs, pays, borrows, or touches a wallet here.</p>
 
   <div class="statusbar" aria-live="polite">
@@ -222,7 +249,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
 
   <div class="card" style="margin-bottom:16px">
     <h2>The whole loop in one run <span class="tag sim">Simulated</span></h2>
-    <p>Guided run: deposit 10 units, buy a fresh attestation for 0.01 USDC testnet hypothesis with reserves 105 dollars against 100 required, borrow 4 dollars, attestation goes stale, borrow refused, repay and add collateral while closed, fake payment asset blocked at zero merchant signatures, SLA breach refunded with borrow not attempted, tampered bundle rejected, under reserved and oracle deviation each stop borrow, buy renewal, credential and provenance gates each stop borrow, restore, borrow again. Final position collateral 15 units, debt 4 dollars, matching the recorded guard spike position. Every failure stays in the record.</p>
+    <p>Guided run: deposit 10 units, buy a fresh attestation for 0.01 USDC testnet hypothesis with reserves 105 dollars against 100 required, borrow 4 dollars, attestation goes stale, borrow refused, repay and add collateral while closed, fake payment asset blocked at zero merchant signatures, SLA breach refunded with borrow not attempted, tampered bundle rejected, under reserved and oracle deviation each stop borrow, buy renewal, credential and provenance gates each stop borrow, restore, borrow again. Final position collateral 15 units, debt 4 dollars, matching the recorded guard position. Every failure stays in the record.</p>
     <div class="btnrow">
       <button type="button" class="btn" id="btn-guided" data-mutating>Run guided loop</button>
       <button type="button" class="btn secondary" id="btn-reset" data-mutating>Reset simulation</button>
@@ -280,7 +307,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
 
       <div class="card">
         <h2><span class="stepnum">2</span>Buy attestation refresh API</h2>
-        <p>The lending agent pays the attestor seller through the marketplace, price 0.01 USDC testnet hypothesis, SLA 2000 ms simulated. Payment asset provenance is checked before signing. The delivered bundle carries reserves, NAV, oracle price, credential status, and origin provenance. The guard consumes that exact bundle. PQ receipt digest binds payment, attestation, and decision. Payout split 80 seller, 20 platform when delivered and open. Refund component when SLA breaches or the delivered bundle keeps borrow closed.</p>
+        <p>The lending agent pays the attestor seller, price 0.01 USDC testnet hypothesis, SLA 2000 ms simulated. Payment asset provenance is checked before signing. The delivered bundle carries reserves, NAV, oracle price, credential status, and origin provenance. The guard consumes that exact bundle. PQ receipt digest binds payment, attestation, and decision. Payout split 80 seller, 20 platform when delivered and open. Refund component when SLA breaches or the delivered bundle keeps borrow closed.</p>
         <label for="payment-asset">Payment asset for the API purchase</label>
         <select id="payment-asset" data-mutating>
           <option value="official">Official USDC, provenance allowed</option>
@@ -348,14 +375,14 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="stack sticky">
       <div class="card">
         <h2>One borrow decision, eight gates</h2>
-        <p>Not separate features and not two products side by side. Payment and receipt gates come from type two, guard gates from type one, all feeding the same borrow, repay, and renewal decision. ZK is not claimed. The PQ receipt here is a simulated digest binding, the recorded ML-DSA verify hash is under Recorded proof.</p>
+        <p>Every check feeds the same borrow, repay, and renewal decision, so a good attestation cannot hide a fake payment and a good payment cannot hide stale reserves. No zero knowledge proof is claimed. The PQ receipt here is a simulated digest binding, the recorded ML-DSA verify hash is on the proof page.</p>
         <div class="gates" id="decision-gates"></div>
         <div class="decision closed" id="decision-verdict">DECISION: NEW BORROWS STOPPED<small>blocked by: NoAttestation · repay and add collateral: always open</small></div>
       </div>
       <div class="card">
         <h2>Last result <span class="tag sim">Simulated</span></h2>
         <div class="out" id="out-main" aria-live="polite">Nothing yet. Run the guided loop, or deposit collateral and buy a fresh attestation.</div>
-        <h3 style="margin-top:18px">Why this loop, not a listing decision</h3>
+        <h3 style="margin-top:18px">Why check again, not trust the listing</h3>
         <ul class="plain">
           <li><b>Reserves move.</b> Backed at listing is not backed forever, and nobody re-checks by hand every hour.</li>
           <li><b>Proof is bought fresh.</b> The agent pays for the refresh it consumes, fake payment stops at zero signatures.</li>
@@ -368,9 +395,9 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
 </section>
 
 <section class="page" id="page-bridge" role="tabpanel" aria-labelledby="tab-bridge">
-  <div class="kicker">Bridge checkout, inside Fonsara</div>
-  <h1 style="font-size:clamp(28px,4.4vw,44px)">Quote, fee, slippage, expiry, record. No outside platform page.</h1>
-  <p class="lede">Four routes into a Stellar testnet stablecoin, checked out <b>inside this Fonsara web surface</b>: rupiah through an anchor onramp descriptor, and Solana, BNB Chain, and Ethereum USDC with cross chain provenance descriptors. A deterministic testnet adapter prices the quote so every number can be tested and repeated.</p>
+  <div class="kicker">Bridge checkout</div>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">Fund your attestation refresh.</h1>
+  <p class="lede">Four routes into a Stellar testnet stablecoin, checked out <b>inside Fonsara</b>: rupiah through an anchor onramp descriptor, and Solana, BNB Chain, and Ethereum USDC with cross chain provenance descriptors. A deterministic testnet adapter prices the quote so every number can be tested and repeated.</p>
   <div class="notice"><b>Simulated testnet adapter, not a real bridge.</b> Anchor partner, bridge operator, live rate, KYC, source chain finality, and settlement are UNKNOWN. Connect wallet looks for a real non custody wallet in this browser and says plainly when none is found. The mock signer is a separate labeled testnet simulation. No secret is ever asked for. The fixture rate moves no funds, bridge signatures stay 0, and mainnet is a future matter, not claimed. Anything unknown, mismatched, expired, or tampered fails closed as BLOCKED_UNKNOWN and stays in the record.</div>
   <div class="statusbar" aria-label="Bridge checkout status">
     <div class="stat closed" id="bridge-stat-status"><small>Checkout status</small><b id="bridge-status">NO_QUOTE</b></div>
@@ -493,9 +520,9 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
 </section>
 
 <section class="page" id="page-recorded" role="tabpanel" aria-labelledby="tab-recorded">
-  <div class="kicker">Recorded proof</div>
-  <h1 style="font-size:clamp(28px,4.4vw,44px)">31 testnet hashes, both types, one anchor.</h1>
-  <p class="lede">Real Stellar testnet transactions. Type one guard v2, 25 hashes. Type two API marketplace PQ receipt, 5 hashes. Two type digest anchor, 1 hash. Refused borrows and the blocked fake purchase were proven by simulation and verdict records returning the exact error, so they have no transaction hash and none is invented.</p>
+  <div class="kicker">Proof</div>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">31 testnet hashes you can verify.</h1>
+  <p class="lede">Real Stellar testnet transactions. Collateral guard, 25 hashes. Agent payment and PQ receipt, 5 hashes. Combined digest anchor, 1 hash. Refused borrows and the blocked fake purchase returned exact errors in simulation and verdict records, so they have no transaction hash and none is invented.</p>
   <div class="card">
     <h2>Verify with provider quorum <span class="tag live">Live</span> <span class="tag rec">Recorded</span></h2>
     <p>Each hash is read back from Horizon testnet and two Soroban RPC providers, read only, no login, no signing, no mainnet. A row turns VERIFIED only when at least two providers agree on hash, successful status, and recorded ledger, and the transaction envelope XDR is present with a valid envelope discriminant. One provider alone is UNKNOWN. Disagreement is MISMATCH. Timeout stays UNKNOWN. Fail closed, never assumed.</p>
@@ -503,13 +530,13 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
     <dl class="kv">
       <dt>Verification</dt><dd id="recorded-summary">not run yet in this browser session</dd>
       <dt>Guard terminal check</dt><dd>node scripts/verify-recorded-hashes.mjs</dd>
-      <dt>Central backend</dt><dd id="backend-state-2">UNKNOWN, not checked yet</dd>
+      <dt>Fonsara backend</dt><dd id="backend-state-2">UNKNOWN, not checked yet</dd>
     </dl>
     <div id="recorded-groups"></div>
     <h3 style="margin-top:20px">What this proves, and what it does not</h3>
     <ul class="plain">
-      <li><b>Proves:</b> each type ran on Stellar testnet with hashes, the guard enforces signature, freshness, coverage, deviation, credential, and origin before borrow, the marketplace settled, split payout, refunded on SLA breach, blocked fake at zero signatures, and verified an ML-DSA receipt onchain, and the two type digest was anchored with verify true and tamper false.</li>
-      <li><b>Does not prove:</b> a real world asset, real offchain reserves, a production attestor, API quality, signer recognition, custody, debt transfer, market liquidation, redemption against real reserves, an oracle network, ZK, mainnet, a customer, a payer, or a moat. Positions are a guard ledger. Agent, merchant, seller, attestor, and PQ signer were staging accounts.</li>
+      <li><b>Proves:</b> the guard and the payment receipt ran on Stellar testnet with hashes, the guard enforces signature, freshness, coverage, deviation, credential, and origin before borrow, the API purchase settled, split payout, refunded on SLA breach, blocked fake at zero signatures, and verified an ML-DSA receipt onchain, and the combined digest was anchored with verify true and tamper false.</li>
+      <li><b>Does not prove:</b> a real world asset, real offchain reserves, a production attestor, API quality, signer recognition, custody, debt transfer, market liquidation, redemption against real reserves, an oracle network, ZK, mainnet, a customer, a payer, or a moat. Positions are a guard ledger. Agent, merchant, seller, attestor, and PQ signer were test accounts.</li>
       <li><b>An attestation is only as good as its signer.</b> The guard checks signature, math, and clock. It cannot prove reserves sit in a bank account.</li>
     </ul>
   </div>
@@ -517,26 +544,26 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
 
 <section class="page" id="page-limits" role="tabpanel" aria-labelledby="tab-limits">
   <div class="kicker">Limits</div>
-  <h1 style="font-size:clamp(28px,4.4vw,44px)">Honest limits, stated plainly.</h1>
+  <h1 style="font-size:clamp(28px,4.4vw,44px)">What is not live yet.</h1>
   <div class="grid">
     <div class="card">
       <h2>What is zero, and what is not claimed</h2>
       <ul class="plain">
-        <li><b>Zero external customers, payers, testers, integrators, and revenue.</b> No moat yet. Pilot 499 dollars per month and 0.01 USDC per attestation refresh are unvalidated hypotheses, not market prices.</li>
+        <li><b>No paying customers yet.</b> No external customers, testers, integrators, or revenue so far. Pilot 499 dollars per month and 0.01 USDC per attestation refresh are unvalidated hypotheses, not market prices.</li>
         <li><b>No real world asset.</b> FTEST is a self issued testnet token backed by nothing. The pattern is proven, the asset is not real.</li>
         <li><b>Testnet only, backend beta open.</b> Mainnet is a future matter and is not claimed. The central data beta runs on this origin with a self issued beta trust root and attestor, not a production attestor or oracle. No custody is taken, and no wallet secret or login password is asked for anywhere on this site.</li>
         <li><b>No zero knowledge proof</b> is claimed or used. A hash is not ZK, ed25519 is not post quantum, and the PQ receipt gives no privacy. Payer, payee, asset, and amount stay public. Stellar transaction signatures remain Ed25519.</li>
-        <li><b>Credential and provenance on this site are simulated gates.</b> Recorded guard v2 used a self issued credential registry and origin descriptor binding. No compliance provider, bridge proof, or other chain verification is claimed. In the recorded guard the oracle price is signed inside the attestation, not read from an independent oracle network.</li>
+        <li><b>Credential and provenance on this site are simulated gates.</b> The recorded guard used a self issued credential registry and origin descriptor binding. No compliance provider, bridge proof, or other chain verification is claimed. In the recorded guard the oracle price is signed inside the attestation, not read from an independent oracle network.</li>
         <li><b>Bridge checkout is a deterministic testnet adapter inside this site.</b> Rupiah anchor onramp and Solana, BNB Chain, and Ethereum provenance routes quote fee, slippage, and expiry, take a non custody mock wallet signature, seal a simulated record hash chain, and can pay the attestation refresh API simulated. Anchor partner, bridge operator, live rate, source finality, and settlement are UNKNOWN, bridge signatures stay 0, no secret is asked for, and no real bridge or mainnet is claimed.</li>
-        <li><b>Combination logic is local code</b> with local tests. Both type hashes are recorded, the anchored digest binds them, and website clicks are simulated. Do not read the anchor as proof of reserve truth or API quality.</li>
+        <li><b>The combined flow is local code</b> with local tests. Guard and payment hashes are recorded, the anchored digest binds them, and website clicks are simulated. Do not read the anchor as proof of reserve truth or API quality.</li>
         <li><b>Authority and exit, bounded:</b> a recorded testnet exit run, 19 of 19 checks and 30 transaction contents verified separately in evidence, named mint, freeze, and clawback PRESENT for the test asset, seized 4.2 guard ledger units in liquidation, and ran redeem, freeze, unfreeze, and clawback. That is a guard ledger on a self issued test asset, not market liquidation, redemption against real reserves, custody, or debt transfer. Authority of any real issuer beyond supplied evidence stays UNKNOWN, never SAFE. Admin is trusted, no multisig, no timelock. No audit is claimed.</li>
-        <li><b>Innovation is composition.</b> Marketplace, refund, PQ receipt, attestation, and collateral guard each exist elsewhere. The candidate is the enforcement loop joining them on Stellar, and composition alone is not a moat.</li>
+        <li><b>Each part exists elsewhere.</b> Refund, PQ receipt, attestation, and collateral guard are known ideas. What Fonsara adds is enforcing them together before borrowing on Stellar, and that alone is not a moat.</li>
       </ul>
     </div>
     <div class="stack">
       <div class="card">
-        <h3>Who would pay, honestly untested</h3>
-        <p>The payer hypothesis is a lending, repo, or vault protocol accepting tokenized collateral, or a borrower agent paying per attestation refresh, then a small RWA issuer that wants its asset accepted. Stellar direction for 2027 is putting assets to work, including tokenized fund shares posted as collateral and financed in repo. Still a hypothesis until one outside protocol, issuer, or agent runs it and pays.</p>
+        <h3>Who this is for, honestly untested</h3>
+        <p>Lending, repo, and vault teams accepting tokenized collateral, borrower agents paying per attestation refresh, and small RWA issuers that want their asset accepted. Still a hypothesis until one outside team runs it and pays.</p>
       </div>
       <div class="card">
         <h3>What would make it real</h3>
@@ -544,14 +571,14 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:v
           <li>One small RWA issuer, lending protocol, or borrower agent in beta, outside the builder.</li>
           <li>A real signed attestation feed bought and checked by someone who did not build it.</li>
           <li>The guard closing on a real stale attestation in public, with the failed record kept.</li>
-          <li>One payer signal with a price accepted, countered, or rejected with a reason. No signal, market claim dropped.</li>
+          <li>One paying signal with a price accepted, countered, or rejected with a reason. No signal, market claim dropped.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<footer>Fonsara, two project types one loop, published 25 Dec 2026 night WIB, backend beta testnet data plane opened 26 Dec 2026, testnet only. Code and proof: <a href="https://github.com/Fertamax/fonsara">github.com/Fertamax/fonsara</a>. API contract: <a href="/openapi.json">OpenAPI</a> on the backend origin. This page may also be served as a static mirror without a backend, then live panels stay UNKNOWN and the backend origin is fonsara.pages.dev. Simulated steps run in your browser and are labeled simulated. Recorded proof is Stellar testnet history with hashes. Live panels read central data when a backend serves this page and testnet providers now, or stay UNKNOWN. Zero external customers, payers, and moat so far.</footer>
+<footer>Fonsara, collateral guard for tokenized assets, testnet beta. Code and proof: <a href="https://github.com/Fertamax/fonsara">github.com/Fertamax/fonsara</a>. API contract: <a href="/openapi.json">OpenAPI</a> on the backend origin. This page may also be served as a static mirror without a backend, then live panels stay UNKNOWN and the backend origin is fonsara.pages.dev. Simulated steps run in your browser and are labeled simulated. Recorded proof is Stellar testnet history with hashes. Live panels read central data when a backend serves this page and testnet providers now, or stay UNKNOWN. No paying customers yet.</footer>
 </main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -567,7 +594,7 @@ const REASONS={0:"Open",1:"NoAttestation",2:"StaleAttestation",3:"UnderReserved"
 const PAGES=new Set(["home","console","bridge","record","recorded","limits"]);
 const HASH_RE=/^[0-9a-f]{64}$/;
 const RECORDED_GROUPS=[
- ["Type one, Attested Collateral Guard, 25 hashes",[
+ ["Collateral guard, 25 hashes",[
   ["Test asset upload","55e586a320c0f583a46f19be8e3af9c2395f89f330324a8aab414e920861c121",6436469],
   ["Test asset create","f4a8db15092645e876e76938b95623a217082d1e457a96b54a7645446d3d1d3c",6436470],
   ["Mint supply 100 FTEST","bab51f2376e295d95eada072fb0cb93b8f3f38460ecf26ea1d5fdbf5d87aab33",6436471],
@@ -594,15 +621,15 @@ const RECORDED_GROUPS=[
   ["Revoke credential, terminal","1046810e5926be25e7650ab6762a3b889bbea143556ab13050cd81193ff5c9e0",6436496],
   ["Repay after revoke","100b8b901a41587cecb57c9e0ef1f9a9335372ed15d98d316a611637d4c76449",6436497]
  ]],
- ["Type two, API marketplace agent payment PQ receipt, 5 hashes",[
+ ["Agent payment and PQ receipt, 5 hashes",[
   ["API purchase, official USDC settles","fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e",6422550],
   ["Seller payout split, 80 percent","9f97ace8db536e3057a4840e45825b46aa5622fb97f92c8b28ea20afe286d015",6422551],
   ["PQ receipt ML-DSA verify onchain","3a8bc6ff1d14dc4c9024d1a9555fe43dafbcf1ddd2712a8524d247e8bd66e389",6422552],
   ["Slow API purchase, SLA breach","8688c55330b9fa6070deaee8afd1818224f9343958f09c1586638467a0112f1b",6422554],
   ["SLA breach refund component","3c084a3466446b8173d84a0df31261b8f453f80b0ce5fcfa8bec19362facec7e",6422555]
  ]],
- ["Two types one loop anchor, 1 hash",[
-  ["Two type digest anchored, verify true tamper false","ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4",6438548]
+ ["Combined digest anchor, 1 hash",[
+  ["Combined digest anchored, verify true tamper false","ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4",6438548]
  ]]
 ];
 const RECORDED=RECORDED_GROUPS.flatMap(g=>g[1]);
@@ -649,8 +676,8 @@ function gates(){
   const borrowAmt=parseFloat(($("borrow-amt")||{}).value);
   const mandateCap=parseFloat(($("mandate-cap")||{}).value);
   return[
-    {name:"Payment asset provenance, type two",pass:!!purchase&&purchase.merchantSignatures>=1,note:purchase?("official USDC allowed, merchant signatures "+purchase.merchantSignatures+", simulated"):"no attestation purchase consumed yet, fake asset stops at 0 signatures",kind:"simulated, recorded type two"},
-    {name:"Attestation API SLA and PQ receipt",pass:!!purchase&&purchase.elapsedMs<=PARAMS.slaMs&&HASH_RE.test(purchase.receiptDigest||""),note:purchase?("delivered in "+purchase.elapsedMs+" ms of "+PARAMS.slaMs+" ms SLA, receipt digest bound, simulated"):"no delivered bundle yet, SLA breach refunds and borrow is not attempted",kind:"simulated, recorded type two"},
+    {name:"Payment asset provenance",pass:!!purchase&&purchase.merchantSignatures>=1,note:purchase?("official USDC allowed, merchant signatures "+purchase.merchantSignatures+", simulated"):"no attestation purchase consumed yet, fake asset stops at 0 signatures",kind:"simulated, recorded on testnet"},
+    {name:"Attestation API SLA and PQ receipt",pass:!!purchase&&purchase.elapsedMs<=PARAMS.slaMs&&HASH_RE.test(purchase.receiptDigest||""),note:purchase?("delivered in "+purchase.elapsedMs+" ms of "+PARAMS.slaMs+" ms SLA, receipt digest bound, simulated"):"no delivered bundle yet, SLA breach refunds and borrow is not attempted",kind:"simulated, recorded on testnet"},
     {name:"RWA collateral, guard bound asset",pass:assetOk&&S.collateral>0,note:assetOk?(S.collateral>0?S.collateral+" units deposited":"no collateral yet"):"lookalike asset refused",kind:"contract mirror"},
     {name:"Reserve attestation fresh and covering",pass:!!S.att&&ev.age<=PARAMS.maxAgeSecs&&S.att.reserves>=ev.required,note:S.att?("age "+ev.age+"s of "+PARAMS.maxAgeSecs+"s, coverage "+ev.coverage.toFixed(1)+" percent"):"no attestation stored",kind:"contract mirror"},
     {name:"Oracle price against NAV",pass:!!S.att&&ev.devBps<=PARAMS.maxDeviationBps,note:S.att?(ev.devBps+" bps, limit "+PARAMS.maxDeviationBps+" bps"):"no attestation stored",kind:"contract mirror"},
@@ -902,7 +929,7 @@ async function guidedLoop(){
   $("btn-guided").disabled=true;$("btn-guided").textContent="Guided loop running";
   try{
     await resetSim(false);
-    await record("GUIDED_LOOP_START","OK","Guided two types one loop. Simulated in this browser, recorded hashes on the proof page.");
+    await record("GUIDED_LOOP_START","OK","Guided borrow check. Simulated in this browser, recorded hashes on the proof page.");
     const step=async fn=>{await fn();await sleep(200);};
     await step(()=>addCollateral(10,"official"));
     await step(()=>buyAttestation({source:"feed",reserves:105,oracle:1.01,label:"BUY_ATTEST_FRESH",paymentAsset:"official",slaMode:"fast"}));
@@ -926,7 +953,7 @@ async function guidedLoop(){
     await step(()=>borrow(1));
     await step(async()=>{S.provenance="verified";$("provenance").value="verified";await record("PROVENANCE_RESTORED","OK","Cross-chain provenance verified again, issuer and chain match, simulated gate reopened.");show("PROVENANCE VERIFIED, simulated","ok");render();});
     await step(()=>borrow(1));
-    await record("GUIDED_LOOP_END","OK","Final simulated position collateral "+S.collateral+" units, debt "+money(S.debt)+", matching the recorded guard spike position. Failures kept in this record: "+S.chain.filter(e=>e.result==="FAILED").length+".");
+    await record("GUIDED_LOOP_END","OK","Final simulated position collateral "+S.collateral+" units, debt "+money(S.debt)+", matching the recorded guard position. Failures kept in this record: "+S.chain.filter(e=>e.result==="FAILED").length+".");
     show("GUIDED LOOP COMPLETE, simulated\nfinal position: collateral "+S.collateral+" units, debt "+money(S.debt)+"\nrecorded guard final position: collateral 15 units, debt $4.00\nfailed entries kept in record: "+S.chain.filter(e=>e.result==="FAILED").length+" of "+S.chain.length+"\nopen Record to verify the hash chain, or Recorded proof to verify 31 real testnet hashes with quorum.","ok");
     render();
   }finally{
@@ -936,7 +963,7 @@ async function guidedLoop(){
 }
 
 // ---------- live data, central backend adapter, provider quorum ----------
-// Central data contract, same origin only. The staging backend
+// Central data contract, same origin only. The beta backend
 // (backend/src, npm run backend) serves public GET /healthz with
 // {status ok or degraded, version, network stellar:testnet, store,
 // guardConfigured, authConfigured, indexer records and head,
@@ -1082,7 +1109,7 @@ async function refreshLive(){
       try{
         const body=validateCentral(await fetchJsonTimeout("/healthz",{headers:{accept:"application/json"}},3500,262144));
         if(generation!==liveGeneration)return;
-        if(body)setBackend("LIVE central staging "+body.status+", store "+body.store+", guard configured "+body.guardConfigured+", auth configured "+body.authConfigured+", indexer records "+body.indexer.records+", customers "+body.customers+", "+body.payerMoat);
+        if(body)setBackend("LIVE backend "+body.status+", store "+body.store+", guard configured "+body.guardConfigured+", auth configured "+body.authConfigured+", indexer records "+body.indexer.records+", customers "+body.customers+", no paying customers yet, price unvalidated");
         else setBackend("UNKNOWN, central backend answered with an invalid or disagreeing schema, fail closed");
       }catch{
         if(generation!==liveGeneration)return;
@@ -1497,7 +1524,7 @@ $("btn-verify-chain").addEventListener("click",async()=>{
   $("chain-verify-state").textContent=ok?("chain intact, "+S.chain.length+" entries recomputed and linked, simulated record"):("chain broken at entry #"+badSeq);
 });
 $("btn-export-chain").addEventListener("click",()=>{
-  const payload={product:"Fonsara two project types one loop simulated record",label:"simulated, local browser record, not onchain",exportedAt:new Date().toISOString(),parameters:PARAMS,finalPosition:{collateralUnits:S.collateral,debt:S.debt},entries:S.chain};
+  const payload={product:"Fonsara simulated borrow check record",label:"simulated, local browser record, not onchain",exportedAt:new Date().toISOString(),parameters:PARAMS,finalPosition:{collateralUnits:S.collateral,debt:S.debt},entries:S.chain};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fonsara-two-type-simulated-record.json";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);

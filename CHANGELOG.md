@@ -6,6 +6,16 @@ Version honesty first: Fonsara is 0.x maturity. It was created on
 21 Dec 2026, has zero users, zero stars, and zero forks as of 24 Dec 2026,
 and its API is not frozen. Package version is 0.1.0, not a stability promise.
 
+## 26 Dec 2026 midday, consumer copy
+
+- Website, README, and agent manual rewritten for customers.
+  Project type and event language removed from consumer surfaces.
+  Home now says what Fonsara provides, how to use it, and what is
+  inside Fonsara. Guard, attestation refresh, agent payment, PQ
+  receipt, backend records, and bridge checkout are presented as
+  the product. Simulated and UNKNOWN labels, testnet boundary, and
+  no paying customers statement kept exact.
+
 ## 26 Dec 2026 late morning, maximal audit fix, not submitted
 
 - Whitebox and blackbox audit of website, wallet, bridge, backend

@@ -264,5 +264,6 @@ test("package is 0.1.0 with types and zero runtime dependencies", () => {
   assert.equal(pkg.exports["./legacy-provenance"].types, "./src/verifier.d.ts");
   assert.equal(pkg.dependencies, undefined);
   assert.match(pkg.description, /Attested Collateral Guard/);
-  assert.match(pkg.description, /zero external customers/);
+  assert.match(pkg.description, /no paying customers yet/);
+  assert.doesNotMatch(pkg.description, /two (different )?(project|types)|type one|type two|hackathon/i);
 });

@@ -1,41 +1,68 @@
-# Fonsara Attested Collateral Guard
+# Fonsara
 
 Borrow only against fresh, proven reserves.
 
-Fonsara combines two different project types into one product, not
-two products side by side. Type one is an Attested Collateral Guard
-for repo and lending against a tokenized asset on Stellar. Type two
-is an API marketplace with agent payment and an ML-DSA post quantum
-receipt. One loop joins them: a lending agent buys a fresh reserve
-and NAV attestation refresh from an attestor seller through the
-marketplace, fake payment asset stops before signing at zero merchant
-signatures, the guard consumes exactly that attestation to decide
-borrow, and the PQ receipt digest binds payment hash, attestation
-hash, and guard decision together. Stale attestation or SLA breach
-keeps borrow closed, repay and add collateral stay open, refund and
-seller payout split are components. Vault basket treasury was the
-other candidate type and lost, lower score, no capital, no build.
+Fonsara checks fresh reserve proof before a tokenized asset can be
+used as collateral. A lending agent buys a signed reserve and NAV
+attestation refresh, a fake payment asset stops before signing at
+zero merchant signatures, and the guard answers borrow open or
+borrow stopped with the reason named. A post quantum receipt binds
+the payment hash, attestation hash, and guard decision together.
+Stale attestation or late delivery keeps new borrowing closed.
+Repay and add collateral stay open.
 
-Status, stated plainly: testnet and local tests only, published
-25 Dec 2026 night WIB at https://fonsara.pages.dev and
-https://github.com/Fertamax/fonsara. Zero
-external customers, zero external payers, zero external testers, zero
-external integrators, zero revenue, and no moat yet. The pilot price
-hypothesis is 499 dollars per month per protocol or asset. It is not
-validated by any payer. Mainnet is a future matter and is not claimed.
-No real world asset, real offchain reserves, production attestor,
-independent oracle feed, real bridge, real credential provider,
-market liquidation, redemption against real reserves, custody, or
-debt asset transfer is claimed. A guard ledger liquidation and
-test asset redeem, freeze, and clawback exit run is recorded
-below, bounded as testnet evidence.
-Zero knowledge proof is not claimed. The post quantum receipt is
-type two of the loop, verified on testnet below. It gives no privacy:
-payer, payee, asset, and amount stay public, Stellar transaction
-signatures remain Ed25519, and the PQ signer was a staging account.
+## What Fonsara provides
 
-Built for Stellar Hacks: Full Orbit. Publication is not a
-DoraHacks submission. Nothing here has been submitted yet.
+- Collateral guard for repo, lending, and vault positions. New
+  borrowing opens only while a fresh signed attestation covers the
+  asset supply and the oracle price stays close to attested NAV.
+- Attestation refresh API, bought per use by the agent that
+  consumes it, timed against an SLA, refunded when late.
+- Agent payment checks that block a lookalike payment asset before
+  signing.
+- ML-DSA post quantum receipt binding payment, attestation, and
+  decision into one auditable record.
+- Backend with central data, registry, guard decisions, metrics,
+  and a hash chained indexer where failures are kept. Auth, rate
+  limit, and idempotency are on.
+- Bridge checkout for rupiah, Solana, BNB Chain, and Ethereum
+  routes into Stellar testnet USDC. Simulated in this beta.
+  Partner, live rate, KYC, finality, and settlement are UNKNOWN,
+  and it moves no real funds.
+
+## How to use it
+
+Open https://fonsara.pages.dev, try the borrow check in the
+console, break it on purpose with a stale or tampered attestation,
+fund the refresh in bridge checkout, then check the record and
+verify the recorded hashes on the proof page. Nothing on the site
+asks for a secret, seed, or private key, and the console signs and
+pays nothing. For integration, the API contract is at
+https://fonsara.pages.dev/openapi.json. Clone this repo, run the
+tests, and run the demo before trusting any claim here.
+
+## What is inside
+
+The guard contract, attestation refresh API, agent payment
+checks, post quantum receipt verifier, backend with central data
+and indexer, bridge checkout, and the web console. Recorded
+testnet evidence is below.
+
+Status, stated plainly: testnet beta at
+https://fonsara.pages.dev. No paying customers, external testers,
+integrators, or revenue yet. The pilot price hypothesis is 499
+dollars per month per protocol or asset, and 0.01 USDC per
+attestation refresh. Neither is validated by a paying customer.
+Mainnet is a future matter and is not claimed. No real world
+asset, real offchain reserves, production attestor, independent
+oracle feed, real bridge, real credential provider, market
+liquidation, redemption against real reserves, custody, or debt
+asset transfer is claimed. A guard ledger liquidation and test
+asset redeem, freeze, and clawback exit run is recorded below,
+bounded as testnet evidence. Zero knowledge proof is not claimed.
+The post quantum receipt gives no privacy: payer, payee, asset,
+and amount stay public, Stellar transaction signatures remain
+Ed25519, and the PQ signer was a test account.
 
 ## Parameters, same on every surface
 
@@ -48,7 +75,7 @@ DoraHacks submission. Nothing here has been submitted yet.
 
 ## What is proven with testnet hashes
 
-Guard v2 on Stellar testnet, 25 Dec 2026, spike checks 16 of 16. This supersedes the v1 core recorded on 24 Dec 2026.
+Guard contract on Stellar testnet, checks 16 of 16, plus terminal revocation 4 of 4.
 FTEST is a self issued test asset, not a real world asset, backed by
 nothing. Positions are a guard ledger.
 
@@ -75,8 +102,8 @@ nothing. Positions are a guard ledger.
 - Final recorded position: collateral 15 units, debt 4 dollars.
 - Credential registry entry registered e487c39d40f80b907af8e20f6f919cb9ff025f3efc710a39a48cb06de763b14e, suspended 7d8c05922c25dc956a599a96498c91717ccba0bcb1e0c0720ceefaf1c5fb50f2 with borrow refused Contract error 27, reinstated a2af12ac1d8b6f89f03a82933339eda61778db58dd97ae4cd56a9e205dc14537. It is a self issued test registry entry, not a compliance provider check.
 - Origin descriptor registered 8a6df2dc3fdeb6d138466b9d8d4d9e060dcda5bbb3316358a1b712dbb7117cf3, deactivated 081b3fab9376863b61d022f06a0fd68f51f112cf26fffb699efcafb73582ded7 with borrow refused Contract error 31, reactivated b1aa28a10dcd3fa571c05458fb33a2af855d559345b32b9993720d0815a92786. It binds descriptor hashes. It is not a bridge proof and verifies nothing on another chain.
-- Terminal revocation, after the 16 check spike: revoke credential 1046810e5926be25e7650ab6762a3b889bbea143556ab13050cd81193ff5c9e0, borrow and reinstate each refused Contract error 27, repay after revoke 100b8b901a41587cecb57c9e0ef1f9a9335372ed15d98d316a611637d4c76449. Revoked is terminal for that credential id and the guard ends closed by design. Checks 4 of 4. Evidence in evidence/attested-collateral-revocation-v2.json.
-- Recorded hashes: 23 transactions in the main spike plus 2 revocation transactions, 25 total, ledgers 6436469 to 6436497. The demo command re verifies the 23 main spike hashes.
+- Terminal revocation: revoke credential 1046810e5926be25e7650ab6762a3b889bbea143556ab13050cd81193ff5c9e0, borrow and reinstate each refused Contract error 27, repay after revoke 100b8b901a41587cecb57c9e0ef1f9a9335372ed15d98d316a611637d4c76449. Revoked is terminal for that credential id and the guard ends closed by design. Checks 4 of 4. Evidence in evidence/attested-collateral-revocation-v2.json.
+- Recorded hashes: 23 transactions in the main run plus 2 revocation transactions, 25 total, ledgers 6436469 to 6436497. The demo command re verifies the 23 main guard hashes.
   Read only verification against Horizon testnet, fail closed:
 
 ```bash
@@ -97,11 +124,11 @@ math, and the clock. It cannot prove reserves sit in a bank account.
 
 ## What is local only
 
-The combination and two type logic is local code with local tests
+The combined flow logic is local code with local tests
 only. It is not deployed as one contract and has no single contract
-id. Guard v2 above is the deployed testnet contract, the marketplace
-and PQ hashes below are recorded testnet runs, and the anchored two
-type digest binds them. Do not claim the local logic as onchain
+id. The guard above is the deployed testnet contract, the payment
+and PQ hashes below are recorded testnet runs, and the anchored
+combined digest binds them. Do not claim the local logic as onchain
 proof beyond those hashes.
 
 - Guard v2 Soroban code, deployed on testnet as above: attestation v2 binding reserves, NAV, oracle,
@@ -122,7 +149,7 @@ proof beyond those hashes.
   purchase, never as a standalone marketplace claim.
 - Website site/index.html: page to page product application,
   Home, Console, Bridge checkout, Record, Recorded proof, Limits.
-  Console runs the two type loop with eight gates and one verdict.
+  Console runs the borrow check with eight gates and one verdict.
   Clicks are a deterministic simulation labeled simulated. Live panels
   read central data when a backend serves the page and testnet
   providers now or stay UNKNOWN
@@ -156,10 +183,10 @@ auction, and a recognized production trust root. UNKNOWN must never
 become SAFE. Admin is trusted, with no multisig and no timelock. No
 audit is claimed.
 
-## Type two, API marketplace agent payment PQ receipt, recorded
+## Agent payment and PQ receipt, recorded
 
 Recorded on Stellar testnet, agent, merchant, seller, and PQ signer
-all staging accounts, zero external sellers or payers. API purchase
+all test accounts, zero external sellers or paying customers. API purchase
 in official USDC
 fa6a1d39bfe70c7074a79dee1c4c1e89b0b7fe04d81cd9a878b86e97bb21690e
 ledger 6422550, seller payout split
@@ -177,13 +204,13 @@ proves the registered ML-DSA signer signed the payment binding and
 Soroban verified it. It does not prove API delivery quality or signer
 recognition. Zero knowledge proof is not claimed.
 
-Two type digest
+Combined digest
 0ace2f3ecfde89426289ed2d19fef75697a07dfd28398a3d977ed95b949d665f
 anchored on testnet
 ec572dc6cc1999e597d4bf749384702e696483b7e4b63dceb7c078df8ac444d4
 ledger 6438548, verify true, tamper false. Anchor proves digest and
 payment hash recorded together, not reserve truth, API quality,
-customers, payer, or moat. Attestation refresh price 0.01 USDC
+paying customers. Attestation refresh price 0.01 USDC
 testnet is an unvalidated hypothesis, same as the pilot price.
 
 ## Run it from a clean copy
@@ -197,13 +224,13 @@ npm run demo
 npm run example
 ```
 
-npm run demo re verifies the 23 main guard spike hashes read only
+npm run demo re verifies the 23 main guard hashes read only
 against Horizon testnet and fails closed as UNKNOWN when Horizon
 cannot be reached. The website proof page verifies all 31 recorded
 hashes by Horizon plus two RPC provider quorum. npm run example runs
 the local combination loop example offline with simulated parties and
 four chained decisions. Open site/index.html as a local file to click
-the simulated two type loop. Nothing on that page signs, pays,
+the simulated borrow check. Nothing on that page signs, pays,
 borrows, or touches a wallet. Central data is read from the same origin at /healthz when a
 backend serves the page,
 schema validated, UNKNOWN fail closed when absent or disagreeing.
@@ -218,7 +245,7 @@ npm run test:guard
 
 Backend code is in backend, 11 modules, no new dependency, run
 locally with npm run backend on 127.0.0.1:8787. It serves the
-attestation refresh API, guard decision service, two type loop
+attestation refresh API, guard decision service, combined borrow flow
 records, governance registry with rotate, revoke, expiry, and
 audit, an indexer hash chain that keeps failures, testnet RPC
 quorum with timeout fail closed, API key hash auth with roles and
@@ -257,14 +284,14 @@ simulated record. Anchor partner, bridge operator, live rate, KYC,
 source chain finality, and settlement are UNKNOWN. Mainnet is a
 future matter and is not claimed.
 
-## Market, payer, and maturity, without decoration
+## Market and maturity, without decoration
 
 Who pays is UNKNOWN. The hypothesis, untested, is a lending, repo, or
 vault protocol accepting tokenized collateral, a borrower agent
 paying 0.01 USDC per attestation refresh, then a small RWA issuer
 that wants its asset accepted. Pilot price hypothesis is 499 dollars
 per month, not validated, and neither is the per refresh price. Beta comes before market claims. If beta produces no
-external payer or integrator, the market claim is dropped, not
+external paying customer or integrator, the market claim is dropped, not
 polished. Proof of reserves and oracle guards are known market
 patterns. The candidate value here is the composition and the
 fail closed asymmetric stop on Stellar, not the invention of
